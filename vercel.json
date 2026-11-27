@@ -4,9 +4,16 @@
     "formats": ["image/avif", "image/webp"],
     "minimumCacheTTL": 60
   },
+  "redirects": [
+    { "source": "/projects/zimbabwe-gazetted-forests", "destination": "/case-studies/zimbabwe-gazetted-forests", "permanent": true },
+    { "source": "/projects/land-use-land-cover", "destination": "/case-studies/land-use-land-cover", "permanent": true },
+    { "source": "/projects/drought-analysis", "destination": "/projects", "permanent": true },
+    { "source": "/projects/study-area-maps", "destination": "/#gallery", "permanent": true },
+    { "source": "/case-studies", "destination": "/projects", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/data/(.*)", "destination": "/event-gallery/data/$1" },
     { "source": "/event-gallery/(.*)", "destination": "/event-gallery/index.html" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/app.html" }
   ]
 }

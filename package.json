@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node tools/chat/build_knowledge.mjs && tsc --noEmit && vite build",
+    "build": "node tools/chat/build_knowledge.mjs && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node tools/prerender.mjs",
     "preview": "vite preview",
     "gallery": "cd ../portfolio/events && npx vite build --base=/event-gallery/ --outDir ../../portifolio_website/public/event-gallery --emptyOutDir"
   },

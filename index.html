@@ -113,27 +113,11 @@
         ]
       }
     </script>
+    <!-- Without JavaScript the fade-in sections would stay invisible, so show them at once -->
+    <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
   </head>
   <body>
-    <div id="root">
-      <!--
-        SEO / no-JS fallback content. Search engines and link-preview
-        bots that don't execute JavaScript will see this. It's visually
-        hidden once React mounts (React replaces the contents of #root),
-        so it never affects the design.
-      -->
-      <noscript>
-        <h1>Kudzanai Chakavarika, GIS and remote sensing analyst</h1>
-        <p>
-          Based in Bulawayo, Zimbabwe. Specializing in spatial analysis, remote
-          sensing and image classification, cartographic design and 3D terrain
-          visualization, hydrology and watershed modelling, land use/land cover
-          mapping, and web GIS dashboard development. Tools: ArcGIS Pro, QGIS,
-          Google Earth Engine, ArcGIS Online, Leaflet.js, and more.
-        </p>
-        <p>Please enable JavaScript to view the full interactive portfolio.</p>
-      </noscript>
-    </div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

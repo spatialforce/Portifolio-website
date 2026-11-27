@@ -33,6 +33,9 @@ import Seo from "./pages/seo";
 /* New page: start at the top, or at the #section the link points to.
    Back/forward: return to the exact link the visitor clicked (e.g. the map thumbnail),
    at the same height on screen; fall back to the saved scroll position. */
+// the scroll fix runs only in the browser; during the build-time render it is simply skipped
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 type Spot = { y: number; href?: string; nth?: number; top?: number };
 const saved: Record<string, Spot> = (() => {
   try { return JSON.parse(sessionStorage.getItem("scrollSpots") || "{}"); } catch { return {}; }
@@ -76,7 +79,7 @@ function ScrollManager() {
 
   // layout effect: the page is put back in place before the browser paints it, so it never
   // shows the top first and then jumps
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const spot = saved[key];
     if (type === "POP" && spot) {
       // coming back: show the cards as they were, without fading them in again
@@ -126,9 +129,11 @@ function ChatSlot() {
   return /^\/(maps|stories|dashboards)\//.test(pathname) ? null : <ChatBot />;
 }
 
-function App() {
+/* Everything inside the router. The browser wraps it in BrowserRouter (App below);
+   the build step wraps it in StaticRouter to write each page as plain HTML (entry-server.tsx). */
+export function AppRoutes() {
   return (
-    <Router basename={import.meta.env.BASE_URL}>
+    <>
       <ScrollManager />
       <Seo />
       <Routes>
@@ -168,6 +173,14 @@ function App() {
         <Route path="/projects/drought-analysis" element={<Navigate to="/projects" replace />} />
       </Routes>
       <ChatSlot />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router basename={import.meta.env.BASE_URL}>
+      <AppRoutes />
     </Router>
   );
 }

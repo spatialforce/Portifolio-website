@@ -12,7 +12,7 @@ const HOME = {
 };
 const cut = (s: string) => (s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "..." : s);
 
-function lookup(path: string): { title: string; text: string } {
+export function lookup(path: string): { title: string; text: string } {
   const p = path.replace(/\/+$/, "") || "/";
   if (p === "/") return HOME;
   if (p === "/projects") return { title: `Case studies | ${NAME}`, text: "GIS and remote sensing case studies: population, rainfall and drought, land use change, mining, floods and forests, mostly in Zimbabwe." };
@@ -38,11 +38,14 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
   el.setAttribute("content", value);
 }
 
+/* the address search engines should treat as the page, without a trailing slash */
+export const canonical = (pathname: string) => SITE + (pathname.replace(/\/+$/, "") || "/");
+
 export default function Seo() {
   const { pathname } = useLocation();
   useEffect(() => {
     const { title, text } = lookup(pathname);
-    const url = SITE + (pathname === "/" ? "/" : pathname.replace(/\/+$/, ""));
+    const url = canonical(pathname);
     document.title = title;
     setMeta("name", "description", text);
     setMeta("property", "og:title", title);

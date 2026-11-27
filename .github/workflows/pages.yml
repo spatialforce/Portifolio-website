@@ -36,8 +36,8 @@ jobs:
             -e 's#"/data/#"/Portifolio-website/event-gallery/data/#g' \
             -e 's#`/data/#`/Portifolio-website/event-gallery/data/#g' \
             -e 's#"/event-gallery/#"/Portifolio-website/event-gallery/#g' {} +
-      # Pages has no rewrites, so unknown paths load the app through 404.html
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      # Pages has no rewrites: built pages are served as files, unknown paths load the app through 404.html
+      - run: cp dist/app.html dist/404.html && touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
