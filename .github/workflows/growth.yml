@@ -1,0 +1,142 @@
+# Daily growth team meeting. Runs on GitHub's servers, so the laptop can be off.
+# Engine: Claude (CLAUDE_CODE_OAUTH_TOKEN secret) first. If that is missing, expired or out of usage,
+# the same agents run on free models through a LiteLLM proxy (NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY).
+# Set the repo variable GROWTH_AUTOMERGE=true to let passing runs merge themselves.
+name: Growth team
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # 06:00 in Zimbabwe
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: 'auto, claude or free'
+        default: auto
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: growth
+  cancel-in-progress: false
+
+jobs:
+  meeting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund
+          npm i -g @anthropic-ai/claude-code
+          pip install -q geopandas rasterio matplotlib shapely pyproj requests pillow pystac-client planetary-computer
+
+      - name: Pick branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp growth/scope_check.mjs "$RUNNER_TEMP/scope_check.mjs"   # the lock always comes from main
+          open=$(gh pr list --state open --label growth --json headRefName -q '.[0].headRefName' 2>/dev/null || true)
+          if [ -n "$open" ]; then
+            git fetch -q origin "$open" && git checkout -q -B "$open" "origin/$open"
+          else
+            git checkout -q -b "growth/$(date -u +%F)"
+          fi
+          git config user.name "growth-team"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "BRANCH=$(git branch --show-current)" >> "$GITHUB_ENV"
+          echo "START=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Hold the meeting
+        env:
+          ENGINE: ${{ inputs.engine || 'auto' }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DISABLE_TELEMETRY: '1'
+        run: |
+          set +e
+          PROMPT="$(cat growth/PROMPT.md)"
+          used=none
+          if [ "$ENGINE" != free ] && [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            timeout 110m claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 300 > "$RUNNER_TEMP/claude.log" 2>&1
+            code=$?
+            tail -25 "$RUNNER_TEMP/claude.log"
+            if [ $code -eq 0 ] && ! tail -20 "$RUNNER_TEMP/claude.log" | grep -qiE 'usage limit|limit reached|invalid api key|authentication|unauthori[sz]ed|subscription|credit balance|oauth token'; then
+              used=claude
+            else
+              echo "Claude unavailable (exit $code), switching to free models"
+            fi
+          fi
+          if [ "$used" = none ] && [ "$ENGINE" != claude ]; then
+            node growth/pick_model.mjs "$RUNNER_TEMP/litellm.json" | tee "$RUNNER_TEMP/chain.txt" || exit 1
+            pip install -q 'litellm[proxy]'
+            litellm --config "$RUNNER_TEMP/litellm.json" --port 4000 > "$RUNNER_TEMP/litellm.log" 2>&1 &
+            for i in $(seq 60); do curl -sf http://127.0.0.1:4000/health/liveliness > /dev/null && break; sleep 2; done
+            env -u CLAUDE_CODE_OAUTH_TOKEN \
+              ANTHROPIC_BASE_URL=http://127.0.0.1:4000 ANTHROPIC_AUTH_TOKEN=sk-growth-local \
+              ANTHROPIC_MODEL=growth ANTHROPIC_DEFAULT_OPUS_MODEL=growth ANTHROPIC_DEFAULT_SONNET_MODEL=growth \
+              ANTHROPIC_DEFAULT_HAIKU_MODEL=growth ANTHROPIC_SMALL_FAST_MODEL=growth CLAUDE_CODE_SUBAGENT_MODEL=growth \
+              CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+              timeout 120m claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 300 > "$RUNNER_TEMP/free.log" 2>&1
+            tail -25 "$RUNNER_TEMP/free.log"
+            used="free ($(cut -d: -f2- "$RUNNER_TEMP/chain.txt"))"
+          fi
+          echo "ENGINE_USED=$used" >> "$GITHUB_ENV"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Growth run $(date -u +%F): remaining changes"
+          exit 0
+
+      - name: Lock and build check
+        run: |
+          revert() {
+            git show HEAD:growth/JOURNAL.md > "$RUNNER_TEMP/journal.md" 2>/dev/null || cp growth/JOURNAL.md "$RUNNER_TEMP/journal.md"
+            git reset -q --hard "$START"
+            cp "$RUNNER_TEMP/journal.md" growth/JOURNAL.md
+            printf '\n%s: work from this run was thrown away. Reason: %s\n' "$(date -u +%F)" "$1" >> growth/JOURNAL.md
+            git commit -qam "Growth run $(date -u +%F): blocked, journal only"
+          }
+          if ! node "$RUNNER_TEMP/scope_check.mjs" > "$RUNNER_TEMP/scope.txt"; then
+            cat "$RUNNER_TEMP/scope.txt"
+            revert "scope lock. $(tail -n +2 "$RUNNER_TEMP/scope.txt" | head -8 | tr -s ' \n' ' ')"
+          elif ! npm run build > "$RUNNER_TEMP/build.log" 2>&1; then
+            tail -20 "$RUNNER_TEMP/build.log"
+            revert "build failed. $(grep -m3 -iE 'error' "$RUNNER_TEMP/build.log" | cut -c1-200 | tr '\n' ' ')"
+          else
+            cat "$RUNNER_TEMP/scope.txt"
+          fi
+
+      - name: Push and open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOMERGE: ${{ vars.GROWTH_AUTOMERGE }}
+        run: |
+          echo "### Growth run $(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Engine: $ENGINE_USED" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(git rev-parse HEAD)" = "$START" ]; then echo "Nothing to ship." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:$BRANCH"
+          gh label create growth --color 6e7781 --force > /dev/null 2>&1 || true
+          if ! gh pr view "$BRANCH" > /dev/null 2>&1; then
+            gh pr create --base main --head "$BRANCH" --label growth \
+              --title "Growth: $(date -u +%F)" \
+              --body "Daily growth team work. See growth/JOURNAL.md for the minutes. Engine: $ENGINE_USED"
+          fi
+          if [ "$AUTOMERGE" = true ] && ! git log -1 --format=%s | grep -q blocked; then
+            gh pr merge "$BRANCH" --squash --delete-branch && echo "Merged." >> "$GITHUB_STEP_SUMMARY"
+          fi

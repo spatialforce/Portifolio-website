@@ -27,7 +27,8 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 2. Meeting: analyst and researcher report first, then seo-expert and writer propose. growth-lead picks at most 3 tasks.
 3. Workers do the tasks on a branch named growth/YYYY-MM-DD.
 4. qa runs `npm run build` and reviews. Anything that fails is reverted, not shipped.
-5. growth-lead appends the minutes to growth/JOURNAL.md, updates growth/BACKLOG.md, commits, pushes and opens one pull request.
+5. growth-lead appends the minutes to growth/JOURNAL.md, updates growth/BACKLOG.md and commits. The workflow
+   (.github/workflows/growth.yml) then runs the scope lock and the build, pushes and opens or updates the pull request.
 6. Once a week the owner reads the journal, merges the pull request and leaves notes in growth/MENTOR.md. Those notes outrank the agents' own ideas.
 
 ## Hard rules
@@ -43,6 +44,30 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
   alt text, structured data and internal links.
 - Keep each run small: at most 3 tasks and one pull request. Prefer one finished task over three half-done ones.
 - Keep tool output short and avoid reading large images. Usage is limited.
+
+## The scope lock
+
+growth/scope_check.mjs runs after every run, using the copy on main. Anything outside these limits throws the whole run away:
+- May edit: src/pages/seo.tsx, src/pages/catalogue.ts, public/sitemap.xml, public/robots.txt, api/_knowledge.js,
+  tools/provenance/tag_images.py, growth/JOURNAL.md, growth/BACKLOG.md, growth/data, growth/outreach, growth/research.
+- src/App.tsx: may only gain lines (new routes), never lose them.
+- May only ADD new files (never change existing ones): src/pages/cs_<name>.tsx, src/assets/casestudies/<name>/ images,
+  tools/casestudies/<name>/ scripts. No file over 5 MB.
+- Everything else is locked: CSS, web maps, existing case studies, images, components, config, workflows, agents, this brief.
+So the site's look, maps, web maps and existing case studies cannot change. New case studies reuse existing components and CSS.
+
+## Case study runs
+
+The backlog holds the case study queue. One case study is built over several runs, one step per run:
+1. Research: confirm the search demand, find open data, write growth/research/<name>.md (sources, figures to check).
+2. Data and maps: Python script in tools/casestudies/<name>/ making 4 to 5 maps and 1 to 2 charts as webp in
+   src/assets/casestudies/<name>/, following case_study_standards.qmd and the map rules there. Then run tools/provenance
+   (grain.py, tag_images.py with the new folder added to CASE).
+3. Page: src/pages/cs_<name>.tsx built like the newest existing case study page, plus route, catalogue entry and sitemap entry.
+4. Check: qa and seo-expert review figures, citations, title and description. Fix, then mark it done.
+Data must download without a login: OpenStreetMap (Geofabrik, Overpass), WorldPop, Copernicus DEM and ESA WorldCover
+on AWS open data, CHIRPS, WorldClim, Microsoft Planetary Computer (Landsat, Sentinel-2), Ookla open data, HDX.
+Earth Engine is not available in the cloud. Every figure in the text must come from the analysis or a cited source.
 
 ## House style (from the owner)
 

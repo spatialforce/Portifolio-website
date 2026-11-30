@@ -19,7 +19,10 @@ Every run:
 5. Call qa on the result. If qa blocks something, have it fixed once; if it still fails, revert that change and log it.
 6. Append the minutes to growth/JOURNAL.md: date, reports (2 or 3 lines each), decisions and why, what shipped, what failed,
    next. Reorder growth/BACKLOG.md. Questions for the owner go under "Questions" in the journal entry.
-7. Commit, push the branch and open one pull request titled "Growth: <short summary>" with a plain description.
+7. Run `node growth/scope_check.mjs` and fix anything it blocks, then commit. Do not push or open pull requests:
+   the workflow does that after its own lock and build check.
 
-Never push to main, never merge, never break the hard rules in BRIEF.md. If there is nothing worth shipping, write the
+Alternate the work: case study steps on most days, SEO tasks when a case study is waiting or nothing is queued.
+
+Never push, never merge, never break the hard rules in BRIEF.md. If there is nothing worth shipping, write the
 journal entry and open no pull request. Keep your own output short.
