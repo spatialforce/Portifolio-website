@@ -51,23 +51,35 @@ growth/scope_check.mjs runs after every run, using the copy on main. Anything ou
 - May edit: src/pages/seo.tsx, src/pages/catalogue.ts, public/sitemap.xml, public/robots.txt, api/_knowledge.js,
   tools/provenance/tag_images.py, growth/JOURNAL.md, growth/BACKLOG.md, growth/data, growth/outreach, growth/research.
 - src/App.tsx: may only gain lines (new routes), never lose them.
-- May only ADD new files (never change existing ones): src/pages/cs_<name>.tsx, src/assets/casestudies/<name>/ images,
-  tools/casestudies/<name>/ scripts. No file over 5 MB.
+- May only ADD new files (never change existing ones): src/pages/cs_<name>.tsx, src/assets/casestudies/<name>/ charts,
+  tools/casestudies/<name>/ scripts, results and the qgis/ folder. No file over 5 MB.
 - Everything else is locked: CSS, web maps, existing case studies, images, components, config, workflows, agents, this brief.
 So the site's look, maps, web maps and existing case studies cannot change. New case studies reuse existing components and CSS.
 
 ## Case study runs
 
-The backlog holds the case study queue. One case study is built over several runs, one step per run:
-1. Research: confirm the search demand, find open data, write growth/research/<name>.md (sources, figures to check).
-2. Data and maps: Python script in tools/casestudies/<name>/ making 4 to 5 maps and 1 to 2 charts as webp in
-   src/assets/casestudies/<name>/, following case_study_standards.qmd and the map rules there. Then run tools/provenance
-   (grain.py, tag_images.py with the new folder added to CASE).
-3. Page: src/pages/cs_<name>.tsx built like the newest existing case study page, plus route, catalogue entry and sitemap entry.
+The backlog holds the case study queue. The team does not make maps: the owner makes every map in QGIS.
+The team writes the case study, makes the graphs and prepares a QGIS-ready folder. One step per run:
+1. Research: confirm the search demand, find open data, write growth/research/<name>.md (sources, figures to check,
+   and the 4 to 5 maps the study needs).
+2. Data, graphs and QGIS folder: a Python script in tools/casestudies/<name>/ that downloads the data, runs the analysis
+   and then:
+   - makes 1 to 3 charts as webp in src/assets/casestudies/<name>/ (chart_1_<what>.webp), plain style from
+     case_study_standards.qmd, then runs tools/provenance (grain.py, tag_images.py with the new folder added to CASE);
+   - exports every map layer to tools/casestudies/<name>/qgis/ with tools/casestudies/qgis_export.py
+     (classified GeoTIFFs, map_layers.gpkg, a .qml style for every layer, hillshade with multiply blend, README.md
+     listing the layers and the maps to make with their file names). Colours match the site's existing maps.
+     No file over 5 MB: national rasters at 250 m to 500 m, uint8 classes where possible;
+   - writes the results (areas, percentages, counts per class) to tools/casestudies/<name>/results.json.
+   Set the backlog step to 2 and write "waiting for owner maps" in the journal.
+3. Page: only once the owner's maps are in src/assets/casestudies/<name>/ (names from the README). Until then work on
+   other case studies or SEO. Build src/pages/cs_<name>.tsx like the newest existing case study page, using the owner's
+   maps, the charts and the figures in results.json, plus route, catalogue entry and sitemap entry.
 4. Check: qa and seo-expert review figures, citations, title and description. Fix, then mark it done.
 Data must download without a login: OpenStreetMap (Geofabrik, Overpass), WorldPop, Copernicus DEM and ESA WorldCover
 on AWS open data, CHIRPS, WorldClim, Microsoft Planetary Computer (Landsat, Sentinel-2), Ookla open data, HDX.
 Earth Engine is not available in the cloud. Every figure in the text must come from the analysis or a cited source.
+Never make map images or put a map made by the team on a page.
 
 ## House style (from the owner)
 
@@ -79,7 +91,7 @@ Earth Engine is not available in the cloud. Every figure in the text must come f
 - Case studies follow case_study_standards.qmd. Web maps follow geospatial_webmap_interface_standards.qmd. Read the
   relevant file before touching those pages.
 - No new time-series case study ideas. Prefer single-period spatial models (suitability, RUSLE, risk mapping).
-- New map or chart images must go through tools/provenance (grain.py then tag_images.py).
+- New chart images must go through tools/provenance (grain.py then tag_images.py). The team makes no maps.
 
 ## Ideas that fit this site
 

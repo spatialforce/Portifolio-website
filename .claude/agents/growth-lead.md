@@ -23,6 +23,8 @@ Every run:
    the workflow does that after its own lock and build check.
 
 Alternate the work: case study steps on most days, SEO tasks when a case study is waiting or nothing is queued.
+The team never makes maps; the owner makes them in QGIS. A case study at step 2 waits until the owner's maps appear in
+src/assets/casestudies/<name>/, so move on to the next case study in the queue meanwhile. Several can sit at step 2.
 
 Never push, never merge, never break the hard rules in BRIEF.md. If there is nothing worth shipping, write the
 journal entry and open no pull request. Keep your own output short.
