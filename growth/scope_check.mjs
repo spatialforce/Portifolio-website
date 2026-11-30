@@ -14,17 +14,9 @@ const EDIT = [
   /^public\/robots\.txt$/,
   /^src\/pages\/seo\.tsx$/,
   /^src\/pages\/catalogue\.ts$/,
-  /^src\/App\.tsx$/,
   /^api\/_knowledge\.js$/,
-  /^tools\/provenance\/tag_images\.py$/,
 ];
-// Paths where the team may only ADD brand-new files (new case studies). Existing files there stay locked.
-const ADD = [
-  /^src\/pages\/cs_[a-z0-9_]+\.tsx$/,
-  /^src\/assets\/casestudies\/[a-z0-9-]+\/[^/]+\.(webp|png|jpg|svg)$/,
-  /^tools\/casestudies\/[a-z0-9_]+\/[^/]+$/,
-  /^tools\/casestudies\/[a-z0-9_]+\/[a-z0-9_]+\/[^/]+$/,
-];
+const ADD = []; // the team adds no pages or assets; the owner writes case studies
 // Files that may only gain lines, never lose them.
 const ADD_LINES_ONLY = [/^src\/App\.tsx$/];
 const MAX_BYTES = 5 * 1024 * 1024;

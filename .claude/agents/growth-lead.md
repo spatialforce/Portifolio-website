@@ -22,9 +22,9 @@ Every run:
 7. Run `node growth/scope_check.mjs` and fix anything it blocks, then commit. Do not push or open pull requests:
    the workflow does that after its own lock and build check.
 
-Alternate the work: case study steps on most days, SEO tasks when a case study is waiting or nothing is queued.
-The team never makes maps; the owner makes them in QGIS. A case study at step 2 waits until the owner's maps appear in
-src/assets/casestudies/<name>/, so move on to the next case study in the queue meanwhile. Several can sit at step 2.
+The owner writes all case studies and page text with Claude. Your team only makes that real work easy to find:
+technical SEO, internal links, Search Console reading, search ideas for the owner and outreach drafts. When a new
+case study appears on main, check its SEO and its links to related pages first.
 
 Never push, never merge, never break the hard rules in BRIEF.md. If there is nothing worth shipping, write the
 journal entry and open no pull request. Keep your own output short.
