@@ -31,27 +31,28 @@ if (env.NVIDIA_API_KEY) {
   if (m) chain.push({ model: `nvidia_nim/${m}`, api_key: 'os.environ/NVIDIA_API_KEY' });
 }
 if (env.GEMINI_API_KEY) {
+  // Free keys list Pro models they cannot call (404), so use Flash, then Flash-Lite (largest free quota).
   const list = await ids(`https://generativelanguage.googleapis.com/v1beta/models?key=${env.GEMINI_API_KEY}`, {});
-  const stable = list.filter((id) => /^gemini-[\d.]+-(pro|flash)$/.test(id));
+  const stable = list.filter((id) => /^gemini-[\d.]+-flash(-lite)?$/.test(id));
   const byVer = (a, b) => parseFloat(b.split('-')[1]) - parseFloat(a.split('-')[1]);
-  const pro = stable.filter((id) => id.endsWith('-pro')).sort(byVer)[0];
   const flash = stable.filter((id) => id.endsWith('-flash')).sort(byVer)[0];
-  for (const m of [pro, flash].filter(Boolean)) chain.push({ model: `gemini/${m}`, api_key: 'os.environ/GEMINI_API_KEY' });
+  const lite = stable.filter((id) => id.endsWith('-flash-lite')).sort(byVer)[0];
+  for (const m of [flash, lite].filter(Boolean)) chain.push({ model: `gemini/${m}`, api_key: 'os.environ/GEMINI_API_KEY' });
 }
 if (env.OPENROUTER_API_KEY) {
   const m = pick(await ids('https://openrouter.ai/api/v1/models', {}), OPENROUTER_PREFS);
   if (m) chain.push({ model: `openrouter/${m}`, api_key: 'os.environ/OPENROUTER_API_KEY' });
 }
 
-if (env.GROQ_API_KEY) {
-  const m = pick(await ids('https://api.groq.com/openai/v1/models', { Authorization: `Bearer ${env.GROQ_API_KEY}` }), GROQ_PREFS);
-  if (m) chain.push({ model: `groq/${m}`, api_key: 'os.environ/GROQ_API_KEY' });
-}
 if (env.COHERE_API_KEY) {
   const m = pick(await ids('https://api.cohere.com/v1/models?endpoint=chat', { Authorization: `Bearer ${env.COHERE_API_KEY}` }), COHERE_PREFS);
   if (m) chain.push({ model: `cohere_chat/${m}`, api_key: 'os.environ/COHERE_API_KEY' });
 }
 
+if (env.GROQ_API_KEY) {
+  const m = pick(await ids('https://api.groq.com/openai/v1/models', { Authorization: `Bearer ${env.GROQ_API_KEY}` }), GROQ_PREFS);
+  if (m) chain.push({ model: `groq/${m}`, api_key: 'os.environ/GROQ_API_KEY' });
+}
 if (!chain.length) {
   console.error('No free model available: add NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, GROQ_API_KEY or COHERE_API_KEY as repo secrets.');
   process.exit(1);
@@ -61,7 +62,7 @@ const names = chain.map((_, i) => (i === 0 ? 'growth' : `growth-${i}`));
 const config = {
   model_list: chain.map((p, i) => ({ model_name: names[i], litellm_params: p })),
   litellm_settings: { drop_params: true },
-  router_settings: { num_retries: 3, retry_after: 20, fallbacks: names.length > 1 ? [{ growth: names.slice(1) }] : [] },
+  router_settings: { num_retries: 4, retry_after: 60, fallbacks: names.length > 1 ? [{ growth: names.slice(1) }] : [] },
   general_settings: { master_key: 'sk-growth-local' },
 };
 writeFileSync(process.argv[2] || 'litellm.json', JSON.stringify(config, null, 2));
