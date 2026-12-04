@@ -242,16 +242,16 @@ def map4():
     save(fig, "map4_wards")
 
 
-# ---- map 5: people per facility catchment ---------------------------------------------------
+# ---- map 5: people per facility service area ---------------------------------------------------
 LB = [0, 10000, 20000, 40000, 80000, 1e9]; LC = ["#f2f0f7", "#cbc9e2", "#9e9ac8", "#756bb1", "#54278f"]
 LN = ["< 10 000", "10 000 – 20 000", "20 000 – 40 000", "40 000 – 80 000", "> 80 000"]
 
 
 def map5():
-    fig, ax = frame("People Served by Each Facility Catchment")
+    fig, ax = frame("People Served by Each Facility")
     load = {d["fid"]: d["pop"] for d in ST["scen"]["B"]["load"]}
     ax.imshow(classes(grid(CELL.fidb.map(load).to_numpy()), LB, LC), extent=GX, zorder=2, interpolation="nearest")
-    # catchment edges: cells whose right or lower neighbour belongs to another facility
+    # service area edges: cells whose right or lower neighbour belongs to another facility
     fid = grid(CELL.fidb.to_numpy().astype(np.float32)); e = np.zeros(fid.shape, bool)
     e[:, :-1] |= (fid[:, :-1] != fid[:, 1:]) & ~np.isnan(fid[:, :-1]) & ~np.isnan(fid[:, 1:])
     e[:-1, :] |= (fid[:-1, :] != fid[1:, :]) & ~np.isnan(fid[:-1, :]) & ~np.isnan(fid[1:, :])
@@ -259,8 +259,8 @@ def map5():
     outline(ax, wards=False); facs(ax, "B", ms=3.4)
     places(ax, ["Harare", "Chitungwiza", "Epworth"], fs=8)
     h = [Patch(fc=c, ec="#777777", lw=0.4, label=l) for c, l in zip(LC, LN)] + fac_handles(4.5)
-    legend_in(ax, h, "People in catchment"); scalebar(ax, EXT, 10)
-    source(ax, "Source: this study; each populated cell is assigned to the facility it can reach by the shortest walk (network catchments, WorldPop 2025). UTM zone 36S (WGS 84).")
+    legend_in(ax, h, "People in service area"); scalebar(ax, EXT, 10)
+    source(ax, "Source: this study; each populated cell is assigned to the facility it can reach by the shortest walk (network service areas, WorldPop 2025). UTM zone 36S (WGS 84).")
     save(fig, "map5_catchments")
 
 
@@ -285,7 +285,7 @@ def map6():
     h = [Line2D([], [], ls="none", marker="*", ms=11, mfc=c, mec=FG, label=f"{p['step']}  {p['near'].replace('St. ', 'St ')}") for p, c in zip(picks, pc)]
     h += [Patch(fc="#e6e6e6", ec="#777777", lw=0.4, label="Within 2 km"), Patch(fc="#a8a8a8", ec="#777777", lw=0.4, label="Over 2 km")] + fac_handles(4.5)
     legend_in(ax, h, "New clinic sites"); scalebar(ax, EXT, 10)
-    source(ax, "Source: this study; greedy maximal coverage over 2 km walking catchments of candidate network nodes. Shaded areas are people newly brought within 2 km. UTM zone 36S (WGS 84).")
+    source(ax, "Source: this study; greedy maximal coverage over 2 km walking service areas of candidate network nodes. Shaded areas are people newly brought within 2 km. UTM zone 36S (WGS 84).")
     save(fig, "map6_sites")
 
 

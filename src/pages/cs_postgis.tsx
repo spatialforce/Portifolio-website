@@ -115,7 +115,7 @@ FROM pgr_drivingDistance(
    UNION ALL SELECT 1000000000 + fid, 0, node, snap FROM fac WHERE scen = ''B''',
   0, 30000, false) d;`;
 
-const SQL3 = `-- 2 km walking catchment of every candidate node in one call (catchments may overlap)
+const SQL3 = `-- 2 km walking service area of every candidate node in one call (service areas may overlap)
 CREATE TABLE cand_reach AS
 SELECT d.start_vid AS node, d.node AS reached, d.agg_cost
 FROM pgr_drivingDistance('SELECT id, source, target, cost FROM edge',
@@ -130,7 +130,7 @@ export default function HarareHealthAccessCaseStudy() {
         <h1>Network Analysis of Walking Access to Public Health Facilities in Harare Using PostGIS and pgRouting</h1>
         <p className="tc__by">Shortest walks on the street network from every populated 100 m cell to the nearest clinic or hospital, worked out inside a spatial database.</p>
         <p className="tc__by" style={{ marginTop: 10 }}>Kudzanai Chakavarika (13 November 2026)</p>
-        <Facts rows={[["Place", "Harare Metropolitan Province"], ["Period", "2025 population, 2026 network"], ["Data", "OpenStreetMap, public facility list, WorldPop, geoBoundaries"], ["Methods", "Network analysis, shortest-path trees (Dijkstra), network catchments, maximal coverage location"], ["Tools", "PostgreSQL, PostGIS, pgRouting, GDAL, Python"]]} />
+        <Facts rows={[["Place", "Harare Metropolitan Province"], ["Period", "2025 population, 2026 network"], ["Data", "OpenStreetMap, public facility list, WorldPop, geoBoundaries"], ["Methods", "Network analysis, shortest-path trees (Dijkstra), network service areas, maximal coverage location"], ["Tools", "PostgreSQL, PostGIS, pgRouting, GDAL, Python"]]} />
 
         <h2>1 Introduction</h2>
         <p>Most people in Harare reach a clinic on foot. How far they must walk depends on where the clinics are and on the streets that lead to them, not on the straight line between the two. A home 1 km from a clinic across a river, a railway or a fenced estate may be a walk of 3 km. Measuring access along the street network gives a truer picture of who lives close to care and who does not (Weiss et al., 2020).</p>
@@ -141,7 +141,7 @@ export default function HarareHealthAccessCaseStudy() {
           <li>To build a routable walking network for Harare from OpenStreetMap in PostGIS and pgRouting.</li>
           <li>To measure the shortest walking distance from every populated cell to the nearest health facility for two sets of facilities.</li>
           <li>To analyse how walking distance varies across the province, its local authorities and its wards.</li>
-          <li>To assess the number of people served by each facility through its network catchment.</li>
+          <li>To assess the number of people served by each facility through its network service area.</li>
           <li>To identify candidate sites where new clinics would bring the most people within a 2 km walk.</li>
         </ol>
 
@@ -182,10 +182,10 @@ export default function HarareHealthAccessCaseStudy() {
         <h3>Shortest walk to the nearest facility</h3>
         <p>pgRouting finds shortest paths with Dijkstra's algorithm (Dijkstra, 1959). Rather than routing from each of the 101 890 cells, one shortest-path tree was grown per scenario from a virtual source node joined to every facility, with pgr_drivingDistance. The cost of each joining edge is the facility's snap distance. The distance from the virtual source to any node is then the walk to the nearest facility and following each node's predecessor back up the tree gives the facility that serves it. The walk was capped at 30 km, which no cell reached.</p>
         <Sql>{SQL2}</Sql>
-        <p>The people in each cell were then given to the facility that serves it, which forms a network catchment for every facility. The share of people within 1, 2, 3 and 5 km was summed for the province, each local authority and each ward. A 2 km walk, about 25 minutes, was used as the main measure of good access in a city. The 5 km figure often quoted in Zimbabwe was also reported, though it was set for rural areas.</p>
+        <p>The people in each cell were then given to the facility that serves it, which forms a network service area for every facility. The share of people within 1, 2, 3 and 5 km was summed for the province, each local authority and each ward. A 2 km walk, about 25 minutes, was used as the main measure of good access in a city. The 5 km figure often quoted in Zimbabwe was also reported, though it was set for rural areas.</p>
 
         <h3>Candidate sites for new clinics</h3>
-        <p>The people more than 2 km from any facility in scenario B were grouped into 1 km squares. For each square holding at least 500 such people, the network node nearest to its population-weighted centre became a candidate site, which gave 461 candidates. The 2 km walking catchment of every candidate was found in one multi-source pgr_drivingDistance call. Sites were then chosen one at a time by the greedy method for the maximal covering location problem (Church and ReVelle, 1974): each pick is the candidate that brings the most people not yet covered within 2 km.</p>
+        <p>The people more than 2 km from any facility in scenario B were grouped into 1 km squares. For each square holding at least 500 such people, the network node nearest to its population-weighted centre became a candidate site, which gave 461 candidates. The 2 km walking service area of every candidate was found in one multi-source pgr_drivingDistance call. Sites were then chosen one at a time by the greedy method for the maximal covering location problem (Church and ReVelle, 1974): each pick is the candidate that brings the most people not yet covered within 2 km.</p>
         <Sql>{SQL3}</Sql>
 
         <h2>5 Results</h2>
@@ -228,9 +228,9 @@ export default function HarareHealthAccessCaseStudy() {
         </div>
 
         <h3>People served by each facility</h3>
-        <p>Network catchments differ greatly in size (Map 5, Figure 3). In scenario B the median facility is the nearest one for 13 545 people, but the largest catchments hold more than 100 000. Grace Family Clinic, the nearest mapped clinic for most of the new housing in Harare Rural ward 1, has 159 382 people in its catchment. Kuwadzana Polyclinic, Hopley Satellite Clinic, Overspill Clinic in Epworth and Chidodo Clinic in Chitungwiza each have more than 100 000. Many clinics in the northern suburbs serve fewer than 5 000. In scenario A the median listed facility serves 40 706 people and Chitungwiza Central Hospital, the only listed facility in Chitungwiza, serves 462 857.</p>
-        <Fig src={map5} cap="Map 5. People Served by Each Facility Catchment (scenario B)." />
-        <Fig src={fig3} cap="Figure 3. People in the walking catchment of each mapped facility, largest first (scenario B)." />
+        <p>Network service areas differ greatly in size (Map 5, Figure 3). In scenario B the median facility is the nearest one for 13 545 people, but the largest service areas hold more than 100 000. Grace Family Clinic, the nearest mapped clinic for most of the new housing in Harare Rural ward 1, has 159 382 people in its service area. Kuwadzana Polyclinic, Hopley Satellite Clinic, Overspill Clinic in Epworth and Chidodo Clinic in Chitungwiza each have more than 100 000. Many clinics in the northern suburbs serve fewer than 5 000. In scenario A the median listed facility serves 40 706 people and Chitungwiza Central Hospital, the only listed facility in Chitungwiza, serves 462 857.</p>
+        <Fig src={map5} cap="Map 5. People Served by Each Facility (scenario B)." />
+        <Fig src={fig3} cap="Figure 3. People in the walking service area of each mapped facility, largest first (scenario B)." />
 
         <h3>Candidate sites for new clinics</h3>
         <p>1 153 399 people live more than 2 km from a mapped facility. Five new clinics placed by the greedy method would bring 238 617 of them within 2 km (20.7 %) and ten would bring 369 465 (32.0 %) (Table 6, Map 6, Figure 4). This would raise the share of the province within 2 km from 57.0 % to 65.9 % with five clinics and to 70.8 % with ten. The first site, near St Mary's in the north of Chitungwiza, adds 85 754 people on its own. The next picks lie in Southlea Park, at Chinamano in Epworth, at Eyestone Park and at Cold Comfort. The gain falls with each pick, from 85 754 for the first to 22 126 for the tenth.</p>
@@ -247,7 +247,7 @@ export default function HarareHealthAccessCaseStudy() {
 
         <h2>6 Discussion</h2>
         <p>The gap between the two scenarios shows how much Harare relies on care outside the core public list. On the 27 listed public facilities alone, four in ten people would walk more than 5 km. Mission, private and newer council clinics shorten most walks to under 2 km, but private clinics charge fees that many households in the high-density suburbs cannot meet, so scenario B gives the better picture of distance and scenario A of affordable care. True access for the poorest households probably lies between the two.</p>
-        <p>The long walks follow the growth of the city. Southlea Park, Caledonia, Hopley, Hatcliffe and the edges of Epworth have filled with people faster than clinics were built, and the largest catchments in Map 5 lie there. The results for northern Chitungwiza and parts of Epworth need care, however. OpenStreetMap holds only five clinics and three hospitals in Chitungwiza and three clinics in Epworth, fewer than the council and mission clinics known to exist, so some of these wards are probably better served than the map shows. The candidate sites should be read as places to check on the ground before any decision, not as final locations.</p>
+        <p>The long walks follow the growth of the city. Southlea Park, Caledonia, Hopley, Hatcliffe and the edges of Epworth have filled with people faster than clinics were built, and the largest service areas in Map 5 lie there. The results for northern Chitungwiza and parts of Epworth need care, however. OpenStreetMap holds only five clinics and three hospitals in Chitungwiza and three clinics in Epworth, fewer than the council and mission clinics known to exist, so some of these wards are probably better served than the map shows. The candidate sites should be read as places to check on the ground before any decision, not as final locations.</p>
         <p>The method has other limits. Walks are measured on mapped ways only, so short cuts across open land are missed and some walks are too long, while busy roads and unsafe crossings are treated as easy to walk. Distance is not time: slope, heat and the wait at the clinic are not counted. The nearest facility is not always the one people use, since services, fees, hours and staff differ. WorldPop spreads people over mapped buildings with a model, not a count, and its 2025 total is higher than the 2022 census. The facility list of Maina et al. (2019) is now several years old.</p>
         <p>The database approach worked well for a task of this size. One shortest-path tree per scenario replaced more than 100 000 separate searches and the whole chain, from loading the data to the candidate sites, runs again in about 13 minutes. Because every step is a SQL script, the analysis can be rerun when OpenStreetMap is updated or a new clinic opens.</p>
 
