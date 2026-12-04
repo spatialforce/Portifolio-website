@@ -44,6 +44,8 @@ const NO_ANSWER = "Sorry, I don't have an answer for that. You can email Kudzana
 /* Groq: free tier, OpenAI-style chat completions endpoint.
    Each free model has its own per-minute token limit, so when one is busy (429) or retired, try the next. */
 const GROQ = "https://api.groq.com/openai/v1";
+// The Vercel variable may be named GROQ_API_KEY or Groq_key.
+const groqKey = () => process.env.GROQ_API_KEY || process.env.Groq_key;
 const PREFS = [/gpt-oss-120b/i, /llama-3\.3-70b/i, /llama-4-maverick/i, /llama-4-scout/i, /qwen/i, /kimi/i, /gpt-oss-20b/i, /llama-3\.1-8b/i, /llama/i];
 let models: string[] | null = null;     // cached list, best first
 let lastGood = 0;                       // index of the model that last answered
@@ -52,7 +54,7 @@ async function groqModels(): Promise<string[]> {
   if (models) return models;
   let ids: string[] = [];
   try {
-    const r = await fetch(`${GROQ}/models`, { headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` } });
+    const r = await fetch(`${GROQ}/models`, { headers: { authorization: `Bearer ${groqKey()}` } });
     if (r.ok) ids = ((await r.json()) as { data?: { id: string; active?: boolean }[] }).data
       ?.filter((m) => m.active !== false).map((m) => m.id)
       .filter((id) => !/whisper|tts|guard|embed|vision|audio|compound|orpheus|playai/i.test(id)) ?? [];
@@ -67,7 +69,7 @@ async function groqModels(): Promise<string[]> {
 function callGroq(model: string, msgs: Msg[]) {
   return fetch(`${GROQ}/chat/completions`, {
     method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+    headers: { "content-type": "application/json", authorization: `Bearer ${groqKey()}` },
     body: JSON.stringify({
       model, max_tokens: 900, temperature: 0.5,
       ...(/gpt-oss/i.test(model) ? { reasoning_effort: "low", include_reasoning: false } : {}),
@@ -97,7 +99,7 @@ async function groq(msgs: Msg[]): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
-  const useGroq = !!process.env.GROQ_API_KEY;
+  const useGroq = !!groqKey();
   if (!useGroq && !process.env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503);
   let msgs: Msg[] | null = null;
   try { msgs = clean(await req.json()); } catch { /* bad JSON */ }
