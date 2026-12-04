@@ -69,6 +69,8 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
           DISABLE_TELEMETRY: '1'
         run: |
           set +e
@@ -87,7 +89,7 @@ jobs:
           if [ "$used" = none ] && [ "$ENGINE" != claude ]; then
             if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then echo "::warning::Secret CLAUDE_CODE_OAUTH_TOKEN is not set"; fi
             if ! node growth/pick_model.mjs "$RUNNER_TEMP/litellm.json" > "$RUNNER_TEMP/chain.txt"; then
-              echo "::error::No model available. Claude was refused or missing, and no free model key (NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY) worked."
+              echo "::error::No model available. Claude was refused or missing, and no free model key (NVIDIA, Gemini, OpenRouter, Groq, Cohere) worked."
               echo "No model available: nothing ran." >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi

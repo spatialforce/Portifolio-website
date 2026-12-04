@@ -1,8 +1,10 @@
 // Builds the LiteLLM proxy config for free models, picking the strongest coding model each provider offers today.
-// Reads NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY. Writes litellm.json and prints the chain.
+// Reads NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, GROQ_API_KEY, COHERE_API_KEY. Writes litellm.json and prints the chain.
 import { writeFileSync } from 'node:fs';
 
 const NVIDIA_PREFS = [/qwen3-coder/i, /kimi-k2/i, /glm-?5/i, /deepseek-v[3-9]/i, /glm-?4\.[5-9]/i, /qwen3.*235b/i, /gpt-oss-120b/i];
+const GROQ_PREFS = [/kimi-k2/i, /gpt-oss-120b/i, /qwen3-32b/i, /llama-3\.3-70b/i];
+const COHERE_PREFS = [/^command-a-\d/i, /^command-r-plus/i];
 const OPENROUTER_PREFS = [/qwen3-coder.*:free/i, /glm.*:free/i, /kimi.*:free/i, /deepseek.*:free/i, /devstral.*:free/i];
 
 async function ids(url, headers) {
@@ -41,8 +43,17 @@ if (env.OPENROUTER_API_KEY) {
   if (m) chain.push({ model: `openrouter/${m}`, api_key: 'os.environ/OPENROUTER_API_KEY' });
 }
 
+if (env.GROQ_API_KEY) {
+  const m = pick(await ids('https://api.groq.com/openai/v1/models', { Authorization: `Bearer ${env.GROQ_API_KEY}` }), GROQ_PREFS);
+  if (m) chain.push({ model: `groq/${m}`, api_key: 'os.environ/GROQ_API_KEY' });
+}
+if (env.COHERE_API_KEY) {
+  const m = pick(await ids('https://api.cohere.com/v1/models?endpoint=chat', { Authorization: `Bearer ${env.COHERE_API_KEY}` }), COHERE_PREFS);
+  if (m) chain.push({ model: `cohere_chat/${m}`, api_key: 'os.environ/COHERE_API_KEY' });
+}
+
 if (!chain.length) {
-  console.error('No free model available: add NVIDIA_API_KEY, GEMINI_API_KEY or OPENROUTER_API_KEY as repo secrets.');
+  console.error('No free model available: add NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, GROQ_API_KEY or COHERE_API_KEY as repo secrets.');
   process.exit(1);
 }
 
