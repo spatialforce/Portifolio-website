@@ -104,6 +104,12 @@ jobs:
               CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
               timeout 120m claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 300 > "$RUNNER_TEMP/free.log" 2>&1
             tail -25 "$RUNNER_TEMP/free.log"
+            {
+              echo '#### Last lines from the model'; echo '```'; tail -15 "$RUNNER_TEMP/free.log" | cut -c1-300; echo '```'
+              echo '#### Model errors (proxy)'; echo '```'
+              grep -iE 'error|exception|429|quota|rate.?limit|context|too large' "$RUNNER_TEMP/litellm.log" | grep -viE 'api_key|key=|bearer|authorization' | tail -12 | cut -c1-300
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
             used="free ($(cut -d: -f2- "$RUNNER_TEMP/chain.txt"))"
           fi
           echo "ENGINE_USED=$used" >> "$GITHUB_ENV"
