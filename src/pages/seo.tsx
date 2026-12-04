@@ -56,6 +56,35 @@ export default function Seo() {
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
     link.href = url;
+
+    let ldScript = document.head.querySelector<HTMLScriptElement>('script#professional-service-ld');
+    if (pathname === "/") {
+      if (!ldScript) {
+        ldScript = document.createElement("script");
+        ldScript.id = "professional-service-ld";
+        ldScript.type = "application/ld+json";
+        document.head.appendChild(ldScript);
+      }
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Kudzanai Chakavarika GIS & Remote Sensing Consulting",
+        "image": "https://portfolio.spatialforce.co.zw/assets/og-image.jpg",
+        "@id": "https://portfolio.spatialforce.co.zw/#service",
+        "url": "https://portfolio.spatialforce.co.zw/",
+        "telephone": "+263779135076",
+        "email": "kudzanaichakavarika67@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bulawayo",
+          "addressCountry": "ZW"
+        },
+        "priceRange": "$$",
+        "areaServed": ["Zimbabwe", "Southern Africa"]
+      });
+    } else if (ldScript) {
+      ldScript.remove();
+    }
   }, [pathname]);
   return null;
 }
