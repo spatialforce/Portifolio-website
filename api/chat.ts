@@ -44,8 +44,11 @@ const NO_ANSWER = "Sorry, I don't have an answer for that. You can email Kudzana
 /* Groq: free tier, OpenAI-style chat completions endpoint.
    Each free model has its own per-minute token limit, so when one is busy (429) or retired, try the next. */
 const GROQ = "https://api.groq.com/openai/v1";
-// The Vercel variable may be named GROQ_API_KEY or Groq_key.
-const groqKey = () => process.env.GROQ_API_KEY || process.env.Groq_key;
+// The Vercel variable may be named GROQ_API_KEY or GROQ_KEY, in any capitalisation.
+const groqKey = () => {
+  const name = Object.keys(process.env).find((k) => /^groq(_api)?_key$/i.test(k) && process.env[k]);
+  return name ? process.env[name] : undefined;
+};
 const PREFS = [/gpt-oss-120b/i, /llama-3\.3-70b/i, /llama-4-maverick/i, /llama-4-scout/i, /qwen/i, /kimi/i, /gpt-oss-20b/i, /llama-3\.1-8b/i, /llama/i];
 let models: string[] | null = null;     // cached list, best first
 let lastGood = 0;                       // index of the model that last answered
