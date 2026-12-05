@@ -1,0 +1,67 @@
+{
+ "base": {
+  "least_cost": 405.7,
+  "len_km": 97.0
+ },
+ "water_as_wetland": {
+  "least_cost": 405.7,
+  "cost_change_pct": 0.0,
+  "len_km": 97.0,
+  "within2km_pct": 100.0,
+  "in_base_corr_pct": 100.0
+ },
+ "fences_over_1km": {
+  "least_cost": 405.7,
+  "cost_change_pct": 0.0,
+  "len_km": 97.0,
+  "within2km_pct": 100.0,
+  "in_base_corr_pct": 100.0
+ },
+ "all_fences": {
+  "least_cost": 405.7,
+  "cost_change_pct": 0.0,
+  "len_km": 97.0,
+  "within2km_pct": 100.0,
+  "in_base_corr_pct": 100.0
+ },
+ "thresholds_km2": {
+  "2.5": 772.0,
+  "5": 1369.0,
+  "10": 2415.0,
+  "15": 3551.0,
+  "20": 4583.0,
+  "30": 5874.0
+ },
+ "panda_crop_km2": {
+  "now": 253.0,
+  "after": 1654.0
+ },
+ "farms_plus_5km": {
+  "least_cost": 412.0,
+  "cost_change_pct": 1.6,
+  "len_km": 97.2,
+  "within2km_pct": 100.0,
+  "in_base_corr_pct": 100.0
+ },
+ "pinch_blocked": {
+  "least_cost": 416.6,
+  "cost_change_pct": 2.7,
+  "len_km": 96.0,
+  "within2km_pct": 96.3,
+  "in_base_corr_pct": 100.0
+ },
+ "circuit": {
+  "grid_m": 500,
+  "nodes": 391655,
+  "pinch_current_pctile": 99.0,
+  "path_current_median_pctile": 99.2,
+  "share_current_in_corridor_pct": 14.6,
+  "corridor_area_share_pct": 3.3,
+  "max_current_xy": [
+   378950,
+   7943250
+  ],
+  "max_current_km_from_pinch": 24.0,
+  "top1pct_in_corridor_pct": 56.7
+ }
+}

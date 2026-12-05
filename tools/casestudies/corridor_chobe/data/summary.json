@@ -5,7 +5,7 @@
   100
  ],
  "land_km2": 98057,
- "hw_km2": 14686,
+ "hw_km2": 14664,
  "cz_km2": 10514,
  "gap_km": 66.5,
  "ahp": {
@@ -21,13 +21,13 @@
   "CR": 0.0152
  },
  "cost": {
-  "mean": 12.7,
+  "mean": Infinity,
   "median": 8.3,
   "share": {
-   "1-10": 55.7,
+   "1-10": 55.6,
    "10-25": 32.8,
    "25-50": 8.8,
-   "50-101": 2.7
+   "50-101": 2.8
   }
  },
  "factor_mean": {
@@ -38,24 +38,23 @@
   "slp": 1.9
  },
  "lcp": {
-  "length_km": 95.6,
-  "cost": 358.6,
-  "ratio": 1.44,
+  "length_km": 97.2,
+  "cost": 405.6,
+  "ratio": 1.46,
   "lc_km": {
-   "Tree cover": 0.3,
-   "Shrubland": 92.8,
+   "Shrubland": 94.7,
    "Grassland": 2.5
   },
   "road_crossings": 1,
-  "prot_km": 44.2,
+  "prot_km": 45.9,
   "wma_km": 0.0,
   "elev_min": 1031,
-  "elev_max": 1064,
-  "mean_cost": 3.9,
+  "elev_max": 1077,
+  "mean_cost": 4.5,
   "max_dens": 4.1,
   "start_xy": [
-   374250.0,
-   7922550.0
+   375950.0,
+   7918650.0
   ],
   "end_xy": [
    308250.0,
@@ -63,10 +62,10 @@
   ],
   "border": [
    {
-    "km_along": 0.6,
+    "km_along": 0.0,
     "lonlat": [
-     25.803,
-     -18.788
+     25.823,
+     -18.82
     ]
    }
   ],
@@ -74,47 +73,47 @@
  },
  "corridor": {
   "area_km2": {
-   "high": 1165.0,
-   "moderate": 1134.0,
-   "low": 1144.0
+   "high": 1370.0,
+   "moderate": 1045.0,
+   "low": 2166.0
   },
   "lc_pct": {
    "Tree cover": 0.1,
-   "Shrubland": 95.2,
+   "Shrubland": 95.1,
    "Grassland": 4.7,
    "Cropland": 0.0,
    "Built-up": 0.0,
    "Bare": 0.0,
    "Wetland": 0.0
   },
-  "people": 1540,
-  "people_high": 841,
-  "prot_pct": 45.6,
+  "people": 1613,
+  "people_high": 959,
+  "prot_pct": 44.9,
   "wma_pct": 0.0,
   "dens_mean": 0.7
  },
  "pinch": {
-  "width_km": 7.7,
-  "km_along": 15.7,
+  "width_km": 6.4,
+  "km_along": 2.1,
   "xy": [
-   359650.0,
-   7920050.0
+   374350.0,
+   7919650.0
   ],
   "lc": "Shrubland",
-  "dens": 1.0,
-  "d_road_m": 7000
+  "dens": 0.8,
+  "d_road_m": 21155
  },
  "width": {
-  "median": 12.0,
+  "median": 12.6,
   "lt2_km": 0.0
  },
  "gbif": {
   "n": 88,
   "in_protected": 52,
   "median_rec": 8.1,
-  "median_bg": 7.9,
-  "U": 448895.5,
-  "p": 0.6287095036557881,
+  "median_bg": 8.0,
+  "U": 448500.5,
+  "p": 0.6231832615097446,
   "years": [
    1983,
    2025
@@ -129,7 +128,7 @@
     "wat": 0.097,
     "slp": 0.062
    },
-   "len_km": 95.5,
+   "len_km": 97.1,
    "in_corr_pct": 100.0,
    "within2km_pct": 100.0
   },
@@ -141,9 +140,9 @@
     "wat": 0.2,
     "slp": 0.2
    },
-   "len_km": 99.3,
+   "len_km": 101.1,
    "in_corr_pct": 100.0,
-   "within2km_pct": 86.7
+   "within2km_pct": 86.9
   },
   "Land cover first": {
    "weights": {
@@ -153,7 +152,7 @@
     "wat": 0.097,
     "slp": 0.062
    },
-   "len_km": 93.8,
+   "len_km": 95.3,
    "in_corr_pct": 100.0,
    "within2km_pct": 100.0
   },
@@ -165,7 +164,7 @@
     "wat": 0.069,
     "slp": 0.044
    },
-   "len_km": 93.7,
+   "len_km": 95.3,
    "in_corr_pct": 100.0,
    "within2km_pct": 98.7
   },
@@ -177,8 +176,8 @@
     "wat": 0.0,
     "slp": 0.068
    },
-   "len_km": 80.8,
-   "in_corr_pct": 34.3,
+   "len_km": 81.2,
+   "in_corr_pct": 36.5,
    "within2km_pct": 2.9
   }
  }

@@ -27,6 +27,8 @@ lake = ras(lakes.geometry) if len(lakes) else np.zeros((H, W), bool)
 M = inside & ~lake                                    # land in Zimbabwe and Botswana; Zambia, Namibia and lakes are barriers
 hw = rasterize(pa[pa.NAME.eq("Hwange") & pa.DESIG_ENG.eq("National Park")].geometry, (H, W), transform=TR, fill=0, default_value=1).astype(bool) & M
 cz = rasterize(pa[pa.NAME.eq("Chobe National Park")].geometry, (H, W), transform=TR, fill=0, default_value=1).astype(bool) & M
+ZW = rasterize(land[land.NAME.eq("Zimbabwe")].geometry, (H, W), transform=TR, fill=0, default_value=1).astype(bool)
+hw &= ZW; cz &= ~ZW                                   # each park on its own side of the border line, so a path must cross the border
 prot = pa[pa.DESIG_ENG.isin(["National Park", "Safari Area", "State Forest", "Recreation Park", "Forest Reserve"])]
 PROT = rasterize(prot.geometry, (H, W), transform=TR, fill=0, default_value=1).astype(bool) & M
 WMA = rasterize(pa[pa.DESIG_ENG.eq("Wildlife Management Area")].geometry, (H, W), transform=TR, fill=0, default_value=1).astype(bool) & M & ~PROT
@@ -57,8 +59,13 @@ WTS = dict(zip(FAC, w))
 FENCE = ras(fences.geometry) & M
 
 
+BORDER = np.load("data/border_r.npy")                      # cordon fence permeability from KAZA collar crossings (border.py)
+USE_BORDER = True
+
 def cost_of(wts):
-    c = sum(wts[n] * FAC[n] for n in FAC); c = np.where(FENCE, 100.0, c); c = np.where(M, c, np.inf); return c.astype("float64")
+    c = sum(wts[n] * FAC[n] for n in FAC); c = np.where(FENCE, 100.0, c)
+    if USE_BORDER: c = np.where(np.isnan(BORDER), c, BORDER)
+    c = np.where(M, c, np.inf); return c.astype("float64")
 
 
 def run(wts):
