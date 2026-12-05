@@ -1,6 +1,7 @@
 # Daily growth team meeting. Runs on GitHub's servers, so the laptop can be off.
 # Engine: Claude (CLAUDE_CODE_OAUTH_TOKEN secret) first. If that is missing, expired or out of usage,
-# the same agents run on free models through a LiteLLM proxy (NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY).
+# the same agents run in OpenCode on its free models (OPENCODE_API_KEY), and last on free models through a
+# LiteLLM proxy (NVIDIA, Gemini, OpenRouter, Groq, Cohere keys).
 # Set the repo variable GROWTH_AUTOMERGE=true to let passing runs merge themselves.
 name: Growth team
 
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       engine:
-        description: 'auto, claude or free'
+        description: 'auto, claude, opencode or free'
         default: auto
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
       - name: Install tools
         run: |
           npm ci --no-audit --no-fund
-          npm i -g @anthropic-ai/claude-code
+          npm i -g @anthropic-ai/claude-code opencode-ai
           pip install -q geopandas rasterio matplotlib shapely pyproj requests pillow pystac-client planetary-computer
 
       - name: Pick branch
@@ -71,6 +72,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           DISABLE_TELEMETRY: '1'
         run: |
           set +e
@@ -86,10 +88,32 @@ jobs:
               echo "Claude unavailable (exit $code), switching to free models"
             fi
           fi
-          if [ "$used" = none ] && [ "$ENGINE" != claude ]; then
+          # OpenCode: its free models only work inside OpenCode itself. Agents are generated from .claude/agents
+          # into OpenCode's global folder, so nothing new appears in the repo and there is one copy of each agent.
+          if [ "$used" = none ] && { [ "$ENGINE" = auto ] || [ "$ENGINE" = opencode ]; }; then
+            if [ -z "$OPENCODE_API_KEY" ]; then echo "::warning::Secret OPENCODE_API_KEY is not set"; fi
+            node growth/opencode_agents.mjs "$HOME/.config/opencode/agents"
+            opencode models opencode > "$RUNNER_TEMP/oc_models.txt" 2>&1
+            echo '#### OpenCode' >> "$GITHUB_STEP_SUMMARY"
+            for m in deepseek-v4.1-flash-free mimo-v2.6-flash-free nemotron-3.5-super-vl-free big-pickle; do
+              grep -q "opencode/$m\b" "$RUNNER_TEMP/oc_models.txt" || { echo "- $m: not offered today" >> "$GITHUB_STEP_SUMMARY"; continue; }
+              before=$(git rev-parse HEAD); t0=$(date +%s)
+              timeout 110m opencode run --model "opencode/$m" --agent growth-lead --auto "$PROMPT" > "$RUNNER_TEMP/opencode.log" 2>&1
+              code=$?; mins=$(( ($(date +%s) - t0) / 60 ))
+              tail -25 "$RUNNER_TEMP/opencode.log"
+              # Count it as a real meeting only if the journal was written (committed or not).
+              if ! git diff --quiet "$before" -- growth/JOURNAL.md || [ "$(git rev-parse HEAD)" != "$before" ]; then
+                used="opencode ($m)"; echo "- $m: worked (${mins} min, exit $code)" >> "$GITHUB_STEP_SUMMARY"; break
+              fi
+              echo "- $m: no work done (${mins} min, exit $code)" >> "$GITHUB_STEP_SUMMARY"
+              { echo '```'; tail -8 "$RUNNER_TEMP/opencode.log" | grep -viE 'key|bearer|authorization' | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+              git checkout -q -- . && git clean -qfd -e node_modules   # throw away half-done edits before the next model
+            done
+          fi
+          if [ "$used" = none ] && { [ "$ENGINE" = auto ] || [ "$ENGINE" = free ]; }; then
             if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then echo "::warning::Secret CLAUDE_CODE_OAUTH_TOKEN is not set"; fi
             if ! node growth/pick_model.mjs "$RUNNER_TEMP/litellm.json" > "$RUNNER_TEMP/chain.txt"; then
-              echo "::error::No model available. Claude was refused or missing, and no free model key (NVIDIA, Gemini, OpenRouter, Groq, Cohere) worked."
+              echo "::error::No model available. Claude and OpenCode did not work, and no free model key (NVIDIA, Gemini, OpenRouter, Groq, Cohere) worked."
               echo "No model available: nothing ran." >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
