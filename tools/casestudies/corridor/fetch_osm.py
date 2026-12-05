@@ -1,7 +1,7 @@
 """OpenStreetMap roads (trunk to tertiary), settlements (place nodes) and rivers for the study box, via Overpass."""
 import json, time, urllib.request, geopandas as gpd
 from shapely.geometry import LineString, Point
-BB = "-19.12,25.88,-17.28,29.22"
+BB = "-20.07,25.53,-17.28,29.22"
 Q = {"roads": 'way["highway"~"^(motorway|trunk|primary|secondary|tertiary)(_link)?$"]({b});out geom tags;',
      "places": 'node["place"~"^(city|town|village|hamlet)$"]({b});out;',
      "rivers": 'way["waterway"="river"]({b});out geom tags;'}

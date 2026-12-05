@@ -75,33 +75,33 @@ function FactorTable() {
 }
 
 const T3 = [
-  ["Low (1 to 10)", "31.3"],
-  ["Moderate (10 to 25)", "22.2"],
-  ["High (25 to 50)", "25.7"],
-  ["Very high (50 to 100)", "20.9"],
+  ["Low (1 to 10)", "31.6"],
+  ["Moderate (10 to 25)", "29.7"],
+  ["High (25 to 50)", "21.8"],
+  ["Very high (50 to 100)", "16.9"],
 ];
 
 const T4 = [
-  ["High (within 5 % of the least cost)", "1 443", "619"],
-  ["Moderate (5 to 10 %)", "699", "1 781"],
-  ["Low (10 to 20 %)", "1 415", "—"],
+  ["High (within 5 % of the least cost)", "1 444", "620"],
+  ["Moderate (5 to 10 %)", "700", "1 782"],
+  ["Low (10 to 20 %)", "1 421", "—"],
 ];
 
 const T5 = [
   ["Deka Safari Area", "Safari area", "1.7"],
   ["Lubu", "Wildlife management area", "10.2"],
-  ["Nekatambe", "Wildlife management area", "23.3"],
+  ["Nekatambe", "Wildlife management area", "21.8"],
   ["Saba-Lubanda", "Wildlife management area", "29.6"],
   ["Sikalenge", "Wildlife management area", "21.4"],
-  ["Communal land outside these areas", "—", "66.5"],
+  ["Communal land outside these areas", "—", "69.3"],
 ];
 
 const T6 = [
-  ["Base (AHP weights)", "152.5", "100", "100"],
-  ["Equal weights (0.2 each)", "159.9", "67.7", "50.6"],
-  ["Land cover first (people and land cover swapped)", "153.1", "100", "100"],
-  ["People doubled", "150.6", "100", "100"],
-  ["Without water", "150.3", "100", "69.2"],
+  ["Base (AHP weights)", "153.9", "100", "100"],
+  ["Equal weights (0.2 each)", "164.0", "68.3", "44.2"],
+  ["Land cover first (people and land cover swapped)", "154.6", "100", "100"],
+  ["People doubled", "150.8", "100", "100"],
+  ["Without water", "150.4", "100", "69.2"],
 ];
 
 const A = ({ href }: { href: string }) => <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>;
@@ -127,7 +127,7 @@ export default function CorridorCaseStudy() {
       </ol>
 
       <h2>3 Study area</h2>
-      <p>The study area is a box from 25.95° E to 29.15° E and from 19.05° S to 17.35° S in Matabeleland North, holding 55 788 km² of land in Zimbabwe (Map 1). Zambia and Lake Kariba to the north were treated as closed to movement, because the study is concerned with the route inside Zimbabwe. The box holds the northern half of Hwange National Park (7 343 km² of its 14 651 km²), the whole of Chizarira National Park (1 947 km²), the Matetsi, Deka, Sijarira, Chete and Chirisa safari areas, several state forests and a ring of wildlife management areas. The shortest straight line between the two parks is 115.3 km. The land rises from about 500 m in the Zambezi valley to over 1 300 m in the Chizarira hills and it is covered mainly by mopane and miombo woodland and shrubland. People live in scattered villages, densest along the Bulawayo to Victoria Falls highway and the road to Binga.</p>
+      <p>The study area is a box from 25.6° E to 29.15° E and from 20.0° S to 17.35° S in Matabeleland North, holding 90 653 km² of land in Zimbabwe (Map 1). Zambia and Lake Kariba to the north were treated as closed to movement, because the study is concerned with the route inside Zimbabwe. The box holds the whole of Hwange National Park (14 668 km²), the whole of Chizarira National Park (1 947 km²), the Matetsi, Deka, Sijarira, Chete and Chirisa safari areas, several state forests and a ring of wildlife management areas. The shortest straight line between the two parks is 115.3 km. The land rises from about 500 m in the Zambezi valley to over 1 300 m in the Chizarira hills and it is covered mainly by mopane and miombo woodland and shrubland. People live in scattered villages, densest along the Bulawayo to Victoria Falls highway and the road to Binga.</p>
       <Fig src={map1} cap="Map 1. Study Area Map, showing Hwange and Chizarira National Parks and the safari areas and forests around them." />
 
       <h2>4 Data and methods</h2>
@@ -151,49 +151,49 @@ export default function CorridorCaseStudy() {
 
       <h2>5 Results</h2>
       <h3>Resistance to elephant movement</h3>
-      <p>Most of the land between the parks is woodland or shrubland, which elephants cross easily (Map 2). Cropland and settlement are found mainly along the main roads and around Hwange town, Dete, Lupane and Binga. Of the five factors, population density and distance to water had the highest mean resistance (42.4 and 39.8 out of 100), while slope had the lowest (3.8), because steep ground is found only on the escarpments (Map 3).</p>
+      <p>Most of the land between the parks is woodland or shrubland, which elephants cross easily (Map 2). Cropland and settlement are found mainly along the main roads and around Hwange town, Dete, Lupane and Binga. Of the five factors, distance to water and population density had the highest mean resistance (45.8 and 35.4 out of 100), while slope had the lowest (2.8), because steep ground is found only on the escarpments (Map 3).</p>
       <Fig src={map2} cap="Map 2. Land Cover Map (2021)." />
       <Fig src={map3} cap="Map 3. Resistance Factors Map, each factor reclassified from 1 (easy to cross) to 100 (hard to cross)." />
-      <p>The combined resistance had a mean of 28.5 and a median of 20.7 (Map 4). Close to a third of the land (31.3 %) fell in the low class and about a fifth (20.9 %) in the very high class (Table 3). Low resistance covers the woodland of the parks, the safari areas and much of the communal land in the north of Hwange District and in Binga. The highest values follow the roads and the villages around them and form a belt along the Bulawayo to Victoria Falls highway on the northern edge of Hwange National Park.</p>
+      <p>The combined resistance had a mean of 25.2 and a median of 12.9 (Map 4). Close to a third of the land (31.6 %) fell in the low class and about a sixth (16.9 %) in the very high class (Table 3). Low resistance covers the woodland of the parks, the safari areas and much of the communal land in the north of Hwange District and in Binga. The highest values follow the roads and the villages around them and form a belt along the Bulawayo to Victoria Falls highway on the northern edge of Hwange National Park.</p>
       <Table cap="Table 3. Share of the land in each resistance class" head={["Resistance class", "Share of land (%)"]} rows={T3} num={1}
-        src="Source: this study. Land in Zimbabwe inside the study area, 55 788 km²." />
+        src="Source: this study. Land in Zimbabwe inside the study area, 90 653 km²." />
       <Fig src={map4} cap="Map 4. Resistance Surface Map, the weighted sum of the five factors." />
 
       <h3>Least-cost path and corridor</h3>
-      <p>The least-cost path leaves Hwange National Park at its north-eastern corner, near the Deka Safari Area and heads north-east to enter Chizarira National Park on its western side (Map 5). At 152.6 km it is about one third longer (ratio 1.32) than the straight line between the parks, because it bends round the villages along the roads. Its accumulated cost was 717.0 and its mean cost per cell 4.6, less than a quarter of the median for the whole area. The path starts at about 990 m, drops into the lowlands south of the Zambezi valley to a lowest point of 544 m and climbs to 1 096 m before it reaches Chizarira.</p>
-      <p>The corridor within 10 % of the least cost covers 2 142 km², of which 1 443 km² is high corridor and 699 km² moderate (Table 4). A further 1 415 km² falls in the low class. The corridor is widest in its first 50 km north-east of Hwange, where it is about 10 km across and narrowest where it crosses the Binga road.</p>
+      <p>The least-cost path leaves Hwange National Park at its north-eastern corner, near the Deka Safari Area and heads north-east to enter Chizarira National Park on its western side (Map 5). At 154.0 km it is about one third longer (ratio 1.34) than the straight line between the parks, because it bends round the villages along the roads. Its accumulated cost was 717.5 and its mean cost per cell 4.6, less than a quarter of the median for the whole area. The path starts at about 990 m, drops into the lowlands south of the Zambezi valley to a lowest point of 544 m and climbs to 1 096 m before it reaches Chizarira.</p>
+      <p>The corridor within 10 % of the least cost covers 2 144 km², of which 1 444 km² is high corridor and 700 km² moderate (Table 4). A further 1 421 km² falls in the low class. The corridor is widest in its first 50 km north-east of Hwange, where it is about 10 km across and narrowest where it crosses the Binga road.</p>
       <Table cap="Table 4. Area and population of the corridor classes" head={["Corridor class", "Area (km²)", "People"]} rows={T4} num={1}
         src="Source: this study, from WorldPop 2020. People are rounded to the nearest whole number and are not given for the low class, which lies outside the corridor used in this study." />
       <Fig src={map5} cap="Map 5. Least-Cost Corridor Map, the corridor classes and the least-cost path between Hwange and Chizarira National Parks." />
 
       <h3>Conditions along the corridor</h3>
-      <p>Woodland made up more than half of the path (88.0 km) and shrubland most of the rest (63.1 km), with only 1.5 km of grassland and no cropland (Figure 1). In the corridor as a whole shrubland was the main cover (60.5 %), followed by tree cover (35.4 %), with small areas of grassland (2.4 %) and cropland (1.6 %). About 2 400 people live in the corridor, 619 of them in the high class, at a mean density of 1.1 people per km². The highest density on the path itself was 6.0 people per km².</p>
+      <p>Woodland made up more than half of the path (88.8 km) and shrubland most of the rest (63.6 km), with only 1.5 km of grassland and no cropland (Figure 1). In the corridor as a whole shrubland was the main cover (60.5 %), followed by tree cover (35.5 %), with small areas of grassland (2.4 %) and cropland (1.6 %). About 2 400 people live in the corridor, 620 of them in the high class, at a mean density of 1.1 people per km². The highest density on the path itself was 6.0 people per km².</p>
       <Fig src={fig1} cap="Figure 1. Land cover along the least-cost path." />
-      <p>The path crosses three main roads: the Bulawayo to Victoria Falls highway at km 18.9, the Binga road at km 69.7 and a smaller road at km 133.8. Each crossing appears as a peak in the resistance along the path (Figure 2). Only 1.7 km of the path lies in a protected area, in the Deka Safari Area. Most of it (84.4 km, or 55 %) runs through four wildlife management areas, Lubu, Nekatambe, Saba-Lubanda and Sikalenge and the remaining 66.5 km crosses communal land (Table 5). Of the corridor as a whole, 4.9 % is protected land and 47.5 % is in wildlife management areas.</p>
+      <p>The path crosses three main roads: the Bulawayo to Victoria Falls highway at km 18.8, the Binga road at km 71.1 and a smaller road at km 135.2. Each crossing appears as a peak in the resistance along the path (Figure 2). Only 1.7 km of the path lies in a protected area, in the Deka Safari Area. Most of it (83.0 km, or 54 %) runs through four wildlife management areas, Lubu, Nekatambe, Saba-Lubanda and Sikalenge and the remaining 69.3 km crosses communal land (Table 5). Of the corridor as a whole, 4.9 % is protected land and 47.5 % is in wildlife management areas.</p>
       <Table cap="Table 5. Length of the least-cost path in each type of land" head={["Area", "Type", "Length (km)"]} rows={T5} num={2}
-        src="Source: this study, from the World Database on Protected Areas. Total 152.6 km." />
+        src="Source: this study, from the World Database on Protected Areas. Total 154.0 km." />
       <Fig src={fig2} cap="Figure 2. Resistance along the least-cost path from Hwange to Chizarira National Park, with the narrowest point of the corridor." />
-      <p>The median width of the corridor along the path was 5.9 km and no part of it was narrower than 2 km. The narrowest point (2.2 km) lies at km 68.7, about 1 km before the path crosses the Binga road (Map 6). The land there is woodland, but it lies 860 m from the road and has 4.2 people per km² and settlement lines the road on both sides. Map 6 shows the corridor passing between areas of higher population density along the roads.</p>
+      <p>The median width of the corridor along the path was 6.0 km and no part of it was narrower than 2 km. The narrowest point (2.2 km) lies at km 70.1, about 1 km before the path crosses the Binga road (Map 6). The land there is woodland, but it lies 860 m from the road and has 4.2 people per km² and settlement lines the road on both sides. Map 6 shows the corridor passing between areas of higher population density along the roads.</p>
       <Fig src={map6} cap="Map 6. Corridor Pressures Map, population density, main roads and the narrowest point of the corridor." />
 
       <h3>Sensitivity to the weights</h3>
-      <p>The path was stable under three of the four other weight sets (Table 6, Figure 3). When land cover and population were swapped, or the population weight doubled, the new path lay wholly inside the base corridor and within 2 km of the base path. When the water factor was removed, the path stayed inside the corridor but only 69.2 % of it lay within 2 km of the base path, because it no longer followed the rivers. Equal weights gave the greatest change: the path was 7.4 km longer and only about two thirds of it (67.7 %) lay inside the base corridor.</p>
+      <p>The path was stable under three of the four other weight sets (Table 6, Figure 3). When land cover and population were swapped, or the population weight doubled, the new path lay wholly inside the base corridor and within 2 km of the base path. When the water factor was removed, the path stayed inside the corridor but only 69.2 % of it lay within 2 km of the base path, because it no longer followed the rivers. Equal weights gave the greatest change: the path was 10.1 km longer and only about two thirds of it (68.3 %) lay inside the base corridor.</p>
       <Table cap="Table 6. Least-cost paths under other weight sets" head={["Weight set", "Length (km)", "Inside base corridor (%)", "Within 2 km of base path (%)"]} rows={T6} num={1}
-        src="Source: this study. The base length differs from 152.6 km by 0.1 km because lengths in this table were measured between cell centres." />
+        src="Source: this study. The base length differs from 154.0 km by 0.1 km because lengths in this table were measured between cell centres." />
       <Fig src={fig3} cap="Figure 3. Share of each alternative path inside the base corridor and within 2 km of the base path." />
 
       <h2>6 Discussion</h2>
       <p>An easy route for elephants still exists between Hwange and Chizarira. It runs through woodland and shrubland, carries few people and is nowhere narrower than about 2 km. That fits studies showing that elephants in the region favour woodland near water and avoid settled land (Hoare and du Toit, 1999; Roever et al. 2013). The route leans heavily on the wildlife management areas, which hold more than half of the path and almost half of the corridor. These areas have no legal protection as parks and are open to settlement and cultivation. The link is most likely to break at the two road crossings and above all at the Binga road, where the corridor is narrowest and settlement is growing.</p>
       <p>The sensitivity test shows that population and land cover set the position of the path. As long as these two factors carry most of the weight, the path stays where it is. It moved away from the base corridor only when all five factors were weighted equally, so that slope and water counted as much as people. The location of the corridor therefore holds up under reasonable changes in the weights, even if its exact edges are less certain.</p>
-      <p>The model has limits. The resistance values and weights come from the literature and expert judgement, not from tracked elephants and they have not been tested against movement data. An attempt was made to test the model with GBIF records of elephants, but only four usable records fell in the study area, because the locations of elephant sightings on iNaturalist are blurred by about 30 km to protect the animals, so no test was possible. Studies elsewhere have shown that corridors from resistance models can differ from those used by collared elephants, especially between seasons (Osipova et al., 2019). The population data are for 2020 and the land cover for 2021, so newer settlement is not included. OpenStreetMap roads may be incomplete in remote areas. The corridor ends at the border, although elephants also move through Zambia and along the Lake Kariba shore, which were closed in the model.</p>
+      <p>The model has limits. The resistance values and weights come from the literature and expert judgement, not from tracked elephants and they have not been tested against movement data. An attempt was made to test the model with GBIF records of elephants, but only five usable records fell in the study area, because the locations of elephant sightings on iNaturalist are blurred by about 30 km to protect the animals, so no test was possible. Studies elsewhere have shown that corridors from resistance models can differ from those used by collared elephants, especially between seasons (Osipova et al., 2019). The population data are for 2020 and the land cover for 2021, so newer settlement is not included. OpenStreetMap roads may be incomplete in remote areas. The corridor ends at the border, although elephants also move through Zambia and along the Lake Kariba shore, which were closed in the model.</p>
 
       <h2>7 Recommendations</h2>
       <p>The Hwange and Binga rural district councils should keep the wildlife management areas of Lubu, Nekatambe, Saba-Lubanda and Sikalenge free of new fields and settlement, since together they carry more than half of the path. Land use plans for these wards should mark the corridor shown on Map 5.</p>
-      <p>The crossing of the Binga road near km 69, where the corridor narrows to about 2 km, should be treated as a priority. New homesteads there should be discouraged and warning signs and lower speed limits should be placed where the path crosses the Binga road and the Bulawayo to Victoria Falls highway.</p>
+      <p>The crossing of the Binga road near km 71, where the corridor narrows to about 2 km, should be treated as a priority. New homesteads there should be discouraged and warning signs and lower speed limits should be placed where the path crosses the Binga road and the Bulawayo to Victoria Falls highway.</p>
       <p>The Zimbabwe Parks and Wildlife Management Authority should collar elephants in the north-east of Hwange and in Chizarira, so that the corridor can be tested against real movements and the resistance values fitted from data. The analysis should be repeated when newer population and land cover data become available, so that the narrowing of the corridor can be tracked.</p>
 
       <h2>8 Conclusion</h2>
-      <p>A resistance surface built from population, land cover, roads, water and slope gives a 152.6 km least-cost path for elephants between Hwange and Chizarira National Parks and a corridor of 2 142 km² within 10 % of the least cost. The path runs mainly through woodland and shrubland, crosses three main roads and spends more than half of its length in four wildlife management areas. It is narrowest, at 2.2 km, beside the Binga road. Under most other weight sets the path stayed in the same place, so the corridor looks like a stable feature of the landscape, but one that rests on land without formal protection.</p>
+      <p>A resistance surface built from population, land cover, roads, water and slope gives a 154.0 km least-cost path for elephants between Hwange and Chizarira National Parks and a corridor of 2 144 km² within 10 % of the least cost. The path runs mainly through woodland and shrubland, crosses three main roads and spends more than half of its length in four wildlife management areas. It is narrowest, at 2.2 km, beside the Binga road. Under most other weight sets the path stayed in the same place, so the corridor looks like a stable feature of the landscape, but one that rests on land without formal protection.</p>
 
       <h2>References</h2>
       <div className="tc__ref">

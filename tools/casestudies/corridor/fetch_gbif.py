@@ -2,7 +2,7 @@
 Used only to check the resistance surface (are records in low-cost land?), not to build it."""
 import json, urllib.request, csv
 key = json.load(urllib.request.urlopen("https://api.gbif.org/v1/species/match?name=Loxodonta%20africana"))["usageKey"]
-geo = "POLYGON((25.95 -19.05,29.15 -19.05,29.15 -17.35,25.95 -17.35,25.95 -19.05))".replace(" ", "%20").replace(",", "%2C")
+geo = "POLYGON((25.6 -20.0,29.15 -20.0,29.15 -17.35,25.6 -17.35,25.6 -20.0))".replace(" ", "%20").replace(",", "%2C")
 out, off = [], 0
 while True:
     u = (f"https://api.gbif.org/v1/occurrence/search?taxonKey={key}&geometry={geo}&hasCoordinate=true&hasGeospatialIssue=false"

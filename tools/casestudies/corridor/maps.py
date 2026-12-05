@@ -13,7 +13,7 @@ mpl.rcParams.update({"font.family": "Arial", "font.size": 9})
 os.makedirs("out", exist_ok=True)
 AUTHOR = "© Kudzanai Chakavarika"; FG = "#222222"
 HALO = [pe.withStroke(linewidth=2.2, foreground="white")]
-EXT = (25.95, 29.15, -19.05, -17.35); ASPECT = 1 / np.cos(np.radians(18.2))
+EXT = (25.6, 29.15, -20.0, -17.35); ASPECT = 1 / np.cos(np.radians(18.7))
 G = json.load(open("raw/grid.json")); TR = Affine(G["res"], 0, G["x0"], 0, -G["res"], G["y1"])
 GR = 0.001; GW, GH = round((EXT[1] - EXT[0]) / GR), round((EXT[3] - EXT[2]) / GR); GT = Affine(GR, 0, EXT[0], 0, -GR, EXT[3])
 Z = np.load("data/rasters.npz"); SM = json.load(open("data/summary.json")); PROF = pd.read_csv("data/profile.csv")

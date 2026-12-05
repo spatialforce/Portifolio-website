@@ -5,7 +5,7 @@ import sys, json, numpy as np, rasterio
 from rasterio.warp import reproject, Resampling
 from rasterio.transform import from_origin
 from pyproj import Transformer
-EXT = (25.95, 29.15, -19.05, -17.35); R = 100
+EXT = (25.6, 29.15, -20.0, -17.35); R = 100
 t = Transformer.from_crs(4326, 32735, always_xy=True)
 xs, ys = zip(*[t.transform(x, y) for x in (EXT[0], EXT[1]) for y in (EXT[2], EXT[3])])
 X0, X1 = (min(xs) // R) * R - 2000, (max(xs) // R + 1) * R + 2000
@@ -40,7 +40,7 @@ want = sys.argv[1:] or ["lc", "dem", "slope", "pop"]
 WC = [f"/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{t}_Map.tif"
       for t in ("S21E024", "S21E027", "S18E024", "S18E027")]
 DEM = [f"/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S{la:02d}_00_E{lo:03d}_00_DEM/Copernicus_DSM_COG_10_S{la:02d}_00_E{lo:03d}_00_DEM.tif"
-       for la in (20, 19, 18) for lo in (25, 26, 27, 28, 29)]
+       for la in (21, 20, 19, 18) for lo in (25, 26, 27, 28, 29)]
 if "lc" in want: warp(WC, "lc", Resampling.mode, "uint8", ovr=1)
 if "dem" in want: warp(DEM, "dem", Resampling.average, "float32", ovr=0)
 if "slope" in want: warp(DEM, "slope", Resampling.average, "float32", ovr=0, fn=slope)
