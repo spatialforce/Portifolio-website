@@ -56,7 +56,7 @@ jobs:
           if [ -n "$open" ]; then
             git fetch -q origin "$open" && git checkout -q -B "$open" "origin/$open"
           else
-            git checkout -q -b "growth/$(date -u +%F)"
+            git checkout -q -b "growth/$(date -u +%F-%H%M)"
           fi
           git config user.name "growth-team"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
