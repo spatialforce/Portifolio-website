@@ -34,8 +34,10 @@ jobs:
 
           const { deployments } = await api(`/v6/deployments?projectId=${project.id}&limit=100`);
           const state = (d) => d.readyState || d.state;
-          const backup = deployments
-            .filter((d) => d.uid !== live && d.target === 'production' && state(d) === 'READY')
+          // The full list does not always label production builds, so ask for them separately.
+          const prod = (await api(`/v6/deployments?projectId=${project.id}&target=production&limit=100`)).deployments;
+          const backup = prod
+            .filter((d) => d.uid !== live && state(d) === 'READY')
             .sort((a, b) => b.created - a.created)[0]?.uid;
           const keep = new Set([live, backup].filter(Boolean));
           const busy = new Set(['BUILDING', 'QUEUED', 'INITIALIZING']);
