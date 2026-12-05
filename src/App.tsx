@@ -160,8 +160,9 @@ export function AppRoutes() {
         <Route path="/case-studies/bulawayo-landfill" element={<LandfillCaseStudy />} />
         <Route path="/case-studies/shurugwi-soil-erosion" element={<ShurugwiCaseStudy />} />
         <Route path="/case-studies/baobab-habitat-suitability" element={<BaobabCaseStudy />} />
-        <Route path="/case-studies/hwange-chobe-corridor" element={<CorridorCaseStudy />} />
-        <Route path="/case-studies/hwange-chizarira-corridor" element={<Navigate to="/case-studies/hwange-chobe-corridor" replace />} />
+        <Route path="/case-studies/hwange-nxai-corridor" element={<CorridorCaseStudy />} />
+        <Route path="/case-studies/hwange-chobe-corridor" element={<Navigate to="/case-studies/hwange-nxai-corridor" replace />} />
+        <Route path="/case-studies/hwange-chizarira-corridor" element={<Navigate to="/case-studies/hwange-nxai-corridor" replace />} />
         <Route path="/case-studies/mukuvisi-runoff" element={<MukuvisiCaseStudy />} />
         <Route path="/case-studies/rainfall-interpolation" element={<InterpolationCaseStudy />} />
         <Route path="/case-studies" element={<Navigate to="/projects" replace />} />

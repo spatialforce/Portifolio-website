@@ -34,7 +34,7 @@ import cs19 from "../assets/casestudies/kariba/map3_exposed.webp";
 import cs20 from "../assets/casestudies/bulawayo-landfill/map4_suitability.webp";
 import cs21 from "../assets/casestudies/shurugwi-soil-erosion/map4_gully.webp";
 import cs22 from "../assets/casestudies/baobab-habitat-suitability/map4_suitability.webp";
-import cs23 from "../assets/casestudies/hwange-chobe-corridor/map5_corridor.webp";
+import cs23 from "../assets/casestudies/hwange-nxai-corridor/map5_corridor.webp";
 import cs24 from "../assets/casestudies/mukuvisi-runoff/map6_runoff.webp";
 import cs25 from "../assets/casestudies/rainfall-interpolation/map2_surfaces.webp";
 
@@ -52,8 +52,8 @@ export const CASESTUDIES: Project[] = [
     text: "Six siting criteria weighted by pairwise comparison and overlaid on a 250 m grid, placing the best land for utility-scale solar in Bulilima and Mangwe along the Plumtree transmission corridor." },
   { title: "Habitat Suitability Modelling for the African Baobab (Adansonia digitata) in Zimbabwe Using Maximum Entropy (MaxEnt)", slug: "baobab-habitat-suitability", card: "Baobab Habitat Suitability in Zimbabwe", sub: "Where the climate suits the African baobab, and how much of that land is protected.", img: cs22, place: "Zimbabwe", years: "1981 to 2010 climate",
     text: "About a third of Zimbabwe, 121 857 km², has a climate suitable for the baobab, mainly in the warm south-east lowlands and the Zambezi Valley. Winter temperature is the main control, and only 21.6 % of suitable land lies in protected areas." },
-  { title: "Least-Cost Corridor Analysis for Elephant Movement Between Hwange and Chobe National Parks, Zimbabwe and Botswana", slug: "hwange-chobe-corridor", card: "Elephant Corridor Between Hwange and Chobe", sub: "Five weighted resistance factors used to trace the cheapest route and corridor across the border between the two parks.", img: cs23, place: "Hwange and Chobe districts", years: "2020 to 2021",
-    text: "With the border fence set from collared elephant crossings, the cheapest route for elephants between the two parks runs 97.2 km through Botswana shrubland and two forest reserves and crosses the A33 road once. The corridor is narrowest (6.4 km) at the border opening." },
+  { title: "Least-Cost Corridor Analysis for Elephant Movement Between Hwange and Nxai Pan National Parks, Zimbabwe and Botswana", slug: "hwange-nxai-corridor", card: "Elephant Corridor Between Hwange and Nxai Pan", sub: "Five weighted resistance factors used to trace the route with the least human pressure between the two parks.", img: cs23, place: "Hwange, Chobe and Central districts", years: "2020 to 2021",
+    text: "The route with the least human pressure between the two parks runs 136.9 km through Botswana shrubland and the Sibuyu Forest Reserve, crosses no farmland and only the A33 road, and lies inside an official KAZA dispersal area. Its cells hold collared elephant pathways 4.7 times as often as land in general." },
   { title: "Comparison of Spatial Interpolation Methods for Mean Annual Rainfall in Zimbabwe: Inverse Distance Weighting, Kriging and Thin-Plate Splines", slug: "rainfall-interpolation", card: "Comparing Rainfall Interpolation Methods", sub: "Four ways of mapping rainfall from gauges, tested against the gauges and satellite estimates.", img: cs25, place: "Zimbabwe", years: "1961 to 1990",
     text: "Ordinary kriging, universal kriging and a thin-plate spline matched within 1 % at 65 gauges; inverse distance weighting was less accurate. The methods agreed within 50 mm over 60 % of the country." },
   { title: "Watershed Delineation and Surface Runoff Estimation for the Mukuvisi Catchment, Harare, Using the SCS Curve Number Method", slug: "mukuvisi-runoff", card: "Storm Runoff in the Mukuvisi Catchment", sub: "A catchment traced from elevation data and its storm runoff estimated from land cover and soil.", img: cs24, place: "Harare", years: "1981 to 2025",

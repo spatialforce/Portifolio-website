@@ -1,0 +1,78 @@
+{
+ "land_km2": 127397,
+ "straight_km": 112.3,
+ "res_classes_pct": [
+  47.2,
+  38.2,
+  11.0,
+  3.6
+ ],
+ "res_mean": 14.5,
+ "res_median": 11.3,
+ "fac_mean": {
+  "pop": 14.2,
+  "lc": 8.7,
+  "road": 11.6,
+  "wat": 44.0,
+  "slp": 1.8
+ },
+ "people_high": 2021,
+ "people_moderate": 824,
+ "people_low": null,
+ "corr_lc_pct": {
+  "20": 97.0,
+  "30": 2.9
+ },
+ "corr_protected_pct": 28.8,
+ "corr_mean_density": 1.07,
+ "path_lc_km": {
+  "10": 0.9,
+  "20": 135.3,
+  "30": 0.7
+ },
+ "path_elev": [
+  950,
+  1066
+ ],
+ "path_mean_cost": 3.6,
+ "path_pa_km": {
+  "Hwange (National Park)": 0.0,
+  "Nxai Pan National Park (National Park)": 0.1,
+  "Sibuyu Forest Reserve (Forest Reserve)": 37.7
+ },
+ "roads_hit": [
+  [
+   "",
+   "A33",
+   "trunk",
+   24.3
+  ]
+ ],
+ "rail_hit": [],
+ "width_median_km": 13.4,
+ "narrowest": {
+  "km": 2.0,
+  "width_km": 3.7,
+  "lonlat": [
+   25.79,
+   -18.79
+  ],
+  "density": 0.7,
+  "lc": 20
+ },
+ "path_end_lonlat": [
+  24.999,
+  -19.539
+ ],
+ "water_pts": {
+  "total": 6119,
+  "zimbabwe": 1778,
+  "in_hwange": 729,
+  "in_nxai": 140
+ },
+ "counts": {
+  "roads": 1329,
+  "rail": 346,
+  "rivers": 814
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "weights": {
+  "pop": 0.419,
+  "lc": 0.263,
+  "road": 0.16,
+  "wat": 0.097,
+  "slp": 0.062
+ },
+ "all_land_track_pct": 12.3,
+ "water_points": 6119,
+ "hw_km2": 14664,
+ "nx_km2": 2479,
+ "base": {
+  "least_cost": 471.9,
+  "path_km": 136.9,
+  "border_cross_lonlat": [
+   25.802,
+   -18.788
+  ],
+  "border_cross_km": 0.7,
+  "track_blocks_pct": 57.6,
+  "track_ratio": 4.68,
+  "max_density_on_path": 4.9,
+  "cropland_km": 0.0,
+  "built_km": 0.0,
+  "road_crossings": 1,
+  "protected_km": 37.8,
+  "mean_dist_water_km": 1.56,
+  "corridor_km2": {
+   "high": 1838,
+   "moderate": 817,
+   "low": 1719
+  },
+  "corridor_track_pct": 54.4,
+  "corridor_track_ratio": 4.41,
+  "corridor_people": 2846
+ },
+ "no_water": {
+  "least_cost": 335.6,
+  "path_km": 120.1,
+  "border_cross_lonlat": [
+   25.836,
+   -18.833
+  ],
+  "border_cross_km": 0.1,
+  "track_blocks_pct": 45.2,
+  "track_ratio": 3.67,
+  "max_density_on_path": 2.1,
+  "cropland_km": 0.0,
+  "built_km": 0.0,
+  "road_crossings": 1,
+  "protected_km": 28.3,
+  "mean_dist_water_km": 7.04,
+  "note": "weights renormalised without water"
+ }
+}
