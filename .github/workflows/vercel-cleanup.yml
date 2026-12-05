@@ -1,0 +1,51 @@
+# Keeps Vercel deployment storage small: after every deploy, delete every deployment of the portfolio
+# except the live production one and one backup (the newest other ready production deployment).
+# Needs repo secret VERCEL_TOKEN (vercel.com/account/tokens), added by hand.
+name: Vercel cleanup
+
+on:
+  deployment_status:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      PROJECT: portifolio-website
+      TEAM: spatialforces-projects
+    steps:
+      - name: Keep the live deployment and one backup
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::warning::Secret VERCEL_TOKEN is not set; nothing deleted"; exit 0; fi
+          node --input-type=module <<'EOF'
+          const { VERCEL_TOKEN, PROJECT, TEAM } = process.env;
+          const api = (path, method = 'GET') =>
+            fetch(`https://api.vercel.com${path}${path.includes('?') ? '&' : '?'}slug=${TEAM}`, {
+              method, headers: { Authorization: `Bearer ${VERCEL_TOKEN}` },
+            }).then(async (r) => { if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${await r.text()}`); return r.json(); });
+
+          const project = await api(`/v9/projects/${PROJECT}`);
+          const live = project.targets?.production?.id;
+          if (!live) throw new Error('No live production deployment found; deleting nothing.');
+
+          const { deployments } = await api(`/v6/deployments?projectId=${project.id}&limit=100`);
+          const state = (d) => d.readyState || d.state;
+          const backup = deployments
+            .filter((d) => d.uid !== live && d.target === 'production' && state(d) === 'READY')
+            .sort((a, b) => b.created - a.created)[0]?.uid;
+          const keep = new Set([live, backup].filter(Boolean));
+          const busy = new Set(['BUILDING', 'QUEUED', 'INITIALIZING']);
+
+          console.log(`Live: ${live}  Backup: ${backup || 'none'}  Total: ${deployments.length}`);
+          let removed = 0;
+          for (const d of deployments) {
+            if (keep.has(d.uid) || busy.has(state(d))) continue;
+            await api(`/v13/deployments/${d.uid}`, 'DELETE');
+            removed++;
+          }
+          console.log(`Deleted ${removed} old deployments.`);
+          EOF
