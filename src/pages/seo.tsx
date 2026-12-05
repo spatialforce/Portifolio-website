@@ -85,7 +85,6 @@ export default function Seo() {
           "addressLocality": "Bulawayo",
           "addressCountry": "ZW"
         },
-        "priceRange": "$$",
         "areaServed": ["Zimbabwe", "Southern Africa"]
       });
     } else if (ldScript) {
