@@ -9,7 +9,7 @@ const sh = (c) => execSync(c, { encoding: 'utf8' }).trim();
 // Existing files the team may edit (SEO text, routes, sitemap, its own notes).
 const EDIT = [
   /^growth\/(JOURNAL|BACKLOG)\.md$/,
-  /^growth\/(data|outreach|research)\//,
+  /^growth\/(data|research)\//,
   /^public\/sitemap\.xml$/,
   /^public\/robots\.txt$/,
   /^src\/pages\/seo\.tsx$/,
@@ -37,6 +37,12 @@ for (const row of rows) {
     continue;
   }
   bad.push(`${file}: ${status === 'A' ? 'new file outside allowed folders' : status === 'D' ? 'deleted' : 'locked file changed'}`);
+}
+
+// The owner's name must stay in page titles: seo.tsx may not lose any use of NAME.
+const nameUses = (ref) => { try { return (sh(`git show ${ref}:src/pages/seo.tsx`).match(/NAME/g) || []).length; } catch { return 0; } };
+if (rows.some((r) => r.endsWith('	src/pages/seo.tsx')) && nameUses('HEAD') < nameUses(base)) {
+  bad.push('src/pages/seo.tsx: the owner name was removed from page titles');
 }
 
 if (bad.length) {

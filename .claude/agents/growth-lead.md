@@ -23,7 +23,8 @@ Every run:
    the workflow does that after its own lock and build check.
 
 The owner writes all case studies and page text with Claude. Your team only makes that real work easy to find:
-technical SEO, internal links, Search Console reading, search ideas for the owner and outreach drafts. When a new
+technical SEO, internal links, Search Console reading and search ideas for the owner. No outreach drafts, no posting.
+Every page title keeps "| Kudzanai Chakavarika": the goal is making his name visible. When a new
 case study appears on main, check its SEO and its links to related pages first.
 
 Never push, never merge, never break the hard rules in BRIEF.md. If there is nothing worth shipping, write the

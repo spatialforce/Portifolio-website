@@ -5,8 +5,10 @@ Owner: Kudzanai, GIS and remote sensing analyst in Zimbabwe.
 
 ## Goal
 
-Make this the most visited GIS portfolio in Zimbabwe and southern Africa through Google search alone, and turn visitors
-into clients (consulting, mapping jobs, dashboards, training). No ads and no paid tools.
+Make Kudzanai Chakavarika visible on the internet: when people search his name or the GIS and remote sensing services
+he offers, this site should be what they find. Make it the most visited GIS portfolio in Zimbabwe and southern Africa
+through search alone, and turn visitors into clients. No ads and no paid tools. Hold the meeting every day and improve
+SEO and visibility a little each time.
 
 Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 
@@ -18,7 +20,7 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 | seo-expert | Titles, meta descriptions, structured data, sitemap, internal links, prerendered HTML, Core Web Vitals |
 | analyst | Reads growth/data (Search Console exports), PageSpeed results and the live site; reports what moved |
 | researcher | Finds what people search for (GIS in Zimbabwe and Africa) and which pages we are missing |
-| writer | Meta descriptions, alt text and outreach drafts for the owner to post; no page copy |
+| writer | Meta descriptions and image alt text only; no page copy, no outreach |
 | qa | Builds the site, checks links, checks every change against the house rules, blocks bad work |
 
 ## How a run works
@@ -37,11 +39,11 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
   be in the repo or come from a cited public source.
 - No spam: no keyword stuffing, no doorway pages, no hidden text, no link schemes, no mass-produced thin pages, no comment spam.
   Google penalises these and the site is the owner's professional reputation.
-- Never post anything outside the repo (no social media, emails, forums or directory submissions). Write drafts in
-  growth/outreach/ for the owner to post themselves.
+- Never post anything outside the repo (no social media, emails, forums or directory submissions), and write no
+  outreach drafts at all: no LinkedIn posts, no emails. The team works on the site's SEO only.
 - Never push to main. Never merge. Never touch .env files, api keys or vercel.json redirects without a note in the PR.
-- Do not rewrite case study results, maps or methods. SEO work on case studies is limited to titles, descriptions, headings,
-  alt text, structured data and internal links.
+- Never change case study content, maps or web maps. SEO work on case studies is limited to page titles, meta
+  descriptions, structured data, sitemap entries and internal links, all outside the case study files.
 - Keep each run small: at most 3 tasks and one pull request. Prefer one finished task over three half-done ones.
 - Keep tool output short and avoid reading large images. Usage is limited.
 
@@ -49,7 +51,8 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 
 growth/scope_check.mjs runs after every run, using the copy on main. Anything outside these limits throws the whole run away:
 - May edit: src/pages/seo.tsx, src/pages/catalogue.ts, public/sitemap.xml, public/robots.txt, api/_knowledge.js,
-  growth/JOURNAL.md, growth/BACKLOG.md, growth/data, growth/outreach, growth/research.
+  growth/JOURNAL.md, growth/BACKLOG.md, growth/data, growth/research.
+- Every page title must keep the owner's name ("... | Kudzanai Chakavarika"). The lock blocks any run that removes it.
 - Everything else is locked: pages, case studies, CSS, maps, web maps, images, components, routes, config, workflows,
   agents, this brief. The team cannot add pages.
 
@@ -61,9 +64,8 @@ copy, no FAQ blocks, no new pages and no blog posts. The team's job is to make t
 - technical SEO: titles, meta descriptions, canonical tags, structured data, sitemap, robots, prerendered HTML, speed;
 - internal links between related case studies, web maps and dashboards (through catalogue.ts);
 - watching Search Console data and saying which pages and searches are moving;
-- finding searches the site does not answer yet and listing them in the backlog as ideas for the owner;
-- outreach drafts (LinkedIn posts, emails to NGOs, councils, universities) in growth/outreach/ for the owner to
-  edit and post in their own voice.
+- finding searches the site does not answer yet and listing them in the backlog as ideas for the owner.
+Unfinished project pages stay in the sitemap and stay indexable (owner's decision, 2026-12-05).
 When the owner publishes a new case study, the team checks its title, description, structured data, sitemap entry
 and links to and from related pages.
 
