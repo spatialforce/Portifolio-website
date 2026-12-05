@@ -27,7 +27,7 @@ CASE = {
     "harare-health-access": "Network Analysis of Walking Access to Public Health Facilities in Harare Using PostGIS and pgRouting",
     "chimanimani-landslide": "Landslide Susceptibility Mapping of Chimanimani District Using GIS-Based Multi-Criteria Analysis and the Analytic Hierarchy Process",
     "shurugwi-soil-erosion": "Assessment of Soil Erosion and Gully Erosion Risk in Shurugwi District, Zimbabwe",
-    "hwange-chizarira-corridor": "Least-Cost Corridor Analysis for Elephant Movement Between Hwange and Chizarira National Parks, Zimbabwe",
+    "hwange-chobe-corridor": "Least-Cost Corridor Analysis for Elephant Movement Between Hwange and Chobe National Parks, Zimbabwe and Botswana",
     "mukuvisi-runoff": "Watershed Delineation and Surface Runoff Estimation for the Mukuvisi Catchment, Harare, Using the SCS Curve Number Method",
     "rainfall-interpolation": "Comparison of Spatial Interpolation Methods for Mean Annual Rainfall in Zimbabwe: Inverse Distance Weighting, Kriging and Thin-Plate Splines",
     "baobab-habitat-suitability": "Habitat Suitability Modelling for the African Baobab (Adansonia digitata) in Zimbabwe Using Maximum Entropy (MaxEnt)",
