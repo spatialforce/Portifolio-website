@@ -4,12 +4,15 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## SEO tasks
 
-- Baseline audit: titles, descriptions, canonical tags, structured data and word count for every sitemap page.
-- Check every page in src/pages has a sitemap entry and a prerendered HTML file in dist after build.
-- Add Person and ProfessionalService structured data on the home page (only facts already on the site).
-- Internal links between related case studies, through catalogue.ts where the pages read it.
+- Audit the remaining case-study descriptions that `cut()` still truncates and give them complete, place-qualified snippets (seo.tsx overrides, facts from catalogue.ts).
+- Add per-page CreativeWork and BreadcrumbList structured data where the prerenderer can carry it (validate against the current Person + WebSite graph).
+- When new Search Console exports arrive, report which pages and queries moved and tighten titles/descriptions for the weakest pages.
+
+## For the owner to write
+
+- Service pages for real searches: "GIS consultant Zimbabwe", "remote sensing services Zimbabwe", "GIS training Zimbabwe / QGIS course". The owner writes all page copy.
+- Answer common questions in the owner's own pages (flood risk in Chimanimani, landfill siting, solar farm siting) where the team has no page to rank.
 
 ## Later
 
-- Suggest service pages for searches like "GIS consultant Zimbabwe" to the owner (the owner writes them).
-- Outreach drafts in growth/outreach/ for a LinkedIn post about each new case study.
+- Recheck the two project pages added to the sitemap this run once Search Console shows they are indexed.

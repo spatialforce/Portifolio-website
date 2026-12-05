@@ -8,9 +8,15 @@ export const SITE = "https://portfolio.spatialforce.co.zw";
 const NAME = "Kudzanai Chakavarika";
 const HOME = {
   title: `${NAME} | GIS and Remote Sensing Analyst`,
-  text: "GIS and remote sensing analyst in Bulawayo, Zimbabwe. Case studies, web maps, story maps and 3D terrain work in spatial analysis, satellite imagery and cartography.",
+  text: "GIS and remote sensing analyst in Bulawayo, Zimbabwe. Case studies, web maps, story maps and 3D terrain, spatial analysis, satellite imagery and cartography.",
 };
 const cut = (s: string) => (s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "..." : s);
+const CASE_META: Record<string, string> = {
+  "solar-site-suitability": "Solar farm site suitability in Matabeleland South, Zimbabwe. Six weighted criteria on a 250 m grid place the best land in Bulilima and Mangwe.",
+  "chimanimani-flood": "Flood risk map of Chimanimani District, Zimbabwe. High and very high susceptibility covers 31 % of the district and holds about 63 % of buildings and people.",
+  "chimanimani-landslide": "Landslide susceptibility map of Chimanimani District, Zimbabwe. High and very high risk covers 39 % of the district and holds 95 % of mapped landslides.",
+  "bulawayo-landfill": "Landfill site selection for Bulawayo, Zimbabwe. Only 9.4 % is highly or very highly suitable and four candidate sites of 154 to 1 864 ha were found.",
+};
 
 export function lookup(path: string): { title: string; text: string } {
   const p = path.replace(/\/+$/, "") || "/";
@@ -20,7 +26,7 @@ export function lookup(path: string): { title: string; text: string } {
   if (p === "/projects/story-maps") return { title: `Story maps | ${NAME}`, text: "ArcGIS story maps on Zimbabwe's wildlife heartlands and on different ways of mapping geospatial data." };
   if (p === "/projects/dashboards") return { title: `Dashboards | ${NAME}`, text: "Interactive Tableau dashboards built from open data, starting with COVID-19 in the world, SADC and Zimbabwe." };
   let m = p.match(/^\/case-studies\/(.+)$/);
-  if (m) { const c = CASESTUDIES.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(c.text) }; }
+  if (m) { const c = CASESTUDIES.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(CASE_META[c.slug] ?? c.text) }; }
   m = p.match(/^\/projects\/(.+)$/);
   if (m) { const c = PROJECTS.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(c.text) }; }
   m = p.match(/^\/maps\/(.+)$/);
