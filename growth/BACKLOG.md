@@ -4,12 +4,14 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## SEO tasks
 
-- Baseline audit: titles, descriptions, canonical tags, structured data and word count for every sitemap page.
-- Check every page in src/pages has a sitemap entry and a prerendered HTML file in dist after build.
-- Add Person and ProfessionalService structured data on the home page (only facts already on the site).
-- Internal links between related case studies, through catalogue.ts where the pages read it.
+- Add Article or Breadcrumb structured data to case studies, tested through the build so it lands in the prerendered HTML (seo.tsx only unless the owner opens tools/).
+- Decide whether the two unfinished project pages (/projects/remote-sensing-indices and /projects/fire-susceptibility-mapping) should stay in the sitemap or be noindexed until the owner writes them.
+- Baseline audit once the owner drops a Search Console export in growth/data: top queries, pages, impressions and clicks.
+- Internal links from each case study to related web maps, story maps and dashboards. Blocked: CaseLayout.tsx is locked, so this needs the owner.
+- ProfessionalService structured data on the home page, using only facts already on the site. Blocked: index.html is locked, so this needs the owner.
 
 ## Later
 
-- Suggest service pages for searches like "GIS consultant Zimbabwe" to the owner (the owner writes them).
-- Outreach drafts in growth/outreach/ for a LinkedIn post about each new case study.
+- Service pages for the owner to write, in this order: "GIS consultant Zimbabwe", "GIS training Bulawayo", "municipal GIS for councils", "Bulawayo flood risk map".
+- Outreach drafts in growth/outreach/ for other new case studies, starting with Chimanimani landslide and baobab habitat suitability.
+- Review case study meta descriptions against the searches they now rank for; rewrite only where a page gets impressions but few clicks.

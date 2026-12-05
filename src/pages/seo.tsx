@@ -20,7 +20,7 @@ export function lookup(path: string): { title: string; text: string } {
   if (p === "/projects/story-maps") return { title: `Story maps | ${NAME}`, text: "ArcGIS story maps on Zimbabwe's wildlife heartlands and on different ways of mapping geospatial data." };
   if (p === "/projects/dashboards") return { title: `Dashboards | ${NAME}`, text: "Interactive Tableau dashboards built from open data, starting with COVID-19 in the world, SADC and Zimbabwe." };
   let m = p.match(/^\/case-studies\/(.+)$/);
-  if (m) { const c = CASESTUDIES.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(c.text) }; }
+  if (m) { const c = CASESTUDIES.find((x) => x.slug === m![1]); if (c) return { title: c.card ?? c.title, text: cut(c.text) }; }
   m = p.match(/^\/projects\/(.+)$/);
   if (m) { const c = PROJECTS.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(c.text) }; }
   m = p.match(/^\/maps\/(.+)$/);
