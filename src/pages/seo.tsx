@@ -16,6 +16,17 @@ const CASE_META: Record<string, string> = {
   "chimanimani-flood": "Flood risk map of Chimanimani District, Zimbabwe. High and very high susceptibility covers 31 % of the district and holds about 63 % of buildings and people.",
   "chimanimani-landslide": "Landslide susceptibility map of Chimanimani District, Zimbabwe. High and very high risk covers 39 % of the district and holds 95 % of mapped landslides.",
   "bulawayo-landfill": "Landfill site selection for Bulawayo, Zimbabwe. Only 9.4 % is highly or very highly suitable and four candidate sites of 154 to 1 864 ha were found.",
+  "baobab-habitat-suitability": "About a third of Zimbabwe, 121 857 km², has a climate suitable for the baobab, mainly in the warm south-east lowlands. Only 21.6 % of that land is protected.",
+  "rainfall-interpolation": "In Zimbabwe, ordinary kriging, universal kriging and a thin-plate spline matched within 1 % at 65 gauges. Inverse distance weighting was less accurate.",
+  "mukuvisi-runoff": "In Harare, the 224 km² Mukuvisi catchment has a mean curve number of 82.4. A 10-year storm of 60 mm would send a peak near 145 m³/s past the outlet.",
+  "land-use-land-cover": "In Bulawayo and Mutare, cultivation spread over grassland and woodland, house building in three northern suburbs and diamond mining across Ward 30.",
+  "hwange-carbon": "In Hwange National Park, laser footprints upscaled to a 100 m map place about 7.87 Mt of above-ground carbon, two thirds of it in shrubland.",
+  "hwange-air": "In Hwange, NO₂ and SO₂ about doubled after Units 7 and 8 came into service. About 20 500 people now live where NO₂ is twice the background.",
+  "harare-health-access": "In Harare, 57 % of the 2.69 million people live within a 2 km walk of a mapped clinic or hospital, but only 19 % of a listed public one.",
+  "sugarcane-triangle": "At Triangle and Hippo Valley, 1 947 cane fields covering 16 272 ha were traced from seven years of monthly Sentinel-2 images.",
+  "lake-kariba": "At Lake Kariba, mean live storage halved between 2000 to 2009 and 2016 to 2025; 850 km² dried and the lake reached its minimum operating level from 2022.",
+  "shurugwi-soil-erosion": "Shurugwi loses about 1.57 million tonnes of soil a year, a mean of 4.36 t/ha/yr and high gully risk covers 529 km², mostly in the south and east.",
+  "zimbabwe-gazetted-forests": "In Matabeleland North, Zimbabwe, seven gazetted forests lost land to cultivation; the study measures forest encroachment and what it means for protection.",
 };
 
 export function lookup(path: string): { title: string; text: string } {

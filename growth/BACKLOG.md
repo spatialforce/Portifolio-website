@@ -4,9 +4,9 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## SEO tasks
 
-- Audit the remaining case-study descriptions that `cut()` still truncates and give them complete, place-qualified snippets (seo.tsx overrides, facts from catalogue.ts).
-- Add per-page CreativeWork and BreadcrumbList structured data where the prerenderer can carry it (validate against the current Person + WebSite graph).
+- Give the remaining 8 web-map, story-map and dashboard descriptions that `cut()` still truncates complete, place-qualified snippets (seo.tsx overrides, facts from catalogue.ts). Case-study snippets are done.
 - When new Search Console exports arrive, report which pages and queries moved and tighten titles/descriptions for the weakest pages.
+- After any owner case-study update, check the 48 prerendered pages again: title, description, canonical and sitemap entry.
 
 ## For the owner to write
 
@@ -15,4 +15,6 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## Later
 
-- Recheck the two project pages added to the sitemap this run once Search Console shows they are indexed.
+- Per-page CreativeWork and BreadcrumbList structured data: `seo.tsx` effects are not carried by the locked `tools/prerender.mjs`, so this cannot ship unless scope opens.
+- Titles longer than 60 characters cut the owner's name off in Google, but the owner asked for full formal titles with the name tail. Leave them unless that rule changes.
+- Recheck the two project pages added in the 2026-12-05 morning run once Search Console shows they are indexed.
