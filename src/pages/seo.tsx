@@ -22,11 +22,22 @@ const CASE_META: Record<string, string> = {
   "land-use-land-cover": "In Bulawayo and Mutare, cultivation spread over grassland and woodland, house building in three northern suburbs and diamond mining across Ward 30.",
   "hwange-carbon": "In Hwange National Park, laser footprints upscaled to a 100 m map place about 7.87 Mt of above-ground carbon, two thirds of it in shrubland.",
   "hwange-air": "In Hwange, NO₂ and SO₂ about doubled after Units 7 and 8 came into service. About 20 500 people now live where NO₂ is twice the background.",
+  "hwange-nxai-corridor": "A 136.9 km elephant route of least human pressure between Hwange and Nxai Pan National Parks in Zimbabwe and Botswana crosses no farmland and only the A33.",
   "harare-health-access": "In Harare, 57 % of the 2.69 million people live within a 2 km walk of a mapped clinic or hospital, but only 19 % of a listed public one.",
   "sugarcane-triangle": "At Triangle and Hippo Valley, 1 947 cane fields covering 16 272 ha were traced from seven years of monthly Sentinel-2 images.",
   "lake-kariba": "At Lake Kariba, mean live storage halved between 2000 to 2009 and 2016 to 2025; 850 km² dried and the lake reached its minimum operating level from 2022.",
   "shurugwi-soil-erosion": "Shurugwi loses about 1.57 million tonnes of soil a year, a mean of 4.36 t/ha/yr and high gully risk covers 529 km², mostly in the south and east.",
   "zimbabwe-gazetted-forests": "In Matabeleland North, Zimbabwe, seven gazetted forests lost land to cultivation; the study measures forest encroachment and what it means for protection.",
+};
+const WEB_META: Record<string, string> = {
+  "malaria": "Malaria prevalence in children across Africa from 2000 to 2025. Press play to watch the share carrying parasites change, or click a place for its trend.",
+  "heat": "Urban heat islands in African cities. Landsat ground temperatures on a clear mid-morning show which neighbourhoods run hot and which stay cool and why.",
+  "dust": "Saharan dust crossing the Atlantic to the Caribbean and north into Europe, shown every three hours through major outbreaks from 2020 to 2026.",
+  "flood": "Sea-level rise in Portsmouth. Raise the sea over a 3D model of the city built from 1 m LiDAR and see what the water reaches and where walls hold it back.",
+  "harare-health": "Walking time to the nearest of Harare's 151 clinics. About 980 000 people live over 30 minutes away and five proposed sites would bring 270 000 within reach.",
+};
+const STORY_META: Record<string, string> = {
+  "mapping-geospatial-data": "A story map on cartographic techniques and how they represent, interpret and communicate spatial information through maps of Zimbabwe.",
 };
 
 export function lookup(path: string): { title: string; text: string } {
@@ -41,9 +52,9 @@ export function lookup(path: string): { title: string; text: string } {
   m = p.match(/^\/projects\/(.+)$/);
   if (m) { const c = PROJECTS.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(c.text) }; }
   m = p.match(/^\/maps\/(.+)$/);
-  if (m) { const w = WEBMAPS.find((x) => x.slug === m![1]); if (w) return { title: `${w.title} | Web map | ${NAME}`, text: cut(w.text) }; }
+  if (m) { const w = WEBMAPS.find((x) => x.slug === m![1]); if (w) return { title: `${w.title} | Web map | ${NAME}`, text: cut(WEB_META[w.slug] ?? w.text) }; }
   m = p.match(/^\/stories\/(.+)$/);
-  if (m) { const s = STORYMAPS.find((x) => x.slug === m![1]); if (s) return { title: `${s.title} | Story map | ${NAME}`, text: cut(s.text) }; }
+  if (m) { const s = STORYMAPS.find((x) => x.slug === m![1]); if (s) return { title: `${s.title} | Story map | ${NAME}`, text: cut(STORY_META[s.slug] ?? s.text) }; }
   m = p.match(/^\/dashboards\/(.+)$/);
   if (m) { const d = DASHBOARDS.find((x) => x.slug === m![1]); if (d) return { title: `${d.title} | Dashboard | ${NAME}`, text: cut(d.text) }; }
   return HOME;
