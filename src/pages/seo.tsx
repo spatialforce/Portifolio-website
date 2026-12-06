@@ -17,7 +17,6 @@ const CASE_META: Record<string, string> = {
   "chimanimani-landslide": "Landslide susceptibility map of Chimanimani District, Zimbabwe. High and very high risk covers 39 % of the district and holds 95 % of mapped landslides.",
   "bulawayo-landfill": "Landfill site selection for Bulawayo, Zimbabwe. Only 9.4 % is highly or very highly suitable and four candidate sites of 154 to 1 864 ha were found.",
   "baobab-habitat-suitability": "About a third of Zimbabwe, 121 857 km², has a climate suitable for the baobab, mainly in the warm south-east lowlands. Only 21.6 % of that land is protected.",
-  "hwange-chobe-corridor": "Between Hwange and Chobe, the cheapest elephant route runs 97.2 km through Botswana shrubland and crosses the A33 road once, narrowing to 6.4 km.",
   "rainfall-interpolation": "In Zimbabwe, ordinary kriging, universal kriging and a thin-plate spline matched within 1 % at 65 gauges. Inverse distance weighting was less accurate.",
   "mukuvisi-runoff": "In Harare, the 224 km² Mukuvisi catchment has a mean curve number of 82.4. A 10-year storm of 60 mm would send a peak near 145 m³/s past the outlet.",
   "land-use-land-cover": "In Bulawayo and Mutare, cultivation spread over grassland and woodland, house building in three northern suburbs and diamond mining across Ward 30.",
