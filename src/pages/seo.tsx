@@ -18,8 +18,11 @@ const CASE_META: Record<string, string> = {
   "bulawayo-landfill": "Landfill site selection for Bulawayo, Zimbabwe. Only 9.4 % is highly or very highly suitable and four candidate sites of 154 to 1 864 ha were found.",
   "baobab-habitat-suitability": "About a third of Zimbabwe, 121 857 km², has a climate suitable for the baobab, mainly in the warm south-east lowlands. Only 21.6 % of that land is protected.",
   "rainfall-interpolation": "In Zimbabwe, ordinary kriging, universal kriging and a thin-plate spline matched within 1 % at 65 gauges. Inverse distance weighting was less accurate.",
+  "rainfall-zimbabwe": "Rainfall variability and drought in Zimbabwe: mean October to April rainfall, the 2023/24 drought and drought frequency and trend by province over 34 seasons.",
   "mukuvisi-runoff": "In Harare, the 224 km² Mukuvisi catchment has a mean curve number of 82.4. A 10-year storm of 60 mm would send a peak near 145 m³/s past the outlet.",
+  "population-zimbabwe": "Population map of Zimbabwe: district density and growth from the 2012 and 2022 censuses, a 300 m population grid and the sex ratio of each district.",
   "land-use-land-cover": "In Bulawayo and Mutare, cultivation spread over grassland and woodland, house building in three northern suburbs and diamond mining across Ward 30.",
+  "mazowe-valley": "Gold mining and river siltation in the Mazowe Valley, Zimbabwe: bare ground and turbidity along 359 km of the Mazowe River, clearest around Shamva.",
   "hwange-carbon": "In Hwange National Park, laser footprints upscaled to a 100 m map place about 7.87 Mt of above-ground carbon, two thirds of it in shrubland.",
   "hwange-air": "In Hwange, NO₂ and SO₂ about doubled after Units 7 and 8 came into service. About 20 500 people now live where NO₂ is twice the background.",
   "hwange-nxai-corridor": "A 136.9 km elephant route of least human pressure between Hwange and Nxai Pan National Parks in Zimbabwe and Botswana crosses no farmland and only the A33.",
@@ -35,8 +38,12 @@ const WEB_META: Record<string, string> = {
   "dust": "Saharan dust crossing the Atlantic to the Caribbean and north into Europe, shown every three hours through major outbreaks from 2020 to 2026.",
   "flood": "Sea-level rise in Portsmouth. Raise the sea over a 3D model of the city built from 1 m LiDAR and see what the water reaches and where walls hold it back.",
   "harare-health": "Walking time to the nearest of Harare's 151 clinics. About 980 000 people live over 30 minutes away and five proposed sites would bring 270 000 within reach.",
+  "event-gallery": "Floods, fires and eruptions mapped from satellite imagery, with before and after views of the same area for each disaster event.",
+  "sadc": "Compare the 16 SADC countries in Southern Africa on World Bank development indicators and follow how each has changed over time.",
+  "migration": "Wildlife migration map: watch migratory species move across the world month by month, drawn from GBIF species occurrence records.",
 };
 const STORY_META: Record<string, string> = {
+  "zimbabwe-wildlife": "A story map of Zimbabwe's wildlife heartlands, from the elephant herds of Hwange to the rhinos of the Matobo Hills, told through parks and safari areas.",
   "mapping-geospatial-data": "A story map on cartographic techniques and how they represent, interpret and communicate spatial information through maps of Zimbabwe.",
 };
 

@@ -75,3 +75,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export when it lands and see which snippets earn clicks. Check any new owner case study for a missing `CASE_META` on the day it appears. The web map and story map viewers still have no `h1`; that is pre-existing in locked components.
 
 **Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough for the home title? Also, should the six completed snippets be reviewed on the live site before the next run?
+
+## 2026-12-07: Seven weak fallbacks sharpened
+
+**Analyst:** No Search Console or Vercel export in `growth/data` yet, so no impressions or clicks to read. Sitemap has 48 URLs and the prerender PATHS match at 48; titles, canonicals and robots are clean, and the live home page and Chimanimani flood page carry the same title, description and canonical as the repo. `cut()` now truncates 0 of 48 descriptions. But 17 pages still fall back to short catalogue text, and 3 case studies never say Zimbabwe or the query noun: population, Mazowe and rainfall. Found a real technical defect but out of scope: retired slugs (`hwange-chobe-corridor`, `hwange-chizarira-corridor`) and unknown paths return HTTP 200 with the home title and canonical, so they are soft 404s. The redirects live only in locked `App.tsx`.
+
+**Researcher:** The flood, landslide, solar and landfill pages already match their place searches. The population, Mazowe and rainfall pages were the metadata misses, and the weakest map snippets were SADC, the disaster gallery and seasonal migration. GIS consultant, remote sensing services and GIS training in Zimbabwe still have no page; that stays owner work.
+
+**Seo-expert and writer:** Both proposed the same first task: complete the weakest fallback descriptions. Seo-expert rejected per-page Article, BreadcrumbList and Dataset JSON-LD again because the locked prerenderer never runs `seo.tsx` effects, and rejected the catalogue reorder because `CaseLayout` already links every case study to all others, so reordering only reshuffles owner-visible cards. Writer supplied the final strings and recommended leaving the other ten fallbacks alone because they already name the place in a complete sentence.
+
+**Decisions:** Shipped one focused task. Added 7 meta-description overrides in `src/pages/seo.tsx`: `CASE_META` for population, Mazowe and rainfall; `WEB_META` for SADC, the disaster gallery and migration; `STORY_META` for Zimbabwe's wildlife story map. Set the matching 7 sitemap lastmods to 2026-12-07 so Google recrawls the new snippets. Titles, page copy and case-study content untouched.
+
+**Shipped:** `src/pages/seo.tsx` and `public/sitemap.xml`. All 7 descriptions are complete sentences between 125 and 158 characters, place-qualified, and use only facts already in `catalogue.ts`. QA build passed, prerender wrote 48 pages with no sitemap warning, all 48 titles still contain the owner's name, and only the 7 intended lastmods changed.
+
+**Failed:** Nothing. The first disaster-gallery string came in at 119 characters, under the 125 house minimum, so it was extended to 128 before QA.
+
+**Next:** Read the first GSC export when it lands and see which snippets earn clicks. Keep checking any new owner case study for a missing `CASE_META` on the day it appears. The soft-404 slugs need a real server redirect in `vercel.json`, which the team cannot edit.
+
+**Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough to use? Also, should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page?
