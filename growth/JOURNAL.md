@@ -93,3 +93,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export when it lands and see which snippets earn clicks. Keep checking any new owner case study for a missing `CASE_META` on the day it appears. The soft-404 slugs need a real server redirect in `vercel.json`, which the team cannot edit.
 
 **Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough to use? Also, should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page?
+
+## 2026-12-08: Five thin project snippets completed
+
+**Analyst:** No Search Console or Vercel export in `growth/data` yet, so no impressions or clicks to read. Sitemap has 48 URLs and the prerender PATHS match at 48; all 48 titles contain the owner's name and canonicals are clean. All detail-page descriptions are 125 to 158 characters, but five project and hub pages still fell short: web-mapping 110, story-maps 101, dashboards 108, remote-sensing-indices 62 and fire-susceptibility-mapping 53. No new case study; all 19 `CASE_META` keys are present. Out of scope: retired slugs still soft-404 and the `/maps/` and `/stories/` viewers still lack an `h1`.
+
+**Researcher:** Existing place pages already answer their searches: Chimanimani flood and landslide, solar site suitability and Bulawayo landfill. The two unfinished project pages can honestly target global technical queries, NDVI and NDWI spectral indices and wildfire susceptibility mapping, with no place claim. "GIS consultant Zimbabwe", "GIS training Zimbabwe" and "Zimbabwe spatial data download" still have no page; that stays owner work.
+
+**Seo-expert and writer:** Both proposed finishing the five short project and hub descriptions, the only measured snippet defect left. Seo-expert rejected per-page JSON-LD and a prerendered ProfessionalService again because the locked prerenderer does not run `seo.tsx` effects, and rejected service pages and a catalogue reorder because `CaseLayout` already cross-links the case studies. Writer supplied the strings. Growth-lead dropped the writer's repeated "a project by ... Kudzanai Chakavarika" tails because the name is already in every title, and kept the informative wording.
+
+**Decisions:** Shipped one task. Added a slug-keyed `PROJECT_META` map for the five pages and `PROJECT_TITLES` for the two unfinished pages, and pointed the three hub returns and the `/projects/:slug` branch at them. All five descriptions are now 136 to 158 characters (web-mapping 140, story-maps 158, dashboards 152, remote-sensing-indices 136, fire-susceptibility-mapping 142), complete sentences, and use only facts already in `catalogue.ts`. The two unfinished pages get title case and "wildfire" to match the query, still ending in the owner's name. Exactly the five matching sitemap lastmods moved to 2026-12-08.
+
+**Shipped:** `src/pages/seo.tsx` and `public/sitemap.xml`. QA build passed, tsc clean, prerender wrote 48 pages with no sitemap warning, all 48 titles contain the owner's name, all 48 JSON-LD scripts parse, canonicals are clean and no internal links broke. No page copy, case studies, maps, components or config touched.
+
+**Failed:** Nothing.
+
+**Next:** Read the first GSC export when it lands and judge the place-qualified snippets. Keep checking any new owner case study for a missing `CASE_META`. The remaining technical items (soft-404 redirects, viewer `h1`s, prerendered structured data) need locked files to change.
+
+**Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough to use? The research points to owner-written pages for "GIS consultant Zimbabwe", "GIS training Zimbabwe" and "Zimbabwe spatial data download". Should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page?

@@ -46,18 +46,29 @@ const STORY_META: Record<string, string> = {
   "zimbabwe-wildlife": "A story map of Zimbabwe's wildlife heartlands, from the elephant herds of Hwange to the rhinos of the Matobo Hills, told through parks and safari areas.",
   "mapping-geospatial-data": "A story map on cartographic techniques and how they represent, interpret and communicate spatial information through maps of Zimbabwe.",
 };
+const PROJECT_META: Record<string, string> = {
+  "web-mapping": "Interactive web maps on earthquakes, cyclones, rivers, cities, health access and rainfall across Africa, plus dust, heat and sea-level rise.",
+  "story-maps": "ArcGIS story maps on Zimbabwe's wildlife heartlands, from Hwange's elephants to the Matobo Hills rhinos, plus one on cartographic techniques for spatial data.",
+  "dashboards": "Interactive Tableau dashboards built from open data, covering COVID-19 cases and vaccination across the world and SADC, plus power generation in Africa.",
+  "remote-sensing-indices": "Remote sensing indices such as NDVI and NDWI derived from satellite imagery to show and compare vegetation and water across a landscape.",
+  "fire-susceptibility-mapping": "Wildfire susceptibility mapping from vegetation and climate data, showing where fire risk is highest and identifying the most dangerous zones.",
+};
+const PROJECT_TITLES: Record<string, string> = {
+  "remote-sensing-indices": "Remote Sensing Indices",
+  "fire-susceptibility-mapping": "Wildfire Susceptibility Mapping",
+};
 
 export function lookup(path: string): { title: string; text: string } {
   const p = path.replace(/\/+$/, "") || "/";
   if (p === "/") return HOME;
   if (p === "/projects") return { title: `Case studies | ${NAME}`, text: "GIS and remote sensing case studies: population, rainfall and drought, land use change, mining, floods and forests, mostly in Zimbabwe." };
-  if (p === "/projects/web-mapping") return { title: `Web maps | ${NAME}`, text: "Interactive web maps on earthquakes, cyclones, rivers, cities, health access, rainfall and more across Africa." };
-  if (p === "/projects/story-maps") return { title: `Story maps | ${NAME}`, text: "ArcGIS story maps on Zimbabwe's wildlife heartlands and on different ways of mapping geospatial data." };
-  if (p === "/projects/dashboards") return { title: `Dashboards | ${NAME}`, text: "Interactive Tableau dashboards built from open data, starting with COVID-19 in the world, SADC and Zimbabwe." };
+  if (p === "/projects/web-mapping") return { title: `Web maps | ${NAME}`, text: PROJECT_META["web-mapping"] };
+  if (p === "/projects/story-maps") return { title: `Story maps | ${NAME}`, text: PROJECT_META["story-maps"] };
+  if (p === "/projects/dashboards") return { title: `Dashboards | ${NAME}`, text: PROJECT_META["dashboards"] };
   let m = p.match(/^\/case-studies\/(.+)$/);
   if (m) { const c = CASESTUDIES.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(CASE_META[c.slug] ?? c.text) }; }
   m = p.match(/^\/projects\/(.+)$/);
-  if (m) { const c = PROJECTS.find((x) => x.slug === m![1]); if (c) return { title: `${c.title} | ${NAME}`, text: cut(c.text) }; }
+  if (m) { const c = PROJECTS.find((x) => x.slug === m![1]); if (c) return { title: `${PROJECT_TITLES[c.slug] ?? c.title} | ${NAME}`, text: cut(PROJECT_META[c.slug] ?? c.text) }; }
   m = p.match(/^\/maps\/(.+)$/);
   if (m) { const w = WEBMAPS.find((x) => x.slug === m![1]); if (w) return { title: `${w.title} | Web map | ${NAME}`, text: cut(WEB_META[w.slug] ?? w.text) }; }
   m = p.match(/^\/stories\/(.+)$/);
