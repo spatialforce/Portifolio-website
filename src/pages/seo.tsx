@@ -41,6 +41,14 @@ const WEB_META: Record<string, string> = {
   "event-gallery": "Floods, fires and eruptions mapped from satellite imagery, with before and after views of the same area for each disaster event.",
   "sadc": "Compare the 16 SADC countries in Southern Africa on World Bank development indicators and follow how each has changed over time.",
   "migration": "Wildlife migration map: watch migratory species move across the world month by month, drawn from GBIF species occurrence records.",
+  "mining-footprint": "Seven mines across Zimbabwe seen from space before and after. Compare the two years side by side and see how much ground has been stripped bare.",
+  "corridors": "Eight trade corridors from seven ports across Southern Africa, traced along the real rail and road network. Pick one to see its route and its border posts.",
+  "languages": "Nearly two hundred languages of Southern Africa, coloured by group or by how endangered they are. Open one to see its speakers and where recordings exist.",
+  "elephants": "GPS-collared elephants in Etosha and Kruger National Parks, played back through the wet and dry seasons. Follow one animal or show every path at once.",
+  "cyclones": "Close to 400 tropical cyclones in the South-West Indian Ocean, from Eline to Idai and Chido. Pick one to watch it cross the ocean and where it struck.",
+};
+const DASH_META: Record<string, string> = {
+  "africa-electricity": "Power generated across Africa from 2000 to 2024: electricity by source, people without electricity by region and the share from clean sources.",
 };
 const STORY_META: Record<string, string> = {
   "zimbabwe-wildlife": "A story map of Zimbabwe's wildlife heartlands, from the elephant herds of Hwange to the rhinos of the Matobo Hills, told through parks and safari areas.",
@@ -74,7 +82,7 @@ export function lookup(path: string): { title: string; text: string } {
   m = p.match(/^\/stories\/(.+)$/);
   if (m) { const s = STORYMAPS.find((x) => x.slug === m![1]); if (s) return { title: `${s.title} | Story map | ${NAME}`, text: cut(STORY_META[s.slug] ?? s.text) }; }
   m = p.match(/^\/dashboards\/(.+)$/);
-  if (m) { const d = DASHBOARDS.find((x) => x.slug === m![1]); if (d) return { title: `${d.title} | Dashboard | ${NAME}`, text: cut(d.text) }; }
+  if (m) { const d = DASHBOARDS.find((x) => x.slug === m![1]); if (d) return { title: `${d.title} | Dashboard | ${NAME}`, text: cut(DASH_META[d.slug] ?? d.text) }; }
   return HOME;
 }
 

@@ -111,3 +111,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export when it lands and judge the place-qualified snippets. Keep checking any new owner case study for a missing `CASE_META`. The remaining technical items (soft-404 redirects, viewer `h1`s, prerendered structured data) need locked files to change.
 
 **Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough to use? The research points to owner-written pages for "GIS consultant Zimbabwe", "GIS training Zimbabwe" and "Zimbabwe spatial data download". Should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page?
+
+## 2026-12-09: Six place-less map snippets aligned to their titles
+
+**Analyst:** No GSC or Vercel export in growth/data, so no impressions or clicks to read; PageSpeed quota was exhausted (HTTP 429). Working tree matched #5 and the sitemap's 48 URLs matched the 48 prerendered PATHS. All 48 descriptions are present, none truncated, none under 125 characters, but 12 pages still fell back to catalogue text. Six of them named no place at all: mining-footprint (whose title says Zimbabwe but whose snippet did not), corridors, languages, elephants, cyclones and africa-electricity. Out of scope: 22 iframe-only viewer pages have no h1, retired and unknown paths soft-404, and per-page structured data is not prerendered.
+
+**Researcher:** Existing place pages already rank first for their queries, so their metadata was left alone. The remaining honest mismatch is the Bulawayo/Mutare land use page, which needs a new owner-written national land cover page rather than a title tweak. Owner-write opportunities unchanged: GIS consultant and remote sensing services Zimbabwe, GIS training Zimbabwe, land cover map Zimbabwe and Zimbabwe spatial data download.
+
+**Seo-expert and writer:** Both rejected finishing all 12 fallbacks as churn, because the other six already name the world, Africa, Southern Africa or Lagos. Both proposed the same single task: place-qualify the six snippets that name no place. Seo-expert again rejected per-page JSON-LD, per-page og:image and a catalogue related field because the locked prerenderer and locked consumers would not carry them. Writer supplied the strings.
+
+**Decisions:** Shipped one focused task. Added five WEB_META entries and one DASH_META entry in seo.tsx and pointed the dashboards branch at DASH_META. Rejected the writer's optional deforestation rewrite of the forests description because the owner's study uses encroachment and land loss, and the existing snippet is already complete and place-qualified. Titles, page copy and case-study content untouched.
+
+**Shipped:** seo.tsx and sitemap.xml. The six descriptions are 142 to 155 characters, complete sentences, place-qualified and use only facts already in catalogue.ts. The six matching sitemap lastmods moved to 2026-12-09, and nothing else. QA build passed with tsc clean, prerender wrote 48 pages with no sitemap warning, all titles kept the owner's name and no locked file changed.
+
+**Failed:** Nothing. The scope check reads origin/main...HEAD and showed 0 files until the commit; it was rechecked after committing.
+
+**Next:** Read the first GSC export when it lands and judge which snippets earn clicks. Keep checking any new owner case study for a missing CASE_META. The remaining technical items (soft-404 redirects, viewer h1s, prerendered structured data) need locked files.
+
+**Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough to use? The research points to owner-written pages for "GIS consultant Zimbabwe", "GIS training Zimbabwe" and "Zimbabwe spatial data download". Should the retired corridor slugs get permanent redirects in vercel.json so they stop returning 200 with the home page?
