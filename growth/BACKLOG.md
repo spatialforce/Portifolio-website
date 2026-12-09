@@ -4,9 +4,9 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## SEO tasks
 
-- When new Search Console exports arrive, report which pages and queries moved and tighten titles/descriptions for the weakest pages. All 48 descriptions are now complete and 125 to 158 characters, so only real GSC data can guide the next snippet changes.
+- When new Search Console exports arrive, report which pages and queries moved and tighten titles/descriptions for the weakest pages. All 48 descriptions are now complete, 125 to 158 characters and place-qualified where honest, so only real GSC data can justify further snippet changes.
 - After any owner case-study update, check the 48 prerendered pages again: title, description, canonical, sitemap entry and whether the new slug needs a `CASE_META` snippet.
-- Review the 2026-12-06 to 2026-12-08 snippet overrides on the live site once they are indexed, including the five project/hub pages, to confirm the prerendered head tags carry them.
+- Review the 2026-12-05 to 2026-12-09 snippet overrides on the live site once indexed, including the five project/hub pages and the six place-qualified map and dashboard pages, to confirm the prerendered head tags carry them.
 
 ## For the owner to write or fix
 
