@@ -95,6 +95,90 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 /* the address search engines should treat as the page, without a trailing slash */
 export const canonical = (pathname: string) => SITE + (pathname.replace(/\/+$/, "") || "/");
 
+type LdNode = Record<string, unknown>;
+
+const SERVICE_LD: LdNode = {
+  "@type": "ProfessionalService",
+  "name": "Kudzanai Chakavarika GIS & Remote Sensing Consulting",
+  "image": `${SITE}/assets/og-image.jpg`,
+  "@id": `${SITE}/#service`,
+  "url": `${SITE}/`,
+  "telephone": "+263779135076",
+  "email": "kudzanaichakavarika67@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bulawayo",
+    "addressCountry": "ZW",
+  },
+  "areaServed": ["Zimbabwe", "Southern Africa"],
+};
+
+/* Structured data for one page, built from the same catalogue facts as the page itself.
+   It is returned as JSX (not added by an effect) so the build-time render includes it. */
+export function pageLd(path: string): { "@context": string; "@graph": LdNode[] } {
+  const p = path.replace(/\/+$/, "") || "/";
+  const url = canonical(p);
+  const { title, text } = lookup(p);
+  const person = { "@id": `${SITE}/#person` };
+  const website = { "@id": `${SITE}/#website` };
+  const work = (type: string, name: string, sameAs?: string): LdNode => {
+    const node: LdNode = {
+      "@type": type,
+      "@id": `${url}#work`,
+      url,
+      name,
+      description: text,
+      inLanguage: "en",
+      creator: person,
+      isPartOf: website,
+    };
+    if (sameAs) node.sameAs = sameAs;
+    return node;
+  };
+
+  let workNode: LdNode | undefined;
+  let m = p.match(/^\/case-studies\/(.+)$/);
+  if (m) {
+    const c = CASESTUDIES.find((x) => x.slug === m![1]);
+    if (c) {
+      const node = work("CreativeWork", c.title);
+      if (c.place) node.about = { "@type": "Place", name: c.place };
+      workNode = node;
+    }
+  } else if ((m = p.match(/^\/projects\/(.+)$/))) {
+    const c = PROJECTS.find((x) => x.slug === m![1]);
+    const name = c ? PROJECT_TITLES[c.slug] : undefined;
+    if (name) workNode = work("CreativeWork", name);
+  } else if ((m = p.match(/^\/maps\/(.+)$/))) {
+    const w = WEBMAPS.find((x) => x.slug === m![1]);
+    if (w) workNode = work("Map", w.title);
+  } else if ((m = p.match(/^\/stories\/(.+)$/))) {
+    const s = STORYMAPS.find((x) => x.slug === m![1]);
+    if (s) workNode = work("CreativeWork", s.title, s.src.startsWith("http") ? s.src : undefined);
+  } else if ((m = p.match(/^\/dashboards\/(.+)$/))) {
+    const d = DASHBOARDS.find((x) => x.slug === m![1]);
+    if (d) workNode = work("CreativeWork", d.title, d.src.startsWith("http") ? d.src : undefined);
+  }
+
+  const page: LdNode = {
+    "@type": "WebPage",
+    "@id": `${url}#page`,
+    url,
+    name: title,
+    description: text,
+    inLanguage: "en",
+    isPartOf: website,
+    about: person,
+  };
+  if (p === "/") page.mainEntity = { "@id": `${SITE}/#service` };
+  else if (workNode) page.mainEntity = { "@id": `${url}#work` };
+
+  const graph: LdNode[] = [page];
+  if (p === "/") graph.push(SERVICE_LD);
+  if (workNode) graph.push(workNode);
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
 export default function Seo() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -110,34 +194,14 @@ export default function Seo() {
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
     link.href = url;
-
-    let ldScript = document.head.querySelector<HTMLScriptElement>('script#professional-service-ld');
-    if (pathname === "/") {
-      if (!ldScript) {
-        ldScript = document.createElement("script");
-        ldScript.id = "professional-service-ld";
-        ldScript.type = "application/ld+json";
-        document.head.appendChild(ldScript);
-      }
-      ldScript.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Kudzanai Chakavarika GIS & Remote Sensing Consulting",
-        "image": "https://portfolio.spatialforce.co.zw/assets/og-image.jpg",
-        "@id": "https://portfolio.spatialforce.co.zw/#service",
-        "url": "https://portfolio.spatialforce.co.zw/",
-        "telephone": "+263779135076",
-        "email": "kudzanaichakavarika67@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bulawayo",
-          "addressCountry": "ZW"
-        },
-        "areaServed": ["Zimbabwe", "Southern Africa"]
-      });
-    } else if (ldScript) {
-      ldScript.remove();
-    }
   }, [pathname]);
-  return null;
+
+  const data = pageLd(pathname);
+  return (
+    <script
+      type="application/ld+json"
+      id="page-ld"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
 }
