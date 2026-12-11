@@ -7,8 +7,8 @@ import { CASESTUDIES, PROJECTS, WEBMAPS, STORYMAPS, DASHBOARDS } from "./catalog
 export const SITE = "https://portfolio.spatialforce.co.zw";
 const NAME = "Kudzanai Chakavarika";
 const HOME = {
-  title: `${NAME} | GIS and Remote Sensing Analyst`,
-  text: "GIS and remote sensing analyst in Bulawayo, Zimbabwe. Case studies, web maps, story maps and 3D terrain, spatial analysis, satellite imagery and cartography.",
+  title: `${NAME} | GIS Consultant and Remote Sensing Analyst`,
+  text: "GIS consultant in Bulawayo, Zimbabwe. Remote sensing, spatial analysis and modelling, cartography, mobile GIS, web maps, spatial databases and GIS training.",
 };
 const cut = (s: string) => (s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "..." : s);
 const CASE_META: Record<string, string> = {
@@ -109,6 +109,21 @@ const SERVICE_LD: LdNode = {
     "@type": "PostalAddress",
     "addressLocality": "Bulawayo",
     "addressCountry": "ZW",
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "GIS and remote sensing services",
+    "itemListElement": [
+      "GIS consulting",
+      "Remote sensing and satellite image analysis",
+      "Spatial analysis and modelling",
+      "Cartography and map production",
+      "Field data collection and mobile GIS",
+      "GIS automation and scripting",
+      "Web maps, dashboards and spatial databases",
+      "Natural resource, environmental and land-use mapping",
+      "GIS training",
+    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   },
   "areaServed": ["Zimbabwe", "Southern Africa"],
 };
