@@ -147,3 +147,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export when it lands and check whether the page entities are picked up. Keep checking any new owner case study for a missing `CASE_META`. Align the stale sitemap `lastmod` dates only when the sitemap is next touched for a real content change. Ask the owner about the two vague web-map titles.
 
 **Questions for the owner:** The services section in MENTOR.md is still empty. Which services should the home page name, and is "GIS consultant" accurate enough to use? The research points to owner-written pages for "GIS consultant Zimbabwe", "GIS training Zimbabwe", "Zimbabwe spatial data download", national land cover and national flood risk. Should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page? Do you want `/maps/event-gallery` and `/maps/elephants` retitled to name satellite disasters and Etosha and Kruger?
+
+## 2026-12-11: Home metadata and entity aligned to the confirmed services
+
+**Analyst:** No GSC or Vercel export in `growth/data` again, so no impressions or clicks to read. Sitemap has 48 URLs and the prerender PATHS match at 48; all 48 titles keep the owner's name, all 48 descriptions are present, 125 to 158 characters and not truncated. The one measured gap: the home `ProfessionalService` named no services and carried no offer catalog. No new case study since the MENTOR commit; retired-slug soft 404s and viewer `h1`s remain in locked files.
+
+**Researcher:** Existing place pages already rank first for their main queries: Chimanimani flood, solar site suitability, Bulawayo landfill and Zimbabwe population density. The largest unanswered searches still need owner-written pages: GIS consultant and remote sensing services in Zimbabwe, QGIS training, and a national land cover map. "Zimbabwe spatial data download" has demand but no honest page without a real download.
+
+**Seo-expert and writer:** Both proposed the same first task, now that MENTOR.md confirms the service list and that "GIS consultant" is accurate: align the home page with the owner's decision. Seo-expert added the structured-data half, an `OfferCatalog` on the existing `ProfessionalService`. Writer supplied the 156-character home description. Both rejected rewriting the other 48 complete descriptions as churn, and the stale `lastmod` edits as unverifiable noise.
+
+**Decisions:** Shipped two small tasks that together answer the owner's note. Changed the home title to `Kudzanai Chakavarika | GIS Consultant and Remote Sensing Analyst`, kept name-first and under 65 characters. Rewrote the home description to name remote sensing, spatial analysis and modelling, cartography, mobile GIS, web maps, spatial databases and GIS training. Added `hasOfferCatalog` with all nine services to `SERVICE_LD`, using the owner's exact wording. Bumped only the home sitemap `lastmod` to 2026-12-11. Left every other title, description and case study untouched.
+
+**Shipped:** `src/pages/seo.tsx` and `public/sitemap.xml`. QA passed: tsc and build clean, prerender wrote 48 pages with no sitemap warning, all 48 titles keep the owner's name, all 48 descriptions stay 125 to 158 characters, the home JSON-LD parses with exactly the nine services, and no locked file changed.
+
+**Failed:** Nothing.
+
+**Next:** Read the first GSC export when it lands and check whether the home service entity and the refreshed snippet earn impressions for "GIS consultant Zimbabwe". Keep checking any new owner case study for a missing `CASE_META`. The remaining technical items (soft-404 redirects, viewer `h1`s) still need locked files.
+
+**Questions for the owner:** MENTOR.md now answers the services question, so the team has named those services on the home page and in structured data. Service pages for "GIS consultant Zimbabwe", "GIS training Zimbabwe" and national land cover still need your own copy. Should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page? Do you want `/maps/event-gallery` and `/maps/elephants` retitled to name satellite disasters and Etosha and Kruger?
