@@ -1,15 +1,16 @@
 # Tells Bing and the other IndexNow search engines (which also feed DuckDuckGo, Yahoo and ChatGPT search) about every
-# page in the sitemap after each production deploy, so new and changed work is picked up within days, not weeks.
+# page in the sitemap whenever the website changes on main, so new and changed work is picked up within days, not weeks.
 # The key in public/6cfce15856d21ecf275fbd9f24f88efd.txt is public by design: it only proves the site owns these notifications.
 name: IndexNow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
+    paths: ['src/**', 'public/**', 'index.html']
   workflow_dispatch:
 
 jobs:
   notify:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     env:
       HOST: portfolio.spatialforce.co.zw
@@ -17,6 +18,7 @@ jobs:
     steps:
       - name: Send the sitemap to IndexNow
         run: |
+          sleep 240   # give Vercel time to put the new build live
           urls=$(curl -sf "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | head -10000)
           [ -n "$urls" ] || { echo "::error::Could not read the sitemap"; exit 1; }
           body=$(printf '%s\n' "$urls" | node -e "const u=require('fs').readFileSync(0,'utf8').trim().split('\n');console.log(JSON.stringify({host:process.env.HOST,key:process.env.KEY,keyLocation:'https://'+process.env.HOST+'/'+process.env.KEY+'.txt',urlList:u}))")
