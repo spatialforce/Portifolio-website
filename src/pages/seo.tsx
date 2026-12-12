@@ -48,6 +48,7 @@ const WEB_META: Record<string, string> = {
   "cyclones": "Close to 400 tropical cyclones in the South-West Indian Ocean, from Eline to Idai and Chido. Pick one to watch it cross the ocean and where it struck.",
 };
 const DASH_META: Record<string, string> = {
+  "hiv": "This dashboard shows UNAIDS estimates of people living with HIV by country from 2000 to 2025, with a world map, WHO regions and trends over time.",
   "africa-electricity": "Power generated across Africa from 2000 to 2024: electricity by source, people without electricity by region and the share from clean sources.",
 };
 const STORY_META: Record<string, string> = {
@@ -57,7 +58,7 @@ const STORY_META: Record<string, string> = {
 const PROJECT_META: Record<string, string> = {
   "web-mapping": "Interactive web maps on earthquakes, cyclones, rivers, cities, health access and rainfall across Africa, plus dust, heat and sea-level rise.",
   "story-maps": "ArcGIS story maps on Zimbabwe's wildlife heartlands, from Hwange's elephants to the Matobo Hills rhinos, plus one on cartographic techniques for spatial data.",
-  "dashboards": "Interactive Tableau dashboards built from open data, covering COVID-19 cases and vaccination across the world and SADC, plus power generation in Africa.",
+  "dashboards": "Interactive dashboards cover people living with HIV by country, COVID-19 cases and vaccination as well as power generation in Africa, using D3 and Tableau.",
   "remote-sensing-indices": "Remote sensing indices such as NDVI and NDWI derived from satellite imagery to show and compare vegetation and water across a landscape.",
   "fire-susceptibility-mapping": "Wildfire susceptibility mapping from vegetation and climate data, showing where fire risk is highest and identifying the most dangerous zones.",
 };
@@ -82,7 +83,7 @@ export function lookup(path: string): { title: string; text: string } {
   m = p.match(/^\/stories\/(.+)$/);
   if (m) { const s = STORYMAPS.find((x) => x.slug === m![1]); if (s) return { title: `${s.title} | Story map | ${NAME}`, text: cut(STORY_META[s.slug] ?? s.text) }; }
   m = p.match(/^\/dashboards\/(.+)$/);
-  if (m) { const d = DASHBOARDS.find((x) => x.slug === m![1]); if (d) return { title: `${d.title} | Dashboard | ${NAME}`, text: cut(DASH_META[d.slug] ?? d.text) }; }
+  if (m) { const d = DASHBOARDS.find((x) => x.slug === m![1]); if (d) { const suffix = d.title.trim().toLowerCase().endsWith("dashboard") ? "" : " Dashboard"; return { title: `${d.title}${suffix} | ${NAME}`, text: cut(DASH_META[d.slug] ?? d.text) }; } }
   return HOME;
 }
 
