@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Terrain3D from "./Terrain3D";
 import SiteNav, { SiteFooter, NAME } from "./SiteChrome";
+import LoopVideo from "./LoopVideo";
 import { CASESTUDIES, PROJECTS, STORYMAPS, DASHBOARDS, WEBMAPS } from "./catalogue";
 import { GALLERY, RENDERS } from "./gallery";
 import { useReveal } from "./reveal";
@@ -258,12 +259,14 @@ export default function Home() {
       {/* ------------------------------ dashboards ------------------------------ */}
       <section className="band band--cloud" id="dashboards">
         <div className="wrap wrap--wide">
-          <Head title="Dashboards" lede="Interactive dashboards built in Tableau from open data." />
+          <Head title="Dashboards" lede="Interactive dashboards built from open data." />
           <Slider label="Dashboards">
             {DASHBOARDS.map((m) => (
               <article className="sl__item sl__item--wide story-card" key={m.slug}>
                 <Link to={`/dashboards/${m.slug}`} className="story__img">
-                  <img src={m.img} alt={m.title} loading="lazy" draggable={false} />
+                  {m.video
+                  ? <LoopVideo src={m.video} poster={m.img} label={m.title} />
+                  : <img src={m.img} alt={m.title} loading="lazy" draggable={false} />}
                 </Link>
                 <div>
                   <h3 className="h3">{m.title}</h3>

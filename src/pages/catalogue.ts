@@ -41,6 +41,8 @@ import cs25 from "../assets/casestudies/rainfall-interpolation/map2_surfaces.web
 // "/" on Vercel, "/Portifolio-website/" on GitHub Pages
 import covidDash from "../assets/dashboards/covid.webp";
 import africaPowerDash from "../assets/dashboards/africa_power.webp";
+import hivDash from "../assets/dashboards/hiv.webp";
+import hivDashVideo from "../assets/dashboards/hiv.mp4";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -99,7 +101,7 @@ export const PROJECTS: Project[] = [
     text: "Wildfire risk zones from vegetation and climate data." },
 ];
 
-export type StoryMap = { slug: string; title: string; text: string; img: string; src: string; stack: string[] };
+export type StoryMap = { slug: string; title: string; text: string; img: string; src: string; stack: string[]; video?: string };
 
 export const STORYMAPS: StoryMap[] = [
   { slug: "zimbabwe-wildlife", title: "Zimbabwe's Wildlife Heartlands", img: wildlife,
@@ -113,6 +115,10 @@ export const STORYMAPS: StoryMap[] = [
 ];
 
 export const DASHBOARDS: StoryMap[] = [
+  { slug: "hiv", title: "People Living with HIV Dashboard", img: hivDash, video: hivDashVideo,
+    src: BASE + "dash/hiv.html",
+    text: "People living with HIV by country from 2000 to 2025: a world map, the countries with the most cases, WHO regions and trends over time.",
+    stack: ["D3.js", "Python"] },
   { slug: "covid-19", title: "COVID-19 Dashboard", img: covidDash,
     src: "https://public.tableau.com/views/covid_dashboard_17946409485600/COVID-19Dashboard?:showVizHome=no&:embed=true&:toolbar=bottom",
     text: "Cases, deaths and vaccination from 2020 to 2026: a world map of deaths per million, the SADC countries compared and weekly trends.",

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People Living with HIV Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  :root { --ink:#222; --mid:#555; --line:#dcdcdc; --bg:#fff; --soft:#f5f5f4; --red:#8e2a22; --nodata:#e9e9e7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:var(--bg); color:var(--ink); font:14px/1.4 "Source Sans 3", system-ui, sans-serif; }
+  body { display:grid; grid-template-rows:auto auto 1fr auto; gap:14px; padding:18px 22px 12px; min-height:100vh; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  h1 { font-size:22px; font-weight:700; }
+  h2 { font-size:15px; font-weight:600; margin-bottom:8px; }
+  .year { display:flex; align-items:center; gap:12px; }
+  .year button { width:34px; height:34px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:14px; color:var(--ink); }
+  .year button:hover { background:var(--soft); }
+  .year input { width:260px; accent-color:var(--red); }
+  .year output { font-size:22px; font-weight:700; width:52px; text-align:right; font-variant-numeric:tabular-nums; }
+
+  .kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .kpi { border:1px solid var(--line); padding:10px 14px; }
+  .kpi b { display:block; font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .kpi span { font-size:13px; }
+
+  main { display:grid; grid-template-columns:minmax(0, 2.1fr) minmax(280px, 1fr); grid-template-rows:minmax(320px, 2fr) minmax(200px, 1fr); gap:14px; min-height:0; }
+  .panel { border:1px solid var(--line); padding:12px 14px; position:relative; min-height:0; display:flex; flex-direction:column; }
+  .panel .body { flex:1; min-height:0; position:relative; }
+  .panel svg { display:block; width:100%; height:100%; }
+  #mapPanel { grid-row:1; grid-column:1; overflow:hidden; }
+  #barPanel { grid-row:1 / span 2; grid-column:2; }
+  #bottom { grid-row:2; grid-column:1; display:grid; grid-template-columns:1.4fr 1fr; gap:14px; min-height:0; }
+  .head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .reset { border:1px solid var(--line); background:#fff; padding:2px 10px; font:inherit; font-size:13px; cursor:pointer; visibility:hidden; }
+  .reset:hover { background:var(--soft); }
+
+  .country { stroke:#fff; stroke-width:.5; cursor:pointer; transition:opacity .3s; }
+  .country.dim { opacity:.25; }
+  .country.sel { stroke:var(--ink); stroke-width:1.4; }
+  .legend text, .axis text { font:12px "Source Sans 3", sans-serif; fill:var(--ink); }
+  .axis path, .axis line { stroke:#c8c8c8; }
+  .grid line { stroke:#eee; }
+  .grid path { display:none; }
+
+  .bar rect { cursor:pointer; }
+  .bar text { font:13px "Source Sans 3", sans-serif; fill:var(--ink); }
+  .bar .val { font-variant-numeric:tabular-nums; }
+  .bar.sel text { font-weight:700; }
+  .region rect { cursor:pointer; }
+  .region text { font:13px "Source Sans 3", sans-serif; fill:var(--ink); }
+
+  /* the stain: soaks out from the pointer like ink on paper */
+  .stain { position:absolute; left:0; top:0; width:110px; height:110px; margin:-55px 0 0 -55px; pointer-events:none; transform-origin:50% 50%; will-change:transform, opacity; }
+  .stain svg { width:100%; height:100%; overflow:visible; }
+  .card { position:absolute; left:0; top:0; width:230px; pointer-events:none; background:#fff; border:1px solid #cfcfcf;
+          padding:10px 12px 8px; box-shadow:0 6px 18px rgba(60,10,8,.18); opacity:0; transition:opacity .25s; z-index:3; }
+  .card.on { opacity:1; }
+  .card .n { font-size:16px; font-weight:700; }
+  .card .r { font-size:13px; }
+  .card .big { font-size:24px; font-weight:700; color:var(--red); margin-top:4px; font-variant-numeric:tabular-nums; }
+  .card table { width:100%; border-collapse:collapse; font-size:13px; margin-top:2px; }
+  .card td { padding:1px 0; }
+  .card td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  .card svg { display:block; width:100%; height:40px; margin-top:6px; }
+
+  footer { font-size:12px; }
+  @media (max-width:900px) {
+    .kpis { grid-template-columns:repeat(2, 1fr); }
+    main { grid-template-columns:1fr; grid-template-rows:380px auto 520px; }
+    #mapPanel, #barPanel, #bottom { grid-column:1; grid-row:auto; }
+    #bottom { grid-template-columns:1fr; grid-template-rows:260px 220px; }
+    .year input { width:160px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>People living with HIV (2000 - 2025)</h1>
+  <div class="year">
+    <button id="play" title="Play years">&#9654;</button>
+    <input id="slider" type="range" min="2000" max="2025" step="1" value="2025" aria-label="Year">
+    <output id="yearOut">2025</output>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><span>World</span><b id="kWorld">-</b></div>
+  <div class="kpi"><span>WHO Africa region</span><b id="kAfr">-</b></div>
+  <div class="kpi"><span>Change since 2000 (world)</span><b id="kChange">-</b></div>
+  <div class="kpi"><span>Countries with an estimate</span><b id="kCount">-</b></div>
+</section>
+
+<main>
+  <section class="panel" id="mapPanel">
+    <div class="head"><h2 id="mapTitle">People living with HIV in 2025</h2><button class="reset" id="regionReset">All regions</button></div>
+    <div class="body" id="mapBody"><svg id="map"></svg></div>
+    <div class="card" id="card"></div>
+  </section>
+
+  <section class="panel" id="barPanel">
+    <h2 id="barTitle">Most people living with HIV in 2025</h2>
+    <div class="body"><svg id="bars"></svg></div>
+  </section>
+
+  <div id="bottom">
+    <section class="panel">
+      <div class="head"><h2 id="trendTitle">World (2000 - 2025)</h2><button class="reset" id="countryReset">World</button></div>
+      <div class="body"><svg id="trend"></svg></div>
+    </section>
+    <section class="panel">
+      <h2 id="regionTitle">By WHO region in 2025</h2>
+      <div class="body"><svg id="regions"></svg></div>
+    </section>
+  </div>
+</main>
+
+<footer>Source: UNAIDS estimates through the WHO Global Health Observatory (indicator HIV_0000000001). Shaded line band is the low to high estimate. No estimates are published for the United States, China, Russia and Japan. Small island states are in the chart but too small for the map.</footer>
+
+<script>
+const NB = " ";
+const fmt = n => n == null ? "No estimate" : Math.round(n).toLocaleString("en-US").replace(/,/g, NB);
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + NB + "m" : n >= 1e3 ? Math.round(n / 1e3) + NB + "k" : String(n);
+const REGION = { AFR: "Africa", AMR: "Americas", EMR: "Eastern Mediterranean", EUR: "Europe", SEAR: "South-East Asia", WPR: "Western Pacific" };
+const REGION_OF = { "Africa": "AFR", "Americas": "AMR", "Eastern Mediterranean": "EMR", "Europe": "EUR", "South-East Asia": "SEAR", "Western Pacific": "WPR" };
+const RAMP = d3.interpolateRgbBasis(["#f6efed", "#e7c3bc", "#cf8579", "#a8463a", "#6e1a14", "#3f0b08"]);
+
+Promise.all([d3.json("hiv/data.json"), d3.json("hiv/world.json")]).then(([D, W]) => {
+  const Y = D.years, iOf = y => y - Y[0];
+  const byIso = new Map(D.countries.map(c => [c.iso, c]));
+  const st = { year: Y[Y.length - 1], sel: null, region: null, playing: null };
+  const maxV = d3.max(D.countries, c => d3.max(c.v));
+  const color = d3.scaleSequentialLog([1000, maxV], t => RAMP(t)).clamp(true);
+  const fillOf = (iso, y) => { const c = byIso.get(iso), v = c && c.v[iOf(y)]; return v ? color(Math.max(v, 1000)) : "var(--nodata)"; };
+  const ranked = y => D.countries.filter(c => c.v[iOf(y)] != null).sort((a, b) => b.v[iOf(y)] - a.v[iOf(y)]);
+
+  /* ---------- map ---------- */
+  const mapSvg = d3.select("#map"), mapBody = document.getElementById("mapBody");
+  const gMap = mapSvg.append("g"), gLeg = mapSvg.append("g").attr("class", "legend");
+  const proj = d3.geoNaturalEarth1(), path = d3.geoPath(proj);
+  const countries = gMap.selectAll("path").data(W.features).join("path")
+    .attr("class", "country").attr("fill", d => fillOf(d.id, st.year));
+
+  function drawLegend(w, h) {
+    gLeg.selectAll("*").remove();
+    const lw = Math.min(260, w * .4), x0 = 8, y0 = h - 34;
+    const id = "lg";
+    const grad = gLeg.append("defs").append("linearGradient").attr("id", id);
+    d3.range(0, 1.01, .1).forEach(t => grad.append("stop").attr("offset", t).attr("stop-color", RAMP(t)));
+    gLeg.append("text").attr("x", x0).attr("y", y0 - 6).text("People living with HIV").style("font-weight", 600);
+    gLeg.append("rect").attr("x", x0).attr("y", y0).attr("width", lw).attr("height", 10).attr("fill", `url(#${id})`);
+    const s = d3.scaleLog([1000, maxV], [x0, x0 + lw]);
+    [1e3, 1e4, 1e5, 1e6].forEach(v => gLeg.append("text").attr("x", s(v)).attr("y", y0 + 24).attr("text-anchor", v === 1e3 ? "start" : "middle").text(short(v)));
+    gLeg.append("text").attr("x", x0 + lw).attr("y", y0 + 24).attr("text-anchor", "end").text("> " + short(5e6));
+    gLeg.append("rect").attr("x", x0 + lw + 22).attr("y", y0).attr("width", 14).attr("height", 10).attr("fill", "var(--nodata)");
+    gLeg.append("text").attr("x", x0 + lw + 42).attr("y", y0 + 9).text("No estimate");
+  }
+
+  function sizeMap() {
+    const w = mapBody.clientWidth, h = mapBody.clientHeight;
+    mapSvg.attr("viewBox", `0 0 ${w} ${h}`);
+    proj.fitExtent([[0, 0], [w, h - 44]], { type: "FeatureCollection", features: W.features });
+    countries.attr("d", path);
+    drawLegend(w, h);
+  }
+
+  /* ---------- stain + card ---------- */
+  const panel = document.getElementById("mapPanel"), card = document.getElementById("card");
+  let stain = null, hoverIso = null, ptr = [0, 0], pos = [0, 0], raf = null;
+  let uid = 0;
+
+  function makeStain(x, y) {
+    const id = "s" + (++uid), seed = Math.floor(Math.random() * 999);
+    const div = document.createElement("div");
+    div.className = "stain";
+    // satellite drops around the main pool, placed at random
+    const drops = d3.range(5).map(() => {
+      const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 40;
+      return `<circle cx="${170 + Math.cos(a) * r}" cy="${170 + Math.sin(a) * r}" r="${10 + Math.random() * 10}" fill="url(#g${id})"/>`;
+    }).join("");
+    /* the blob is an alpha falloff; noise frays it, a steep alpha curve gives it a crisp edge,
+       and lowering the cut-off lets the edge creep outward like liquid soaking in.
+       a thin darker ring along the edge is where the stain "dries". */
+    div.innerHTML = `<svg viewBox="0 0 340 340">
+      <defs>
+        <radialGradient id="g${id}">
+          <stop offset="0" stop-color="#000" stop-opacity="1"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="f${id}" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="${seed}" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feComponentTransfer in="d" result="shape"><feFuncA type="linear" slope="9" intercept="-8"/></feComponentTransfer>
+          <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="${seed + 7}" result="m"/>
+          <feColorMatrix in="m" type="matrix" values="0 0 0 0 .62  0 0 0 0 .06  0 0 0 0 .05  0 0 0 -.3 .92" result="mott"/>
+          <feComposite in="mott" in2="shape" operator="in" result="fill"/>
+          <feMorphology in="shape" operator="erode" radius="2.5" result="inner"/>
+          <feComposite in="shape" in2="inner" operator="out" result="ring"/>
+          <feFlood flood-color="#3f0805" flood-opacity=".85"/>
+          <feComposite in2="ring" operator="in"/>
+          <feGaussianBlur stdDeviation=".7" result="rim"/>
+          <feGaussianBlur in="shape" stdDeviation="5" result="bump"/>
+          <feSpecularLighting in="bump" surfaceScale="6" specularConstant=".9" specularExponent="22" lighting-color="#fff" result="spec">
+            <feDistantLight azimuth="225" elevation="48"/>
+          </feSpecularLighting>
+          <feComposite in="spec" in2="shape" operator="in" result="gloss"/>
+          <feMerge><feMergeNode in="fill"/><feMergeNode in="rim"/><feMergeNode in="gloss"/></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#f${id})">
+        <circle cx="170" cy="170" r="105" fill="url(#g${id})"/>
+        <circle cx="${150 + Math.random() * 40}" cy="${150 + Math.random() * 40}" r="62" fill="url(#g${id})"/>
+        ${drops}
+      </g></svg>`;
+    panel.appendChild(div);
+    const cut = div.querySelector("feFuncA");
+    div._s = .55;
+    div.style.transform = `translate(${x}px,${y}px) scale(${div._s})`;
+    // bloom: the edge creeps outward as the cut-off drops, with a little growth
+    d3.select(div).transition().duration(1400).ease(d3.easeCubicOut)
+      .tween("soak", () => t => {
+        cut.setAttribute("intercept", -8 + 5.6 * t);
+        div._s = .55 + .45 * t;
+        div.style.transform = `translate(${pos[0]}px,${pos[1]}px) scale(${div._s})`;
+      });
+    return div;
+  }
+
+  function dry(div) {
+    if (!div) return;
+    d3.select(div).interrupt().transition().duration(700).ease(d3.easeCubicIn)
+      .style("opacity", 0).on("end", () => div.remove());
+  }
+
+  function follow() {
+    pos[0] += (ptr[0] - pos[0]) * .18; pos[1] += (ptr[1] - pos[1]) * .18;
+    if (stain) stain.style.transform = `translate(${pos[0]}px,${pos[1]}px) scale(${stain._s || 1})`;
+    const pw = panel.clientWidth, ph = panel.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    let cx = pos[0] + 30, cy = pos[1] - ch / 2;
+    if (cx + cw > pw - 8) cx = pos[0] - cw - 30;
+    cy = Math.max(8, Math.min(ph - ch - 8, cy));
+    card.style.transform = `translate(${cx}px,${cy}px)`;
+    raf = (Math.abs(ptr[0] - pos[0]) + Math.abs(ptr[1] - pos[1]) > .3 || hoverIso) ? requestAnimationFrame(follow) : null;
+  }
+
+  function cardHtml(iso, name) {
+    const c = byIso.get(iso), i = iOf(st.year);
+    if (!c) return `<div class="n">${name}</div><div class="r">No estimate published</div>`;
+    const v = c.v[i], rank = ranked(st.year), rk = rank.indexOf(c) + 1;
+    const sw = 206, sh = 40, pts = c.v.map((d, j) => [j, d]).filter(p => p[1] != null);
+    const sx = d3.scaleLinear([0, Y.length - 1], [2, sw - 2]), sy = d3.scaleLinear([0, d3.max(pts, p => p[1])], [sh - 3, 3]);
+    const line = d3.line().x(p => sx(p[0])).y(p => sy(p[1]))(pts);
+    const area = d3.area().x(p => sx(p[0])).y0(sh).y1(p => sy(p[1]))(pts);
+    const dot = v != null ? `<circle cx="${sx(i)}" cy="${sy(v)}" r="3" fill="#8e2a22"/>` : "";
+    return `<div class="n">${c.name}</div><div class="r">${REGION[REGION_OF[c.region]] || c.region} in ${st.year}</div>
+      <div class="big">${fmt(v)}</div>
+      ${v != null ? `<table><tr><td>Low estimate</td><td>${fmt(c.lo[i])}</td></tr>
+        <tr><td>High estimate</td><td>${fmt(c.hi[i])}</td></tr>
+        <tr><td>Rank</td><td>${rk} of ${rank.length}</td></tr></table>` : ""}
+      <svg viewBox="0 0 ${sw} ${sh}"><path d="${area}" fill="#8e2a22" fill-opacity=".12"/><path d="${line}" fill="none" stroke="#8e2a22" stroke-width="1.6"/>${dot}</svg>`;
+  }
+
+  countries
+    .on("pointermove", (e, d) => {
+      const r = panel.getBoundingClientRect();
+      ptr = [e.clientX - r.left, e.clientY - r.top];
+      if (hoverIso !== d.id) {
+        if (!hoverIso) pos = ptr.slice();
+        hoverIso = d.id;
+        dry(stain);
+        stain = makeStain(pos[0], pos[1]);
+        card.innerHTML = cardHtml(d.id, d.properties.name);
+        card.classList.add("on");
+      }
+      if (!raf) raf = requestAnimationFrame(follow);
+    })
+    .on("pointerleave", () => {
+      hoverIso = null;
+      setTimeout(() => { if (!hoverIso) { dry(stain); stain = null; card.classList.remove("on"); } }, 60);
+    })
+    .on("click", (e, d) => { if (byIso.has(d.id)) select(st.sel === d.id ? null : d.id); });
+
+  /* ---------- top countries ---------- */
+  const barSvg = d3.select("#bars"), barBody = barSvg.node().parentNode;
+  function drawBars(animate) {
+    const w = barBody.clientWidth, h = barBody.clientHeight;
+    barSvg.attr("viewBox", `0 0 ${w} ${h}`);
+    const list = ranked(st.year).filter(c => !st.region || REGION_OF[c.region] === st.region);
+    const n = Math.max(5, Math.min(list.length, Math.floor(h / 24))), top = list.slice(0, n);
+    const labelW = 118, valW = 82;
+    const x = d3.scaleLinear([0, d3.max(top, c => c.v[iOf(st.year)]) || 1], [0, w - labelW - valW]);
+    const y = d3.scaleBand(top.map(c => c.iso), [0, Math.min(h, n * 24)]).padding(.22);
+    const t = barSvg.transition().duration(animate ? 500 : 0).ease(d3.easeCubicInOut);
+    barSvg.selectAll("g.bar").data(top, c => c.iso).join(
+      enter => {
+        const g = enter.append("g").attr("class", "bar").attr("transform", c => `translate(0,${y(c.iso)})`).style("opacity", 0);
+        g.append("text").attr("class", "lab").attr("x", 0).attr("dy", ".35em");
+        g.append("rect").attr("x", labelW).attr("height", y.bandwidth()).attr("width", 0);
+        g.append("text").attr("class", "val").attr("dy", ".35em");
+        g.on("click", (e, c) => select(st.sel === c.iso ? null : c.iso))
+         .on("pointerenter", (e, c) => countries.filter(d => d.id === c.iso).raise().classed("sel", true))
+         .on("pointerleave", () => countries.classed("sel", d => d.id === st.sel));
+        return g;
+      },
+      update => update,
+      exit => exit.transition(t).style("opacity", 0).remove()
+    ).classed("sel", c => c.iso === st.sel)
+     .call(g => g.transition(t).style("opacity", 1).attr("transform", c => `translate(0,${y(c.iso)})`))
+     .call(g => {
+       g.select(".lab").attr("y", y.bandwidth() / 2).text(c => c.name.length > 17 ? c.name.slice(0, 16) + "." : c.name);
+       g.select("rect").transition(t).attr("height", y.bandwidth()).attr("width", c => x(c.v[iOf(st.year)]))
+         .attr("fill", c => c.iso === st.sel ? "#5c120d" : color(c.v[iOf(st.year)]));
+       g.select(".val").attr("y", y.bandwidth() / 2).transition(t)
+         .attr("x", c => labelW + x(c.v[iOf(st.year)]) + 6).text(c => fmt(c.v[iOf(st.year)]));
+     });
+    d3.select("#barTitle").text(`Most people living with HIV in ${st.year}${st.region ? " (" + REGION[st.region] + ")" : ""}`);
+  }
+
+  /* ---------- trend ---------- */
+  const trSvg = d3.select("#trend"), trBody = trSvg.node().parentNode;
+  function drawTrend(draw) {
+    const w = trBody.clientWidth, h = trBody.clientHeight, m = { l: 48, r: 12, t: 6, b: 22 };
+    trSvg.attr("viewBox", `0 0 ${w} ${h}`).selectAll("*").remove();
+    const c = st.sel ? byIso.get(st.sel) : null, S = c || D.world;
+    const pts = Y.map((y, j) => ({ y, v: S.v[j], lo: S.lo[j], hi: S.hi[j] })).filter(p => p.v != null);
+    const x = d3.scaleLinear([Y[0], Y[Y.length - 1]], [m.l, w - m.r]);
+    const yS = d3.scaleLinear([0, d3.max(pts, p => p.hi || p.v) * 1.05], [h - m.b, m.t]).nice();
+    trSvg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(""));
+    trSvg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.min(8, w / 70)).tickFormat(d3.format("d")));
+    trSvg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(4).tickFormat(short)).call(g => g.select(".domain").remove());
+    const band = pts.filter(p => p.lo != null && p.hi != null);
+    trSvg.append("path").datum(band).attr("fill", "#8e2a22").attr("fill-opacity", .12)
+      .attr("d", d3.area().x(p => x(p.y)).y0(p => yS(p.lo)).y1(p => yS(p.hi)));
+    const ln = trSvg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#8e2a22").attr("stroke-width", 2)
+      .attr("d", d3.line().x(p => x(p.y)).y(p => yS(p.v)));
+    const L = ln.node().getTotalLength();
+    if (draw) ln.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().duration(900).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0);
+    const cur = pts.find(p => p.y === st.year);
+    trSvg.append("line").attr("x1", x(st.year)).attr("x2", x(st.year)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", "#bbb").attr("stroke-dasharray", "3 3");
+    if (cur) trSvg.append("circle").attr("cx", x(cur.y)).attr("cy", yS(cur.v)).attr("r", 4).attr("fill", "#8e2a22");
+    d3.select("#trendTitle").text(`${c ? c.name : "World"} (2000 - 2025)`);
+    d3.select("#countryReset").style("visibility", c ? "visible" : "hidden");
+  }
+
+  /* ---------- regions ---------- */
+  const rgSvg = d3.select("#regions"), rgBody = rgSvg.node().parentNode;
+  function drawRegions(animate) {
+    const w = rgBody.clientWidth, h = rgBody.clientHeight, i = iOf(st.year);
+    rgSvg.attr("viewBox", `0 0 ${w} ${h}`);
+    const rs = D.regions.filter(r => r.v[i] != null).sort((a, b) => b.v[i] - a.v[i]);
+    const labelW = 150, valW = 82;
+    const x = d3.scaleLinear([0, d3.max(D.regions, r => d3.max(r.v))], [0, Math.max(10, w - labelW - valW)]);
+    const y = d3.scaleBand(rs.map(r => r.code), [0, Math.min(h, rs.length * 30)]).padding(.25);
+    const t = rgSvg.transition().duration(animate ? 500 : 0);
+    rgSvg.selectAll("g.region").data(rs, r => r.code).join(enter => {
+      const g = enter.append("g").attr("class", "region");
+      g.append("text").attr("class", "lab").attr("dy", ".35em");
+      g.append("rect").attr("x", labelW).attr("width", 0);
+      g.append("text").attr("class", "val").attr("dy", ".35em");
+      g.on("click", (e, r) => setRegion(st.region === r.code ? null : r.code));
+      return g;
+    }).call(g => g.transition(t).attr("transform", r => `translate(0,${y(r.code)})`))
+      .call(g => {
+        g.select(".lab").attr("y", y.bandwidth() / 2).text(r => REGION[r.code]).style("font-weight", r => r.code === st.region ? 700 : 400);
+        g.select("rect").attr("height", y.bandwidth()).transition(t).attr("width", r => x(r.v[i]))
+          .attr("fill", r => !st.region || r.code === st.region ? "#a8463a" : "#e2cfcb");
+        g.select(".val").attr("y", y.bandwidth() / 2).transition(t).attr("x", r => labelW + x(r.v[i]) + 6).text(r => fmt(r.v[i]));
+      });
+    d3.select("#regionTitle").text(`By WHO region in ${st.year}`);
+  }
+
+  /* ---------- state ---------- */
+  function kpis() {
+    const i = iOf(st.year), afr = D.regions.find(r => r.code === "AFR");
+    d3.select("#kWorld").text(fmt(D.world.v[i]));
+    d3.select("#kAfr").text(fmt(afr.v[i]));
+    const ch = (D.world.v[i] - D.world.v[0]) / D.world.v[0] * 100;
+    d3.select("#kChange").text(st.year === Y[0] ? "0 %" : (ch > 0 ? "+" : "") + Math.round(ch) + NB + "%");
+    d3.select("#kCount").text(ranked(st.year).length);
+  }
+  function paintMap(animate) {
+    countries.transition().duration(animate ? 450 : 0).attr("fill", d => fillOf(d.id, st.year));
+    countries.classed("dim", d => st.region && !(byIso.get(d.id) && REGION_OF[byIso.get(d.id).region] === st.region))
+      .classed("sel", d => d.id === st.sel);
+    countries.filter(d => d.id === st.sel).raise();
+    d3.select("#mapTitle").text(`People living with HIV in ${st.year}`);
+    d3.select("#regionReset").style("visibility", st.region ? "visible" : "hidden");
+  }
+  function setYear(y, animate = true) {
+    st.year = y;
+    d3.select("#slider").property("value", y); d3.select("#yearOut").text(y);
+    paintMap(animate); drawBars(animate); drawRegions(animate); kpis(); drawTrend(false);
+    if (hoverIso) card.innerHTML = cardHtml(hoverIso, (W.features.find(f => f.id === hoverIso) || { properties: {} }).properties.name);
+  }
+  function select(iso) { st.sel = iso; paintMap(false); drawBars(true); drawTrend(true); }
+  function setRegion(code) { st.region = code; paintMap(false); drawBars(true); drawRegions(true); }
+
+  d3.select("#slider").on("input", e => { stop(); setYear(+e.target.value, true); });
+  d3.select("#countryReset").on("click", () => select(null));
+  d3.select("#regionReset").on("click", () => setRegion(null));
+  function stop() { if (st.playing) { clearInterval(st.playing); st.playing = null; d3.select("#play").html("&#9654;"); } }
+  d3.select("#play").on("click", () => {
+    if (st.playing) return stop();
+    if (st.year === Y[Y.length - 1]) setYear(Y[0], false);
+    d3.select("#play").html("&#10074;&#10074;");
+    st.playing = setInterval(() => st.year >= Y[Y.length - 1] ? stop() : setYear(st.year + 1, true), 650);
+  });
+
+  function sizeAll() { sizeMap(); drawBars(false); drawTrend(false); drawRegions(false); }
+  new ResizeObserver(() => { clearTimeout(sizeAll.t); sizeAll.t = setTimeout(sizeAll, 80); }).observe(document.querySelector("main"));
+  sizeAll(); setYear(st.year, false);
+});
+</script>
+</body>
+</html>
