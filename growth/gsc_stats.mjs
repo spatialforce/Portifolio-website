@@ -5,7 +5,7 @@ import { createSign } from 'node:crypto';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const HOST = 'portfolio.spatialforce.co.zw';
-const SITES = ['sc-domain:spatialforce.co.zw', `https://${HOST}/`];
+const SITES = [`sc-domain:${HOST}`, 'sc-domain:spatialforce.co.zw', `https://${HOST}/`];
 const TEAM_START = '2026-12-05'; // first day the growth team shipped
 
 const cred = (() => { try { return JSON.parse(process.env.GSC_CREDENTIALS || ''); } catch { return null; } })();
