@@ -4,6 +4,10 @@
 import { createSign } from 'node:crypto';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
+const fail = (msg) => { console.log(`::error::${String(msg).replace(/\s+/g, ' ').slice(0, 600)}`); process.exit(1); };
+process.on('unhandledRejection', (e) => fail(e?.message || e));
+process.on('uncaughtException', (e) => fail(e?.message || e));
+
 const HOST = 'portfolio.spatialforce.co.zw';
 const SITES = [`sc-domain:${HOST}`, 'sc-domain:spatialforce.co.zw', `https://${HOST}/`];
 const TEAM_START = '2026-12-05'; // first day the growth team shipped
@@ -51,14 +55,16 @@ async function query(site, body) {
 }
 
 // Use the first property the service account can read.
-let site = null, pageRows = null;
+let site = null, pageRows = null; const tried = [];
 for (const s of SITES) {
   try { pageRows = await query(s, { startDate: START, endDate: END, dimensions: ['date', 'page'] }); site = s; break; }
-  catch (e) { console.log(`Property ${s}: ${e.status || e.message}`); }
+  catch (e) {
+    const why = (e.message.match(/"message":\s*"([^"]+)"/) || [])[1] || e.message.slice(0, 150);
+    tried.push(`${s}: ${e.status || ''} ${why}`); console.log(`Property ${s}: ${e.status || ''} ${why}`);
+  }
 }
 if (!site) {
-  console.log('The service account cannot read any Search Console property. Add its email as a user in Search Console.');
-  process.exit(1);
+  fail(`The service account ${cred.client_email} cannot read any Search Console property (${tried.join('; ')}). Add this email as a user in Search Console, and enable the Search Console API in its Google Cloud project.`);
 }
 const onHost = (url) => url.includes(HOST);
 const section = (url) => {
