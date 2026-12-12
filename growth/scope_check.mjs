@@ -9,7 +9,8 @@ const sh = (c) => execSync(c, { encoding: 'utf8' }).trim();
 // Existing files the team may edit (SEO text, routes, sitemap, its own notes).
 const EDIT = [
   /^growth\/(JOURNAL|BACKLOG)\.md$/,
-  /^growth\/(data|research)\//,
+  /^growth\/data\/(?!gsc\/)/, // growth/data/gsc and growth/STATS.md are written only by the statistics workflow
+  /^growth\/research\//,
   /^public\/sitemap\.xml$/,
   /^public\/robots\.txt$/,
   /^src\/pages\/seo\.tsx$/,

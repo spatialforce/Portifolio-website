@@ -1,0 +1,40 @@
+# Daily visibility statistics: pulls Google Search Console numbers into growth/STATS.md before the team meets,
+# so the team (and the owner) can see whether the SEO work is bringing people to the case studies, web maps and dashboards.
+# Needs repo secret GSC_CREDENTIALS (service account JSON with read access in Search Console), added by hand.
+name: Visibility statistics
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growth-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull Search Console numbers
+        env:
+          GSC_CREDENTIALS: ${{ secrets.GSC_CREDENTIALS }}
+        run: |
+          if [ -z "$GSC_CREDENTIALS" ]; then echo "::warning::Secret GSC_CREDENTIALS is not set; no statistics"; exit 0; fi
+          node growth/gsc_stats.mjs
+          sed -n '/## Verdict/,/## Before/p' growth/STATS.md | head -12 >> "$GITHUB_STEP_SUMMARY"
+      - name: Save
+        run: |
+          git config user.name "growth-stats"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add growth/STATS.md growth/data/gsc 2>/dev/null || true
+          git diff --cached --quiet && { echo "No change."; exit 0; }
+          git commit -qm "Visibility statistics $(date -u +%F)"
+          git pull -q --rebase origin main && git push -q origin HEAD:main

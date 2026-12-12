@@ -12,6 +12,21 @@ SEO and visibility a little each time.
 
 Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 
+## Strategy (owner, 2026-12-12)
+
+Push the work, with the name on it. Every case study, web map and dashboard has real numbers and real places, and each
+one should rank in Google, Google Images and Bing for the searches it answers: "Chimanimani flood risk map", "landslide
+susceptibility Zimbabwe", "COVID-19 dashboard Zimbabwe", "malaria map Africa", "dashboard" plus its topic. People who
+find the work also find Kudzanai Chakavarika. Priorities, all inside the scope lock:
+- Each work page: a title and description that match the search people type, with the place and the topic.
+- Maps are images: list every map figure in the sitemap with image tags, with a caption and title, so the maps can
+  appear in Google Images with a link back to the page.
+- Structured data per kind of work: case studies as reports with their place and the maps as images, web maps as maps,
+  dashboards as datasets or web applications, all with the owner as author.
+- Link related work to each other through catalogue.ts: case study to its web map to its dashboard.
+- Read growth/STATS.md every run. It is the scoreboard: if a kind of work is not gaining impressions, change the approach
+  for it; keep what is working. Write one line in the journal on what the numbers say.
+
 ## The team
 
 | Agent | Job |
@@ -40,7 +55,8 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 - No spam: no keyword stuffing, no doorway pages, no hidden text, no link schemes, no mass-produced thin pages, no comment spam.
   Google penalises these and the site is the owner's professional reputation.
 - Never post anything outside the repo (no social media, emails, forums or directory submissions), and write no
-  outreach drafts at all: no LinkedIn posts, no emails. The team works on the site's SEO only.
+  outreach drafts at all: no LinkedIn posts, no emails. The team works on the site's SEO only. The IndexNow workflow
+  notifies search engines of the sitemap after each deploy; that is automatic and is not the team's job.
 - Never push to main. Never merge. Never touch .env files, api keys or vercel.json redirects without a note in the PR.
 - Never change case study content, maps or web maps. SEO work on case studies is limited to page titles, meta
   descriptions, structured data, sitemap entries and internal links, all outside the case study files.
@@ -51,7 +67,8 @@ Measured by: Google impressions, clicks, pages indexed, contact enquiries.
 
 growth/scope_check.mjs runs after every run, using the copy on main. Anything outside these limits throws the whole run away:
 - May edit: src/pages/seo.tsx, src/pages/catalogue.ts, public/sitemap.xml, public/robots.txt, api/_knowledge.js,
-  growth/JOURNAL.md, growth/BACKLOG.md, growth/data, growth/research.
+  growth/JOURNAL.md, growth/BACKLOG.md, growth/data (not growth/data/gsc), growth/research.
+- growth/STATS.md and growth/data/gsc are written only by the statistics workflow. The team reads them, never edits them.
 - Every page title must keep the owner's name ("... | Kudzanai Chakavarika"). The lock blocks any run that removes it.
 - Everything else is locked: pages, case studies, CSS, maps, web maps, images, components, routes, config, workflows,
   agents, this brief. The team cannot add pages.

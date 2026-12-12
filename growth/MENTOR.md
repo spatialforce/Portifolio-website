@@ -18,6 +18,12 @@ Anything else that is GIS or remote sensing also counts. Only claim work the sit
 
 ## Notes
 
+2026-12-12 (owner):
+- The SEO we want: when someone searches a topic my work covers (a place, a hazard, "dashboard", "web map"), my case
+  study, web map or dashboard ranks high, and my name comes with it. Push the work under the name, not the name alone.
+- Get the maps into Google Images and Bing as well as Google search.
+- growth/STATS.md shows whether this is working. Check it every run and tell me plainly if we are wasting time.
+
 2026-12-05 (owner):
 - Your one job is making Kudzanai Chakavarika visible on the internet through SEO. Hold the meeting daily and improve on it.
 - Keep my name in every page title. Do not shorten titles to the card name.
