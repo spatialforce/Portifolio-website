@@ -96,6 +96,16 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 /* the address search engines should treat as the page, without a trailing slash */
 export const canonical = (pathname: string) => SITE + (pathname.replace(/\/+$/, "") || "/");
 
+/* Catalogue images are imported through Vite, so they arrive root-relative and may
+   still carry the deployment base (for example /Portifolio-website/). The canonical
+   host serves from the domain root, so drop that base and add SITE. */
+const absoluteImage = (src: string) => {
+  if (/^https?:\/\//i.test(src)) return src;
+  const base = import.meta.env.BASE_URL;
+  const path = base !== "/" && src.startsWith(base) ? src.slice(base.length - 1) : src;
+  return SITE + (path.startsWith("/") ? path : `/${path}`);
+};
+
 type LdNode = Record<string, unknown>;
 
 const SERVICE_LD: LdNode = {
@@ -153,6 +163,8 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
   };
 
   let workNode: LdNode | undefined;
+  let img: string | undefined;
+  let imgName: string | undefined;
   let m = p.match(/^\/case-studies\/(.+)$/);
   if (m) {
     const c = CASESTUDIES.find((x) => x.slug === m![1]);
@@ -160,6 +172,8 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
       const node = work("CreativeWork", c.title);
       if (c.place) node.about = { "@type": "Place", name: c.place };
       workNode = node;
+      img = c.img;
+      imgName = c.card ?? c.title;
     }
   } else if ((m = p.match(/^\/projects\/(.+)$/))) {
     const c = PROJECTS.find((x) => x.slug === m![1]);
@@ -167,13 +181,13 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
     if (name) workNode = work("CreativeWork", name);
   } else if ((m = p.match(/^\/maps\/(.+)$/))) {
     const w = WEBMAPS.find((x) => x.slug === m![1]);
-    if (w) workNode = work("Map", w.title);
+    if (w) { workNode = work("Map", w.title); img = w.img; imgName = w.title; }
   } else if ((m = p.match(/^\/stories\/(.+)$/))) {
     const s = STORYMAPS.find((x) => x.slug === m![1]);
-    if (s) workNode = work("CreativeWork", s.title, s.src.startsWith("http") ? s.src : undefined);
+    if (s) { workNode = work("CreativeWork", s.title, s.src.startsWith("http") ? s.src : undefined); img = s.img; imgName = s.title; }
   } else if ((m = p.match(/^\/dashboards\/(.+)$/))) {
     const d = DASHBOARDS.find((x) => x.slug === m![1]);
-    if (d) workNode = work("CreativeWork", d.title, d.src.startsWith("http") ? d.src : undefined);
+    if (d) { workNode = work("CreativeWork", d.title, d.src.startsWith("http") ? d.src : undefined); img = d.img; imgName = d.title; }
   }
 
   const page: LdNode = {
@@ -191,7 +205,25 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
 
   const graph: LdNode[] = [page];
   if (p === "/") graph.push(SERVICE_LD);
+
+  let imageNode: LdNode | undefined;
+  if (workNode && img) {
+    imageNode = {
+      "@type": "ImageObject",
+      "@id": `${url}#primaryimage`,
+      url: absoluteImage(img),
+      contentUrl: absoluteImage(img),
+      name: imgName,
+      caption: imgName,
+      creator: person,
+    };
+    workNode.image = { "@id": `${url}#primaryimage` };
+    /* Only case study pages render the catalogue image as a map figure on the page.
+       /maps, /stories and /dashboards show an iframe, so they get no primaryImageOfPage. */
+    if (p.startsWith("/case-studies/")) page.primaryImageOfPage = { "@id": `${url}#primaryimage` };
+  }
   if (workNode) graph.push(workNode);
+  if (imageNode) graph.push(imageNode);
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
