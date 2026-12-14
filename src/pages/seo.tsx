@@ -187,7 +187,7 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
     if (s) { workNode = work("CreativeWork", s.title, s.src.startsWith("http") ? s.src : undefined); img = s.img; imgName = s.title; }
   } else if ((m = p.match(/^\/dashboards\/(.+)$/))) {
     const d = DASHBOARDS.find((x) => x.slug === m![1]);
-    if (d) { workNode = work("CreativeWork", d.title, d.src.startsWith("http") ? d.src : undefined); img = d.img; imgName = d.title; }
+    if (d) { workNode = work("WebApplication", d.title, d.src.startsWith("http") ? d.src : undefined); img = d.img; imgName = d.title; }
   }
 
   const page: LdNode = {
