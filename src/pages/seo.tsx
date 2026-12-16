@@ -7,7 +7,7 @@ import { CASESTUDIES, PROJECTS, WEBMAPS, STORYMAPS, DASHBOARDS } from "./catalog
 export const SITE = "https://portfolio.spatialforce.co.zw";
 const NAME = "Kudzanai Chakavarika";
 const HOME = {
-  title: `${NAME} | GIS Consultant and Remote Sensing Analyst`,
+  title: "Kudzanai Chakavarika | GIS Consultant in Zimbabwe and Remote Sensing Analyst",
   text: "GIS consultant in Bulawayo, Zimbabwe. Remote sensing, spatial analysis and modelling, cartography, mobile GIS, web maps, spatial databases and GIS training.",
 };
 const cut = (s: string) => (s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "..." : s);
@@ -38,7 +38,7 @@ const WEB_META: Record<string, string> = {
   "dust": "Saharan dust crossing the Atlantic to the Caribbean and north into Europe, shown every three hours through major outbreaks from 2020 to 2026.",
   "flood": "Sea-level rise in Portsmouth. Raise the sea over a 3D model of the city built from 1 m LiDAR and see what the water reaches and where walls hold it back.",
   "harare-health": "Walking time to the nearest of Harare's 151 clinics. About 980 000 people live over 30 minutes away and five proposed sites would bring 270 000 within reach.",
-  "event-gallery": "Floods, fires and eruptions mapped from satellite imagery, with before and after views of the same area for each disaster event.",
+  "event-gallery": "Satellite before and after views of Cyclone Idai flooding near Beira in Mozambique and the 2018 Kilauea eruption in Hawaii, plus fires and other disasters.",
   "sadc": "Compare the 16 SADC countries in Southern Africa on World Bank development indicators and follow how each has changed over time.",
   "migration": "Wildlife migration map: watch migratory species move across the world month by month, drawn from GBIF species occurrence records.",
   "mining-footprint": "Seven mines across Zimbabwe seen from space before and after. Compare the two years side by side and see how much ground has been stripped bare.",
@@ -46,6 +46,10 @@ const WEB_META: Record<string, string> = {
   "languages": "Nearly two hundred languages of Southern Africa, coloured by group or by how endangered they are. Open one to see its speakers and where recordings exist.",
   "elephants": "GPS-collared elephants in Etosha and Kruger National Parks, played back through the wet and dry seasons. Follow one animal or show every path at once.",
   "cyclones": "Close to 400 tropical cyclones in the South-West Indian Ocean, from Eline to Idai and Chido. Pick one to watch it cross the ocean and where it struck.",
+};
+const WEB_TITLES: Record<string, string> = {
+  "sadc": "Development Indicators Across the SADC Region",
+  "lagos": "Eko Atlantic and Land Reclamation in Lagos",
 };
 const DASH_META: Record<string, string> = {
   "hiv": "This dashboard shows UNAIDS estimates of people living with HIV by country from 2000 to 2025, with a world map, WHO regions and trends over time.",
@@ -80,7 +84,7 @@ export function lookup(path: string): { title: string; text: string } {
   m = p.match(/^\/projects\/(.+)$/);
   if (m) { const c = PROJECTS.find((x) => x.slug === m![1]); if (c) return { title: `${PROJECT_TITLES[c.slug] ?? c.title} | ${NAME}`, text: cut(PROJECT_META[c.slug] ?? c.text) }; }
   m = p.match(/^\/maps\/(.+)$/);
-  if (m) { const w = WEBMAPS.find((x) => x.slug === m![1]); if (w) return { title: `${w.title} | Web map | ${NAME}`, text: cut(WEB_META[w.slug] ?? w.text) }; }
+  if (m) { const w = WEBMAPS.find((x) => x.slug === m![1]); if (w) return { title: `${WEB_TITLES[w.slug] ?? w.title} | Web map | ${NAME}`, text: cut(WEB_META[w.slug] ?? w.text) }; }
   m = p.match(/^\/stories\/(.+)$/);
   if (m) { const s = STORYMAPS.find((x) => x.slug === m![1]); if (s) return { title: `${s.title} | Story map | ${NAME}`, text: cut(STORY_META[s.slug] ?? s.text) }; }
   m = p.match(/^\/dashboards\/(.+)$/);

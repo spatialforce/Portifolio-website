@@ -8,7 +8,7 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 2. After any owner case-study or dashboard update, check all 49 prerendered pages: title, description, canonical, sitemap entry, structured data and any new slug's `CASE_META` or `DASH_META`.
 3. Image sitemap now lists 11 real, presentable public images: five Lagos coast years on `/maps/lagos`, three Idai frames and three Kilauea frames on `/maps/event-gallery` (2026-12-14). Do not add raw data rasters, colour-ramp blobs or hashed assets. A full case-study image sitemap still needs a stable public image path or a locked prerender/sitemap change.
 4. When the Rich Results Test or Search Console is available, confirm the page, work, `Report` and `ImageObject` entities are read, including the three `WebApplication` dashboards.
-5. Review the 2026-12-05 to 2026-12-16 snippets, home and dashboard metadata on the live site once indexed, to confirm the prerendered head tags carry them.
+5. Review the 2026-12-05 to 2026-12-16 snippets plus the new home, SADC, Lagos and event-gallery titles and description on the live site once indexed, to confirm the prerendered head tags carry them.
 6. Keep `lastmod` aligned only when a real page change happens, not as standalone churn. The 2026-11-11/12/13 case-study dates match their locked content commits and are not stale.
 
 ## For the owner to write or fix
