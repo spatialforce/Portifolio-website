@@ -49,6 +49,7 @@ const WEB_META: Record<string, string> = {
 };
 const DASH_META: Record<string, string> = {
   "hiv": "This dashboard shows UNAIDS estimates of people living with HIV by country from 2000 to 2025, with a world map, WHO regions and trends over time.",
+  "covid-19": "COVID-19 dashboard: cases, deaths and vaccination from 2020 to 2026, with a world map of deaths per million, the SADC countries compared and weekly trends.",
   "africa-electricity": "Power generated across Africa from 2000 to 2024: electricity by source, people without electricity by region and the share from clean sources.",
 };
 const STORY_META: Record<string, string> = {
@@ -155,7 +156,7 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
       name,
       description: text,
       inLanguage: "en",
-      creator: person,
+      author: person,
       isPartOf: website,
     };
     if (sameAs) node.sameAs = sameAs;
@@ -169,7 +170,7 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
   if (m) {
     const c = CASESTUDIES.find((x) => x.slug === m![1]);
     if (c) {
-      const node = work("CreativeWork", c.title);
+      const node = work("Report", c.title);
       if (c.place) node.about = { "@type": "Place", name: c.place };
       workNode = node;
       img = c.img;
