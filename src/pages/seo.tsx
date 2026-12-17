@@ -17,8 +17,8 @@ const CASE_META: Record<string, string> = {
   "chimanimani-landslide": "Landslide susceptibility map of Chimanimani District, Zimbabwe. High and very high risk covers 39 % of the district and holds 95 % of mapped landslides.",
   "bulawayo-landfill": "Landfill site selection for Bulawayo, Zimbabwe. Only 9.4 % is highly or very highly suitable and four candidate sites of 154 to 1 864 ha were found.",
   "baobab-habitat-suitability": "About a third of Zimbabwe, 121 857 km², has a climate suitable for the baobab, mainly in the warm south-east lowlands. Only 21.6 % of that land is protected.",
-  "rainfall-interpolation": "In Zimbabwe, ordinary kriging, universal kriging and a thin-plate spline matched within 1 % at 65 gauges. Inverse distance weighting was less accurate.",
-  "rainfall-zimbabwe": "Rainfall variability and drought in Zimbabwe: mean October to April rainfall, the 2023/24 drought and drought frequency and trend by province over 34 seasons.",
+  "rainfall-interpolation": "Mean annual rainfall map of Zimbabwe: kriging and a thin-plate spline matched within 1 % at 65 gauges, while inverse distance weighting was less accurate.",
+  "rainfall-zimbabwe": "Rainfall variability map of Zimbabwe over 34 seasons: mean October to April rainfall, the 2023/24 drought and drought frequency and trend by province.",
   "mukuvisi-runoff": "In Harare, the 224 km² Mukuvisi catchment has a mean curve number of 82.4. A 10-year storm of 60 mm would send a peak near 145 m³/s past the outlet.",
   "population-zimbabwe": "Population map of Zimbabwe: district density and growth from the 2012 and 2022 censuses, a 300 m population grid and the sex ratio of each district.",
   "land-use-land-cover": "In Bulawayo and Mutare, cultivation spread over grassland and woodland, house building in three northern suburbs and diamond mining across Ward 30.",
@@ -186,7 +186,7 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
     if (name) workNode = work("CreativeWork", name);
   } else if ((m = p.match(/^\/maps\/(.+)$/))) {
     const w = WEBMAPS.find((x) => x.slug === m![1]);
-    if (w) { workNode = work("Map", w.title); img = w.img; imgName = w.title; }
+    if (w) { const name = WEB_TITLES[w.slug] ?? w.title; workNode = work("Map", name); img = w.img; imgName = name; }
   } else if ((m = p.match(/^\/stories\/(.+)$/))) {
     const s = STORYMAPS.find((x) => x.slug === m![1]);
     if (s) { workNode = work("CreativeWork", s.title, s.src.startsWith("http") ? s.src : undefined); img = s.img; imgName = s.title; }

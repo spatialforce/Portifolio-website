@@ -11,7 +11,7 @@
   <url><loc>https://portfolio.spatialforce.co.zw/dashboards/hiv</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/projects/story-maps</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/hwange-nxai-corridor</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://portfolio.spatialforce.co.zw/case-studies/rainfall-interpolation</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://portfolio.spatialforce.co.zw/case-studies/rainfall-interpolation</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/mukuvisi-runoff</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/solar-site-suitability</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/baobab-habitat-suitability</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -20,7 +20,7 @@
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/population-zimbabwe</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/mazowe-valley</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/land-use-land-cover</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://portfolio.spatialforce.co.zw/case-studies/rainfall-zimbabwe</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://portfolio.spatialforce.co.zw/case-studies/rainfall-zimbabwe</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/chimanimani-flood</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/chimanimani-landslide</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/case-studies/harare-health-access</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -38,7 +38,7 @@
     <image:image><image:loc>https://portfolio.spatialforce.co.zw/event-gallery/data/kilauea/3.jpg</image:loc></image:image>
     <image:image><image:loc>https://portfolio.spatialforce.co.zw/event-gallery/data/kilauea/5.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://portfolio.spatialforce.co.zw/maps/sadc</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://portfolio.spatialforce.co.zw/maps/sadc</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/maps/mining-footprint</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/maps/rivers</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/maps/cities</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -50,7 +50,7 @@
   <url><loc>https://portfolio.spatialforce.co.zw/maps/malaria</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/maps/heat</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://portfolio.spatialforce.co.zw/maps/dust</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://portfolio.spatialforce.co.zw/maps/lagos</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  <url><loc>https://portfolio.spatialforce.co.zw/maps/lagos</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image><image:loc>https://portfolio.spatialforce.co.zw/webmaps/lagos/2001.jpg</image:loc></image:image>
     <image:image><image:loc>https://portfolio.spatialforce.co.zw/webmaps/lagos/2013.jpg</image:loc></image:image>
     <image:image><image:loc>https://portfolio.spatialforce.co.zw/webmaps/lagos/2018.jpg</image:loc></image:image>
