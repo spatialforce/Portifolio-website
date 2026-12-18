@@ -273,3 +273,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export or `growth/STATS.md` and judge whether the image entries and refreshed snippets earn impressions. Check any new owner page the day it appears for its title, description, sitemap entry and structured data.
 
 **Questions for the owner:** `growth/STATS.md` is still missing and there is no Search Console export in `growth/data`, so the team cannot say whether any of this is working. Please confirm the statistics workflow is running or drop the export in. Service pages for "GIS consultant Zimbabwe", "remote sensing services Zimbabwe" and "GIS training Zimbabwe", plus a Zimbabwe GIS data download resource page, national land cover and flood risk maps, and national mine impact and health facilities maps still need your copy. Should the retired corridor slugs get permanent redirects in `vercel.json` so they stop returning 200 with the home page? Do you approve retitling `/maps/event-gallery` to name satellite disasters and `/maps/elephants` to name Etosha and Kruger? For case-study maps in image search, may I have a stable public image path or a locked prerender/sitemap change?
+
+## 2026-12-18: No in-scope change justified without traffic data
+
+**Analyst:** No GSC or Vercel export in `growth/data` and no `growth/STATS.md`, so there are still no impressions or clicks to read; PageSpeed returned HTTP 429. All 49 routes keep the owner's name in titles, descriptions stay 125 to 158 characters and untruncated, and the 49 sitemap URLs and 11 image entries match the 49 prerender paths and existing files. Remaining defects (retired-slug soft 404s, viewer `h1`s, hub `ItemList`, hashed case-study images) are locked or already deferred.
+
+**Researcher:** Existing place and topic pages already match their strongest queries. Suggested rewriting the gazetted-forests description around "deforestation" and adding a `WEB_META["rains"]` override, plus a new owner idea: a Zimbabwe groundwater potential map (AHP/suitability), which was not on the backlog.
+
+**Seo-expert and writer:** Both rejected the forests rewrite because the owner's study measures encroachment and land loss, the existing snippet already says so, and the 2026-12-09 decision rejected the same relabel. Seo-expert rejected the rains override as cosmetic churn without GSC data; writer supplied a valid 145-character version but rated impact low to moderate.
+
+**Decisions:** Shipped nothing. With no traffic data, no new owner work and no measured defect, every remaining in-scope edit would be a cosmetic snippet or `lastmod` rewrite. Added the groundwater-potential map idea to the backlog for the owner and left all titles, descriptions, structured data, sitemap entries and case-study files untouched.
+
+**Shipped:** Nothing. QA ran `npm run build` and the scope lock passed with only `growth/JOURNAL.md` and `growth/BACKLOG.md` changed.
+
+**Failed:** Nothing.
+
+**Next:** Read the first GSC export or `growth/STATS.md` when it lands; it is the only way to judge whether the snippets, image entries and structured data are earning impressions. Keep checking any new owner case study the day it appears. If no data arrives, avoid snippet churn on already-valid pages.
+
+**Questions for the owner:** `growth/STATS.md` is still missing and no GSC export has been dropped into `growth/data`, so the team cannot say whether any of the recent runs are working. Please confirm the statistics workflow is running or add the export. Service pages for "GIS consultant Zimbabwe", "remote sensing services Zimbabwe" and "GIS training Zimbabwe", plus national land cover, flood risk, mine impact and health facilities maps and a Zimbabwe GIS data download page still need your copy. Should the retired corridor slugs get permanent redirects in `vercel.json`? Do you approve retitling `/maps/event-gallery` and `/maps/elephants`? For case-study map images, may we have a stable public image path or a locked prerender/sitemap change? Would you write a Zimbabwe groundwater potential map page?
