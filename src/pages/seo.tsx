@@ -6,6 +6,7 @@ import { CASESTUDIES, PROJECTS, WEBMAPS, STORYMAPS, DASHBOARDS } from "./catalog
 // Search engines run the site's JavaScript, so each route gets its own head tags as it opens.
 export const SITE = "https://portfolio.spatialforce.co.zw";
 const NAME = "Kudzanai Chakavarika";
+const LICENSE_URL = `${SITE}/#contact`;
 const HOME = {
   title: "Kudzanai Chakavarika | GIS Consultant in Zimbabwe and Remote Sensing Analyst",
   text: "GIS consultant in Bulawayo, Zimbabwe. Remote sensing, spatial analysis and modelling, cartography, mobile GIS, web maps, spatial databases and GIS training.",
@@ -221,6 +222,10 @@ export function pageLd(path: string): { "@context": string; "@graph": LdNode[] }
       name: imgName,
       caption: imgName,
       creator: person,
+      license: LICENSE_URL,
+      acquireLicensePage: LICENSE_URL,
+      creditText: NAME,
+      copyrightNotice: "© 2026 Kudzanai Chakavarika",
     };
     workNode.image = { "@id": `${url}#primaryimage` };
     /* Only case study pages render the catalogue image as a map figure on the page.
