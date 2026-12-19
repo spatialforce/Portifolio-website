@@ -7,13 +7,14 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 1. Read the first real Search Console export or `growth/STATS.md` and report which pages and queries moved. This is still the top priority: without traffic data no snippet, entity or image change can be judged.
 2. After any owner case-study or dashboard update, check all 49 prerendered pages: title, description, canonical, sitemap entry, structured data and any new slug's `CASE_META` or `DASH_META`.
 3. Image sitemap now lists 11 real, presentable public images: five Lagos coast years on `/maps/lagos`, three Idai frames and three Kilauea frames on `/maps/event-gallery` (2026-12-14). Do not add raw data rasters, colour-ramp blobs or hashed assets. A full case-study image sitemap still needs a stable public image path or a locked prerender/sitemap change.
-4. When the Rich Results Test or Search Console is available, confirm the page, work, `Report` and `ImageObject` entities are read, including the three `WebApplication` dashboards.
+4. When the Rich Results Test or Search Console is available, confirm the page, work, `Report` and `ImageObject` entities are read, including the three `WebApplication` dashboards and the licence fields added 2026-12-19. Then check Google Images for licensable badges on case-study map figures.
 5. Review the 2026-12-05 to 2026-12-17 snippets plus the home, SADC, Lagos, rainfall and event-gallery metadata on the live site once indexed, to confirm the prerendered head tags carry them.
 6. Keep `lastmod` aligned only when a real page change happens, not as standalone churn. The 2026-11-11/12/13 case-study dates match their locked content commits and are not stale.
 
 ## For the owner to write or fix
 
 - Service pages for real searches: "GIS consultant Zimbabwe", "remote sensing services Zimbabwe", "GIS training Zimbabwe / QGIS course". MENTOR.md confirms these services, but the owner writes all page copy.
+- The image licence metadata (XMP on the files and `ImageObject` in the JSON-LD, added 2026-12-19) points at `/#contact`. A short reuse statement there, or a dedicated licence URL, would make that link useful to a person who wants to use a map.
 - Answer common questions in the owner's own pages (flood risk in Chimanimani, landfill siting, solar farm siting) where the team has no page to rank. A national land cover map, a national flood risk map, a national wildfire risk map, a Zimbabwe-specific malaria prevalence map, a national mine impact map, a national health facilities map and a Zimbabwe GIS data download resource page would answer searches the existing place and Africa-wide pages cannot.
 - Researcher (2026-12-18): a Zimbabwe groundwater potential map (AHP/weighted overlay validated against boreholes) would answer "Zimbabwe groundwater potential map" and fits the owner's suitability work.
 - Retired slugs `/case-studies/hwange-chobe-corridor` and `/case-studies/hwange-chizarira-corridor`, and unknown paths, return HTTP 200 with the home title and canonical. They need permanent redirects in `vercel.json`, which the team cannot edit.
