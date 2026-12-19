@@ -11,6 +11,9 @@ from PIL import Image, PngImagePlugin
 ROOT = Path(__file__).resolve().parents[2] / "src" / "assets"
 AUTHOR = "Kudzanai Chakavarika"
 YEAR = "2026"
+# Google image metadata: WebStatement -> license, Licensor URL -> acquireLicensePage,
+# Credit -> creditText, dc:rights -> copyrightNotice, dc:creator -> creator.
+LICENSE_URL = "https://portfolio.spatialforce.co.zw/#contact"
 SOFTWARE = "Python (rasterio, geopandas, matplotlib), QGIS, Google Earth Engine"
 SKIP = {"myself.webp", "profile_1.webp", "hero.webp", "storymap_mapping.webp", "storymap_wildlife.webp"}
 
@@ -26,6 +29,7 @@ CASE = {
     "bulawayo-landfill": "Landfill Site Selection for Bulawayo Using GIS-Based Multi-Criteria Analysis",
     "harare-health-access": "Network Analysis of Walking Access to Public Health Facilities in Harare Using PostGIS and pgRouting",
     "chimanimani-landslide": "Landslide Susceptibility Mapping of Chimanimani District Using GIS-Based Multi-Criteria Analysis and the Analytic Hierarchy Process",
+    "green-hydrogen-zimbabwe": "Multi-Criteria Site Suitability Analysis for Green Hydrogen Production in Zimbabwe Using the Analytic Hierarchy Process",
     "shurugwi-soil-erosion": "Assessment of Soil Erosion and Gully Erosion Risk in Shurugwi District, Zimbabwe",
     "hwange-nxai-corridor": "Least-Cost Corridor Analysis for Elephant Movement Between Hwange and Nxai Pan National Parks, Zimbabwe and Botswana",
     "mukuvisi-runoff": "Watershed Delineation and Surface Runoff Estimation for the Mukuvisi Catchment, Harare, Using the SCS Curve Number Method",
@@ -60,13 +64,16 @@ def xmp_bytes(desc: str) -> bytes:
 <x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
 <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/"
  xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/"
- xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/">
+ xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:plus="http://ns.useplus.org/ldf/xmp/1.0/">
 <dc:creator><rdf:Seq><rdf:li>{AUTHOR}</rdf:li></rdf:Seq></dc:creator>
 <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">© {YEAR} {AUTHOR}</rdf:li></rdf:Alt></dc:rights>
 <dc:description><rdf:Alt><rdf:li xml:lang="x-default">{esc(desc)}</rdf:li></rdf:Alt></dc:description>
 <photoshop:Credit>{AUTHOR}</photoshop:Credit>
 <xmp:CreatorTool>{esc(SOFTWARE)}</xmp:CreatorTool>
 <xmpRights:Marked>True</xmpRights:Marked>
+<xmpRights:WebStatement>{LICENSE_URL}</xmpRights:WebStatement>
+<xmpRights:UsageTerms><rdf:Alt><rdf:li xml:lang="x-default">All rights reserved. Contact the author to reuse.</rdf:li></rdf:Alt></xmpRights:UsageTerms>
+<plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource"><plus:LicensorName>{AUTHOR}</plus:LicensorName><plus:LicensorURL>{LICENSE_URL}</plus:LicensorURL></rdf:li></rdf:Seq></plus:Licensor>
 <Iptc4xmpExt:DigitalSourceType>http://cv.iptc.org/newscodes/digitalsourcetype/dataDrivenMedia</Iptc4xmpExt:DigitalSourceType>
 </rdf:Description></rdf:RDF></x:xmpmeta>
 <?xpacket end="w"?>""".encode("utf-8")
