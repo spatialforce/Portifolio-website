@@ -22,15 +22,15 @@ const CASE_META: Record<string, string> = {
   "rainfall-zimbabwe": "Rainfall variability map of Zimbabwe over 34 seasons: mean October to April rainfall, the 2023/24 drought and drought frequency and trend by province.",
   "mukuvisi-runoff": "In Harare, the 224 km² Mukuvisi catchment has a mean curve number of 82.4. A 10-year storm of 60 mm would send a peak near 145 m³/s past the outlet.",
   "population-zimbabwe": "Population map of Zimbabwe: district density and growth from the 2012 and 2022 censuses, a 300 m population grid and the sex ratio of each district.",
-  "land-use-land-cover": "In Bulawayo and Mutare, cultivation spread over grassland and woodland, house building in three northern suburbs and diamond mining across Ward 30.",
+  "land-use-land-cover": "Land use and land cover map, Bulawayo and Mutare, Zimbabwe: grassland and woodland cultivated, housing in three northern suburbs, diamond mining in Ward 30.",
   "mazowe-valley": "Gold mining and river siltation in the Mazowe Valley, Zimbabwe: bare ground and turbidity along 359 km of the Mazowe River, clearest around Shamva.",
   "hwange-carbon": "In Hwange National Park, laser footprints upscaled to a 100 m map place about 7.87 Mt of above-ground carbon, two thirds of it in shrubland.",
   "hwange-air": "In Hwange, NO₂ and SO₂ about doubled after Units 7 and 8 came into service. About 20 500 people now live where NO₂ is twice the background.",
   "hwange-nxai-corridor": "A 136.9 km elephant route of least human pressure between Hwange and Nxai Pan National Parks in Zimbabwe and Botswana crosses no farmland and only the A33.",
-  "harare-health-access": "In Harare, 57 % of the 2.69 million people live within a 2 km walk of a mapped clinic or hospital, but only 19 % of a listed public one.",
+  "harare-health-access": "Harare health access map, Zimbabwe: 57 % of 2.69 million people live within a 2 km walk of a mapped clinic or hospital, but only 19 % of a listed public one.",
   "sugarcane-triangle": "At Triangle and Hippo Valley, 1 947 cane fields covering 16 272 ha were traced from seven years of monthly Sentinel-2 images.",
-  "lake-kariba": "At Lake Kariba, mean live storage halved between 2000 to 2009 and 2016 to 2025; 850 km² dried and the lake reached its minimum operating level from 2022.",
-  "shurugwi-soil-erosion": "Shurugwi loses about 1.57 million tonnes of soil a year, a mean of 4.36 t/ha/yr and high gully risk covers 529 km², mostly in the south and east.",
+  "lake-kariba": "Lake Kariba water level map, Zambia and Zimbabwe: mean live storage halved; 850 km² dried and the lake reached its minimum operating level from 2022.",
+  "shurugwi-soil-erosion": "Shurugwi soil erosion map, Zimbabwe: about 1.57 million tonnes a year, a mean of 4.36 t/ha/yr and 529 km² at high gully risk, mostly in the south and east.",
   "zimbabwe-gazetted-forests": "In Matabeleland North, Zimbabwe, seven gazetted forests lost land to cultivation; the study measures forest encroachment and what it means for protection.",
 };
 const WEB_META: Record<string, string> = {
@@ -252,6 +252,16 @@ export default function Seo() {
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
     link.href = url;
+    /* MapViewer (locked) sets a shorter title in its own mount effect, after this one.
+       Re-assert the lookup title in a microtask so the tab, history and rendered DOM match
+       the prerendered HTML and WebPage.name on map, story and dashboard pages. */
+    let cancelled = false;
+    if (/^\/(maps|stories|dashboards)\//.test(pathname)) {
+      queueMicrotask(() => {
+        if (!cancelled && document.title !== title) document.title = title;
+      });
+    }
+    return () => { cancelled = true; };
   }, [pathname]);
 
   const data = pageLd(pathname);

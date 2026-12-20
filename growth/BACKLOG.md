@@ -4,7 +4,7 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## SEO tasks
 
-1. Read the first real Search Console export or `growth/STATS.md` and report which pages and queries moved. This is still the top priority: without traffic data no snippet, entity or image change can be judged.
+1. Read the first real Search Console export or `growth/STATS.md` and report which pages and queries moved. This is still the top priority: without traffic data no snippet, entity or image change can be judged. The stats workflow warns and exits when repo secret `GSC_CREDENTIALS` is unset; no `STATS.md` or `data/gsc` has appeared.
 2. After any owner case-study or dashboard update, check all 49 prerendered pages: title, description, canonical, sitemap entry, structured data and any new slug's `CASE_META` or `DASH_META`.
 3. Image sitemap now lists 11 real, presentable public images: five Lagos coast years on `/maps/lagos`, three Idai frames and three Kilauea frames on `/maps/event-gallery` (2026-12-14). Do not add raw data rasters, colour-ramp blobs or hashed assets. A full case-study image sitemap still needs a stable public image path or a locked prerender/sitemap change.
 4. When the Rich Results Test or Search Console is available, confirm the page, work, `Report` and `ImageObject` entities are read, including the three `WebApplication` dashboards and the licence fields added 2026-12-19. Then check Google Images for licensable badges on case-study map figures.
@@ -13,7 +13,8 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## For the owner to write or fix
 
-- Service pages for real searches: "GIS consultant Zimbabwe", "remote sensing services Zimbabwe", "GIS training Zimbabwe / QGIS course". MENTOR.md confirms these services, but the owner writes all page copy.
+- Service pages for real searches: "GIS consultant Zimbabwe", "remote sensing services Zimbabwe", "GIS training Zimbabwe / QGIS course", plus cartography and map production (thesis, report and study area layouts), field data collection and mobile GIS (QField, KoBo forms), GIS automation and scripting (Python, Earth Engine) and web maps, dashboards and spatial databases. MENTOR.md confirms these services, but the owner writes all page copy.
+- Remove the `document.title = ...` line in locked `src/pages/mapviewer.tsx` so map, story and dashboard viewers keep the `lookup()` title (including the "Web map"/"Story map" suffix and the SADC and Lagos overrides). The 2026-12-20 `seo.tsx` microtask works around it.
 - The image licence metadata (XMP on the files and `ImageObject` in the JSON-LD, added 2026-12-19) points at `/#contact`. A short reuse statement there, or a dedicated licence URL, would make that link useful to a person who wants to use a map.
 - Answer common questions in the owner's own pages (flood risk in Chimanimani, landfill siting, solar farm siting) where the team has no page to rank. A national land cover map, a national flood risk map, a national wildfire risk map, a Zimbabwe-specific malaria prevalence map, a national mine impact map, a national health facilities map and a Zimbabwe GIS data download resource page would answer searches the existing place and Africa-wide pages cannot.
 - Researcher (2026-12-18): a Zimbabwe groundwater potential map (AHP/weighted overlay validated against boreholes) would answer "Zimbabwe groundwater potential map" and fits the owner's suitability work.
@@ -21,6 +22,7 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 - Confirm whether to retitle `/maps/event-gallery` and `/maps/elephants` so the titles name satellite disasters and Etosha and Kruger. The team can apply the titles in `seo.tsx` after the owner agrees.
 - If image search matters for malaria, heat, rains, cities and dust, export one styled full-colour map image per page. The current public files are raw grayscale or code rasters and would appear as grey or black rectangles in image results.
 - Case studies and their matching web maps (`/case-studies/harare-health-access` with `/maps/harare-health`, `/case-studies/rainfall-zimbabwe` with `/maps/rains`, `/case-studies/mazowe-valley` with `/maps/mining-footprint`, `/case-studies/hwange-nxai-corridor` with `/maps/elephants`) cannot be cross-linked through `catalogue.ts` because `CaseLayout` and `MapViewer` are locked. Raise with the owner if locked component links should be added.
+- No GSC data has arrived for the last several runs; until `GSC_CREDENTIALS` is set or a CSV is exported, avoid further snippet rewrites except clear missing place or map terms.
 
 ## Later
 
