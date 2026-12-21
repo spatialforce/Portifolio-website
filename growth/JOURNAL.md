@@ -327,3 +327,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export or `growth/STATS.md`; it is the only way to judge whether these snippets and the image entries earn impressions. Check any new owner page the day it appears. Keep snippets stable until data arrives.
 
 **Questions for the owner:** `growth/STATS.md` is still missing; the stats workflow needs the repo secret `GSC_CREDENTIALS` (service account JSON with Search Console read access) or a CSV export in `growth/data`, so we cannot yet say whether any of this is working. Because `src/pages/mapviewer.tsx` is locked, please delete its `document.title = ...` line (or have it use `lookup`) so viewer titles stay correct without the `seo.tsx` workaround. Service pages for "GIS consultant Zimbabwe", "remote sensing services Zimbabwe" and "GIS training Zimbabwe", plus cartography and map production, mobile GIS and field data collection, GIS automation and scripting, and web map, dashboard and spatial database services, still need your copy. Should the retired corridor slugs get permanent redirects in `vercel.json`? Do you approve retitling `/maps/event-gallery` and `/maps/elephants`? For case-study map images, may we have a stable public image path or a locked prerender/sitemap change?
+
+## 2026-12-21: No in-scope change justified without traffic data
+
+**Analyst:** No `growth/STATS.md` and no GSC or Vercel export in `growth/data`, so there are still no impressions or clicks to read. No owner commit or new page since `62a9c4d`; 49 sitemap URLs and 11 image entries match routes and existing files, all 49 titles keep the owner's name and descriptions stay 125 to 158 characters. Found `src/pages/landuselandcover.tsx` is unreferenced but holds a stale canonical and copy, which is locked and routed to `cs_lulc` instead; no in-scope defect.
+
+**Researcher:** Existing place and topic pages cover their strongest queries. Only credible new opportunity is an owner-written national soil erosion / RUSLE map for "Zimbabwe soil erosion map", alongside the existing Shurugwi study; every in-scope change left is unmeasurable without GSC data. Other owner gaps are already in the backlog.
+
+**Seo-expert and writer:** Both recommended shipping nothing. All metadata, licence JSON-LD, sitemap entries and the viewer-title guard from 2026-12-20 are valid. Further edits would be cosmetic churn on snippets changed yesterday; the remaining technical defects are locked or already deferred.
+
+**Decisions:** Shipped nothing. Added the soil erosion / RUSLE national map idea to the backlog for the owner and left all site files untouched.
+
+**Shipped:** Nothing. QA ran `npm run build` and the scope lock passed with only `growth/JOURNAL.md` and `growth/BACKLOG.md` changed.
+
+**Failed:** Nothing.
+
+**Next:** Read the first GSC export or `growth/STATS.md` as soon as it lands, since it is the only way to judge recent snippets, image entries and licence metadata. Check any new owner page the day it appears. Keep snippets stable until data arrives.
+
+**Questions for the owner:** `growth/STATS.md` is still missing; the stats workflow needs the repo secret `GSC_CREDENTIALS` or a CSV export in `growth/data`, so we cannot tell whether recent runs are working. Service pages for "GIS consultant Zimbabwe", "remote sensing services Zimbabwe" and "GIS training Zimbabwe", plus cartography and map production, mobile GIS and field data collection, GIS automation and scripting, and web map, dashboard and spatial database services still need your copy. Would you write a national soil erosion / RUSLE map or extend the Shurugwi study nationally? Should the retired corridor slugs get permanent redirects in `vercel.json`? Do you approve retitling `/maps/event-gallery` and `/maps/elephants`? For case-study map images, may we have a stable public image path or a locked prerender/sitemap change?
