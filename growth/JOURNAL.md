@@ -381,3 +381,21 @@ and description, run PageSpeed Insights on the home page and one case study, and
 **Next:** Read the first GSC export or `growth/STATS.md` as soon as it lands, since it is the only way to judge recent snippets, image entries and licence metadata. Check any new owner page the day it appears. Keep snippets stable until data arrives.
 
 **Questions for the owner:** `growth/STATS.md` is still missing; the stats workflow needs the repo secret `GSC_CREDENTIALS` or a CSV export in `growth/data`, so we cannot tell whether recent runs are working. Service pages for "GIS consultant Zimbabwe", "remote sensing services Zimbabwe" and "GIS training Zimbabwe", plus cartography and map production, mobile GIS and field data collection, GIS automation and scripting, and web map, dashboard and spatial database services still need your copy. Would you write a national soil erosion / RUSLE map, a Harare or Zimbabwe cholera and waterborne-disease risk map, or a Zimbabwe wetland map / wetland loss page? Should the retired corridor slugs get permanent redirects in `vercel.json`? Do you approve retitling `/maps/event-gallery` and `/maps/elephants`? For case-study map images, may we have a stable public image path or a locked prerender/sitemap change?
+
+## 2026-12-25: No in-scope change justified without traffic data
+
+**Analyst:** No `growth/STATS.md` and no GSC or Vercel export in `growth/data`; there are still no impressions or clicks to read. HEAD, origin/main and the last journal entry match at `a7d9861`, and the working tree was clean. No in-scope defect: the sitemap has 49 unique URLs and 11 image entries whose files exist, all titles keep "Kudzanai Chakavarika", descriptions stay 125 to 158 characters, canonicals match and the JSON-LD parses.
+
+**Researcher:** Existing pages cover their strongest queries. The two clear existing title mismatches, `/maps/event-gallery` and `/maps/elephants`, still await owner approval. One new owner-content idea: a national Zimbabwe maize and small-grain suitability map for "maize suitability map Zimbabwe" and "crop suitability Zimbabwe", fitting the existing AHP weighted-overlay work. Backlogged cholera and wetland ideas remain valid.
+
+**Seo-expert and writer:** Both recommended shipping nothing. Seo-expert confirmed all 49 URLs, 11 image entries, owner-name titles, descriptions, canonicals and JSON-LD are valid with no correctness defect, and any metadata edit now would be cosmetic churn. Writer confirmed every description is correct and stable and no alt text change is justified.
+
+**Decisions:** Shipped nothing. With no traffic data, no owner change and no measured defect, every in-scope edit would be cosmetic snippet churn that prior runs already rejected. Added the maize and small-grain suitability map idea to the backlog for the owner and left all site files untouched.
+
+**Shipped:** Nothing. QA ran `npm run build` and the scope lock passed with only `growth/JOURNAL.md` and `growth/BACKLOG.md` changed.
+
+**Failed:** Nothing.
+
+**Next:** Read the first GSC export or `growth/STATS.md` as soon as it lands, since it is the only way to judge recent snippets, image entries and licence metadata. Check any new owner page the day it appears. Keep snippets stable until data arrives.
+
+**Questions for the owner:** `growth/STATS.md` is still missing; the stats workflow needs the repo secret `GSC_CREDENTIALS` or a CSV export in `growth/data`, so we cannot tell whether recent runs are working. Service pages for "GIS consultant Zimbabwe", "remote sensing services Zimbabwe" and "GIS training Zimbabwe", plus cartography and map production, mobile GIS and field data collection, GIS automation and scripting, and web map, dashboard and spatial database services still need your copy. Would you write a national soil erosion / RUSLE map, a Harare or Zimbabwe cholera and waterborne-disease risk map, a Zimbabwe wetland map / wetland loss page, or a national maize and small-grain suitability map? Should the retired corridor slugs get permanent redirects in `vercel.json`? Do you approve retitling `/maps/event-gallery` and `/maps/elephants`? For case-study map images, may we have a stable public image path or a locked prerender/sitemap change?
