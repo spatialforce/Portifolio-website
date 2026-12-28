@@ -23,7 +23,7 @@ const CASE_META: Record<string, string> = {
   "mukuvisi-runoff": "In Harare, the 224 km² Mukuvisi catchment has a mean curve number of 82.4. A 10-year storm of 60 mm would send a peak near 145 m³/s past the outlet.",
   "population-zimbabwe": "Population map of Zimbabwe: district density and growth from the 2012 and 2022 censuses, a 300 m population grid and the sex ratio of each district.",
   "land-use-land-cover": "Land use and land cover map, Bulawayo and Mutare, Zimbabwe: grassland and woodland cultivated, housing in three northern suburbs, diamond mining in Ward 30.",
-  "mazowe-valley": "Gold mining and river siltation in the Mazowe Valley, Zimbabwe: bare ground and turbidity along 359 km of the Mazowe River, clearest around Shamva.",
+  "mazowe-valley": "Gold mining and river siltation in the Mazowe Valley, Zimbabwe: bare ground grew from 35 to 143 ha around Shamva and the river runs turbid below Bindura.",
   "hwange-carbon": "In Hwange National Park, laser footprints upscaled to a 100 m map place about 7.87 Mt of above-ground carbon, two thirds of it in shrubland.",
   "hwange-air": "In Hwange, NO₂ and SO₂ about doubled after Units 7 and 8 came into service. About 20 500 people now live where NO₂ is twice the background.",
   "hwange-nxai-corridor": "A 136.9 km elephant route of least human pressure between Hwange and Nxai Pan National Parks in Zimbabwe and Botswana crosses no farmland and only the A33.",
