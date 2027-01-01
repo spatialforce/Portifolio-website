@@ -4,7 +4,7 @@ growth-lead keeps this list ordered by expected impact. Move finished items to t
 
 ## SEO tasks
 
-1. Read the first real Search Console export or `growth/STATS.md` and report which pages and queries moved. This is still the top priority: without traffic data no snippet, entity or image change can be judged. The stats workflow warns and exits when repo secret `GSC_CREDENTIALS` is unset; no `STATS.md` or `data/gsc` has appeared.
+1. Read the first real Search Console export or `growth/STATS.md` and report which pages and queries moved. This is still the top priority: without traffic data no snippet, entity or image change can be judged. The stats workflow warns and exits when repo secret `GSC_CREDENTIALS` is unset; no `STATS.md` or `data/gsc` has appeared (rechecked 2027-01-01).
 2. After any owner case-study or dashboard update, check all 49 prerendered pages: title, description, canonical, sitemap entry, structured data and any new slug's `CASE_META` or `DASH_META`.
 3. Image sitemap now lists 11 real, presentable public images: five Lagos coast years on `/maps/lagos`, three Idai frames and three Kilauea frames on `/maps/event-gallery` (2026-12-14). Do not add raw data rasters, colour-ramp blobs or hashed assets. A full case-study image sitemap still needs a stable public image path or a locked prerender/sitemap change.
 4. When the Rich Results Test or Search Console is available, confirm the page, work, `Report` and `ImageObject` entities are read, including the three `WebApplication` dashboards and the licence fields added 2026-12-19. Then check Google Images for licensable badges on case-study map figures.
